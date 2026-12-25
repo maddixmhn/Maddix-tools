@@ -60,7 +60,7 @@ export function init(lang) {
     function ii(a, b, c, d, x, s, t) { return cmn(c ^ (b | ~d), a, b, x, s, t); }
     function add32(a, b) { return (a + b) & 0xFFFFFFFF; }
 
-    const s = unescape(encodeURIComponent(s));
+    s = unescape(encodeURIComponent(s));
     const n = s.length;
     const m = [];
     for (let i = 0; i < n; i++) m[i >> 2] |= s.charCodeAt(i) << ((i % 4) * 8);

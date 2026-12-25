@@ -43,10 +43,10 @@ export function init(lang) {
     var padded=('0'.repeat(8-((binStr.length-1)%8+1)))+binStr;
     var grouped=padded.replace(/(.{4})/g,'$1 ').trim();
     el.det.innerHTML=''+
-      '<div><span style="color:var(--muted-foreground)">'+(lang==='fa'?'اعتبار','Value')+':</span> <strong>'+dec.toLocaleString()+'</strong></div>'+
-      '<div><span style="color:var(--muted-foreground)">'+(lang==='fa','باینری','Binary')+':</span> <span style="font-family:monospace">'+grouped+'</span> <span style="color:var(--muted-foreground)">('+binStr.length+' '+(lang==='fa'?'بیت','bits')+')</span></div>'+
-      '<div><span style="color:var(--muted-foreground)">'+(lang==='fa','بایت‌ها','Bytes')+':</span> <span style="font-family:monospace">'+padded.replace(/(.{8})/g,'$1 ').trim()+'</span></div>'+
-      '<div><span style="color:var(--muted-foreground)">'+(lang==='fa','کد ASCII','ASCII')+':</span> <strong>'+(dec>=32&&dec<=126?String.fromCharCode(dec):(lang==='fa','قابل چاپ نیست','Not printable'))+'</strong></div>';
+      '<div><span style="color:var(--muted-foreground)">'+(lang==='fa'?'اعتبار':'Value')+':</span> <strong>'+dec.toLocaleString()+'</strong></div>'+
+      '<div><span style="color:var(--muted-foreground)">'+(lang==='fa'?'باینری':'Binary')+':</span> <span style="font-family:monospace">'+grouped+'</span> <span style="color:var(--muted-foreground)">('+binStr.length+' '+(lang==='fa'?'بیت':'bits')+')</span></div>'+
+      '<div><span style="color:var(--muted-foreground)">'+(lang==='fa'?'بایت‌ها':'Bytes')+':</span> <span style="font-family:monospace">'+padded.replace(/(.{8})/g,'$1 ').trim()+'</span></div>'+
+      '<div><span style="color:var(--muted-foreground)">'+(lang==='fa'?'کد ASCII':'ASCII')+':</span> <strong>'+(dec>=32&&dec<=126?String.fromCharCode(dec):(lang==='fa'?'قابل چاپ نیست':'Not printable'))+'</strong></div>';
   }
   el.bin.addEventListener('input',function(){update('bin');});
   el.oct.addEventListener('input',function(){update('oct');});
