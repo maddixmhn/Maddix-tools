@@ -1,7 +1,7 @@
 # Runs the real assistant against a stand-in AI on this machine. Scripts run only on a CI machine.
 BeforeAll {
     $env:MADDIX_HOME = Join-Path ([IO.Path]::GetTempPath()) ("maddix-" + [guid]::NewGuid())
-    $env:MADDIX_GUARD_SECONDS = '14'
+    $env:MADDIX_GUARD_SECONDS = '40'
     $script:Fake = Start-Process python -ArgumentList "`"$PSScriptRoot/../helpers/fake-ai.py`"" -PassThru -WindowStyle Hidden
     foreach ($i in 1..50) { try { Invoke-RestMethod http://localhost:20128/models | Out-Null; break } catch { Start-Sleep -Milliseconds 200 } }
     . "$PSScriptRoot/../../windows/AI/Maddix-AI.ps1"
@@ -33,6 +33,6 @@ Describe 'Maddix-AI' {
     It 'puts the firewall back when nobody confirms' -Skip:(-not $env:CI) {
         Send-Chat 'ps-wall'; Mock Read-Host { if ($Prompt -like 'Run it*') { 'yes' } else { 'no' } }; Invoke-Approved
         Get-NetFirewallRule -DisplayName 'maddix-test' -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty
-        Start-Sleep 22; Get-NetFirewallRule -DisplayName 'maddix-test' -ErrorAction SilentlyContinue | Should -BeNullOrEmpty
+        Start-Sleep 48; Get-NetFirewallRule -DisplayName 'maddix-test' -ErrorAction SilentlyContinue | Should -BeNullOrEmpty
     }
 }

@@ -214,9 +214,10 @@ Set-Content (Join-Path `$dir 'code.txt') `$code
 "@
     $file = Join-Path $dir 'runner.ps1'; [IO.File]::WriteAllText($file, $runner, $utf8)
     $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-    $run = @{ FilePath = 'powershell'; ArgumentList = "-NoProfile -ExecutionPolicy Bypass -File `"$file`""; Wait = $true }
+    $run = @{ FilePath = 'powershell'; ArgumentList = "-NoProfile -ExecutionPolicy Bypass -File `"$file`""; PassThru = $true }
     if ($admin) { $run.NoNewWindow = $true } else { $run.Verb = 'RunAs' }
-    try { Start-Process @run } catch { Write-Host "[x] Administrator rights were refused, so nothing was run" -ForegroundColor Red; return }
+    # Not -Wait: it also waits for the firewall guard, and the question below would come too late.
+    try { $p = Start-Process @run; $null = $p.Handle; $p.WaitForExit() } catch { Write-Host "[x] Administrator rights were refused, so nothing was run" -ForegroundColor Red; return }
     $code = $(if (Test-Path (Join-Path $dir 'code.txt')) { (Get-Content (Join-Path $dir 'code.txt') -TotalCount 1) } else { 'unknown' })
     $out = $(if (Test-Path (Join-Path $dir 'output.txt')) { Get-Content (Join-Path $dir 'output.txt') } else { @() })
     if (-not $admin) { $out | Out-Host }
