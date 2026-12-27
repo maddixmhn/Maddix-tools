@@ -13,6 +13,24 @@
 
 ---
 
+## 🤖 Maddix AI
+
+Describe a job in your own words. It asks what it needs, writes one script, checks it, and runs it only after you type yes.
+
+| Platform | Command |
+|----------|---------|
+| **Windows** | `irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/AI/Maddix-AI.ps1 \| iex` |
+| **Linux** | `bash <(curl -fsSL https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/ai/maddix-ai.sh)` |
+
+- **AI:** DeepSeek by default, with your own key. Also Groq, OpenRouter, Mistral, Gemini, xAI, Ollama, any compatible address, and 9Router or OmniRoute on `localhost:20128`, where you can connect web accounts.
+- **Jobs:** updates, firewalls, WireGuard, OpenVPN, server panels, Active Directory, DHCP, Group Policy, Hyper-V, Nano Server containers, troubleshooting. `/scenarios` lists examples.
+- **Safety net:** before a script touches the firewall or remote access, the old settings are saved. They return after three minutes unless you confirm that you can still get in.
+- **Privacy:** your words, the system's version and its installed tools go to the AI you choose. Command output goes only if you agree, with secrets masked as well as possible.
+
+An AI can be wrong. Read the script, and try new jobs on a test machine first.
+
+---
+
 ## 🚀 One-Line Run
 
 | Platform | Command |

@@ -16,6 +16,26 @@
 
 ---
 
+## 🤖 Maddix AI
+
+کار را به زبان خودتان بگویید. سؤال‌هایش را می‌پرسد، یک اسکریپت می‌نویسد، بررسی می‌کند و فقط بعد از تأیید شما اجرا می‌کند.
+
+<div dir="ltr">
+
+```powershell
+irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/AI/Maddix-AI.ps1 | iex
+```
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/ai/maddix-ai.sh)
+```
+</div>
+
+- پیش‌فرض DeepSeek با کلید خودتان است. Groq، OpenRouter، Mistral، Gemini، xAI، Ollama و 9Router یا OmniRoute هم کار می‌کنند.
+- پیش از تغییر فایروال یا دسترسی از راه دور، تنظیم قبلی ذخیره می‌شود و اگر تا سه دقیقه تأیید نکنید که هنوز وصل می‌شوید، خودش برمی‌گردد.
+- هوش مصنوعی ممکن است اشتباه کند. اسکریپت را بخوانید و کار تازه را اول روی دستگاه آزمایشی امتحان کنید.
+
+---
+
 ## 🚀 اجرای یک‌خطی
 
 <br>
