@@ -718,7 +718,7 @@ main() {
     show_system_info
     echo -e "\n  ${GRAY}Loaded tools: SYS(10) NET(8) SEC(8) CLN(5) OPT(4) BAK(6) DEV(5) SRV(8)${NC}"
     echo -e "  ${GRAY}Mode: $($IS_SERVER && echo 'SERVER' || echo 'CLIENT')${NC}"
-    echo -e "  ${GRAY}Type 'help' for usage${NC}"
+    echo -e "  ${GRAY}Type 'help' for usage, 'ai' to describe a job in your own words${NC}"
     echo -e ""
     pause
 
@@ -730,6 +730,7 @@ main() {
         case "$cmd" in
             q|quit|exit) echo -e "  ${CYAN}Goodbye!${NC}"; log "Session ended"; exit 0 ;;
             help|h) show_help ;;
+            ai|chat) bash "$(dirname "$(readlink -f "$0")")/ai/maddix-ai.sh"; pause ;;
             n|next) continue ;;
             p|prev) continue ;;
             s\ *) local search="${cmd#s }"; info "Searching for: $search (use IDs like SYS-001)" ;;

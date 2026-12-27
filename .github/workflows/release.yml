@@ -36,6 +36,9 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: checksums
       - name: Generate Changelog
         run: |
           LAST_TAG=$(git describe --tags --abbrev=0 2>/dev/null \
@@ -52,4 +55,6 @@ jobs:
           files: |
             windows/MaddixSuite.ps1
             linux/MaddixSuite.sh
+            windows/AI/Maddix-AI.ps1
+            linux/ai/maddix-ai.sh
             checksums.txt
