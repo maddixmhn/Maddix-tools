@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: DEV-005 — Git Setup
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="DEV-005"
 TOOL_NAME="Git Setup"

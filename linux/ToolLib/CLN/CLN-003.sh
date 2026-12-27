@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: CLN-003 — Docker Cleanup
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="CLN-003"
 TOOL_NAME="Docker Cleanup"

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SEC-007 — Failed Login Check
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="SEC-007"
 TOOL_NAME="Failed Login Check"

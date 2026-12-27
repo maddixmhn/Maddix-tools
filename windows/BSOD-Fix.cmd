@@ -8,7 +8,7 @@ color 0B
 echo.
 echo     /\_/\   MaddixSuite - BSOD 0xD1 Finder ^& Fixer
 echo    ( o.o )  Author: Mohammad Mehrani (Maddix)
-echo     ^> ^^ ^<   https://github.com/mohammadmehrani/MaddixSuite
+echo     ^> ^^ ^<   https://github.com/maddixmhn/MaddixSuite
 echo.
 
 echo [i] This tool detects and fixes BSOD 0xD1 caused by
@@ -34,21 +34,21 @@ if exist "%PS_SCRIPT%" (
         echo.
         echo [!] PowerShell script encountered an error.
         echo     Try downloading the latest version:
-        echo     https://github.com/mohammadmehrani/MaddixSuite
+        echo     https://github.com/maddixmhn/MaddixSuite
     )
 ) else (
     echo [!] BSOD-Fix.ps1 not found alongside this script.
     echo     Download the full suite from:
-    echo     https://github.com/mohammadmehrani/MaddixSuite
+    echo     https://github.com/maddixmhn/MaddixSuite
     echo.
     echo     Or run the one-liner:
-    echo     irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/BSOD-Fix.ps1 ^| iex
+    echo     irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/BSOD-Fix.ps1 ^| iex
 )
 
 echo.
 echo     ___   ____________________________________________________________
 echo    /   ^|  Author: Mohammad Mehrani (Maddix)
-echo   / /^| ^|  Repository: https://github.com/mohammadmehrani/MaddixSuite
+echo   / /^| ^|  Repository: https://github.com/maddixmhn/MaddixSuite
 echo  /_/ ^|_^|  Website: https://mohammadmehrani.github.io/
 echo           "Empower yourself with the right tools"
 echo.

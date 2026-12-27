@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: CLN-004 — Cache Cleaner
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="CLN-004"
 TOOL_NAME="Cache Cleaner"

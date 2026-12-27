@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: CLN-005 — Old Kernel Remover
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="CLN-005"
 TOOL_NAME="Old Kernel Remover"

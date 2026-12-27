@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SYS-001 — System Information
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="SYS-001"
 TOOL_NAME="System Information"

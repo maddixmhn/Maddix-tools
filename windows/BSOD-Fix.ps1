@@ -6,7 +6,7 @@ param(
 
 $ErrorActionPreference = "Continue"
 $script:scriptPath = $MyInvocation.MyCommand.Path
-if (-not $script:scriptPath) { $script:scriptPath = "https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/BSOD-Fix.ps1" }
+if (-not $script:scriptPath) { $script:scriptPath = "https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/BSOD-Fix.ps1" }
 $script:logFile = "$env:TEMP\BSOD_Fix_Report.txt"
 $script:postTask = "BSOD_Fix_PostReboot"
 
@@ -17,7 +17,7 @@ function Write-Cat {
 
         /\_/\   MaddixSuite - BSOD 0xD1/0x0A Finder & Fixer
        ( o.o )  Author: Mohammad Mehrani (Maddix)
-        > ^ <   https://github.com/mohammadmehrani/MaddixSuite
+        > ^ <   https://github.com/maddixmhn/MaddixSuite
 
 "@ -ForegroundColor Cyan
 }
@@ -300,7 +300,7 @@ function Invoke-BSODFix {
             3 { Write-Flag "INFO" "Switched to storahci - reboot required" }
         }
         Write-Flag "INFO" "If the issue continues, visit:"
-        Write-Host "       https://github.com/mohammadmehrani/MaddixSuite"
+        Write-Host "       https://github.com/maddixmhn/MaddixSuite"
         Write-Host "       https://mohammadmehrani.github.io/"
 
         $reboot = Read-Host "`nReboot now? (Y/N, default: N)"
@@ -316,7 +316,7 @@ function Invoke-BSODFix {
 
     ___   ____________________________________________________________
    /   |  Author: Mohammad Mehrani (Maddix)
-  / /| |  Repository: https://github.com/mohammadmehrani/MaddixSuite
+  / /| |  Repository: https://github.com/maddixmhn/MaddixSuite
  /_/ |_|  Website: https://mohammadmehrani.github.io/
           "Empower yourself with the right tools"
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: BAK-002 — Config Backup
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="BAK-002"
 TOOL_NAME="Config Backup"

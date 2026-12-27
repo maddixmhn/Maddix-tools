@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SYS-006 — Disk Usage Analyzer
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="SYS-006"
 TOOL_NAME="Disk Usage Analyzer"

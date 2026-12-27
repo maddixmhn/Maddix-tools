@@ -1,13 +1,13 @@
 #!/bin/bash
 # ============================================================================
-# MaddixSuite — https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite — https://github.com/maddixmhn/MaddixSuite
 # Author: Mohammad Mehrani (Maddix) — https://iodeck.ir
 # ============================================================================
 # Maddix-SystemHardener - Linux Security Hardening Toolkit
 # Part of MaddixSuite by Mohammad Mehrani (Maddix)
-# https://github.com/mohammadmehrani/MaddixSuite
+# https://github.com/maddixmhn/MaddixSuite
 #
-# Run: bash <(curl -s https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/linux/security/maddix-hardener.sh)
+# Run: bash <(curl -s https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/security/maddix-hardener.sh)
 # =========================================================
 
 # set -e (removed for testability)

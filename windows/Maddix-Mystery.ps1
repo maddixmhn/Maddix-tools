@@ -1,11 +1,11 @@
 # ============================================================================
-# MaddixSuite — https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite — https://github.com/maddixmhn/MaddixSuite
 # Author: Mohammad Mehrani (Maddix) — https://iodeck.ir
 # ============================================================================
 # Maddix-Mystery.ps1 — Terminal Puzzle Game (inspired by titap_mystry)
 # A PowerShell-based mystery/puzzle game where you explore a virtual
 # filesystem and solve clues using command-line commands.
-# Run: irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/Maddix-Mystery.ps1 | iex
+# Run: irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/Maddix-Mystery.ps1 | iex
 
 $Host.UI.RawUI.WindowTitle = "Maddix — Terminal Mystery"
 $script:GameDir = "$env:TEMP\MaddixMystery_$(Get-Random -Maximum 99999)"

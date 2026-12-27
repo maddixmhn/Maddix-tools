@@ -1,12 +1,12 @@
 #!/bin/bash
 # ============================================================================
-# MaddixSuite — https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite — https://github.com/maddixmhn/MaddixSuite
 # Author: Mohammad Mehrani (Maddix) — https://iodeck.ir
 # ============================================================================
 # Maddix-DevSetup - Developer Environment Installer
 # Part of MaddixSuite by Mohammad Mehrani (Maddix)
 # Installs essential dev tools: editors, languages, DBs, git, docker, cloud CLIs
-# https://github.com/mohammadmehrani/MaddixSuite
+# https://github.com/maddixmhn/MaddixSuite
 # =========================================================
 
 # set -e (removed for testability)

@@ -24,19 +24,19 @@
 
 - **Run SysAdminSuite (Windows):**
   ```powershell
-  irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/SysAdminSuite.ps1 | iex
+  irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/SysAdminSuite.ps1 | iex
   ```
 
 - **Run SysAdminSuite (Linux):**
   ```bash
-  bash <(curl -s https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/linux/SysAdminSuite.sh)
+  bash <(curl -s https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/SysAdminSuite.sh)
   ```
 
 - **Run Safe Diagnostic (Windows):**
   ```powershell
-  irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/SafeDiag.ps1 | iex
+  irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/SafeDiag.ps1 | iex
   ```
 
 ## Repository
 
-[github.com/mohammadmehrani/MaddixSuite](https://github.com/mohammadmehrani/MaddixSuite)
+[github.com/maddixmhn/MaddixSuite](https://github.com/maddixmhn/MaddixSuite)

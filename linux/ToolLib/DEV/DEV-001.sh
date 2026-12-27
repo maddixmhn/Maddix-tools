@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: DEV-001 — Docker Install
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="DEV-001"
 TOOL_NAME="Docker Install"

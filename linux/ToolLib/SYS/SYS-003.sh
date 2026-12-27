@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SYS-003 — Package Manager Fix
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="SYS-003"
 TOOL_NAME="Package Manager Fix"

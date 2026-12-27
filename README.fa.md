@@ -24,7 +24,7 @@
 <div dir="ltr">
 
 ```powershell
-irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/SysAdminSuite.ps1 | iex
+irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/SysAdminSuite.ps1 | iex
 ```
 </div>
 
@@ -32,7 +32,7 @@ irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/S
 <div dir="ltr">
 
 ```bash
-bash <(curl -s https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/linux/SysAdminSuite.sh)
+bash <(curl -s https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/SysAdminSuite.sh)
 ```
 </div>
 
@@ -122,6 +122,6 @@ MaddixSuite/
 
 <br>
 
-<p align="center"><strong>github.com/mohammadmehrani/MaddixSuite</strong></p>
+<p align="center"><strong>github.com/maddixmhn/MaddixSuite</strong></p>
 
 </div>

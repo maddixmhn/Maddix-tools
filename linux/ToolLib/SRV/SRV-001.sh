@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SRV-001 — Samba Setup
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="SRV-001"
 TOOL_NAME="Samba Setup"

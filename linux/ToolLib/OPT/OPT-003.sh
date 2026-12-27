@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: OPT-003 — I/O Scheduler
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="OPT-003"
 TOOL_NAME="I/O Scheduler"

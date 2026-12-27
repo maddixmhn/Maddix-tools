@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: NET-003 — DNS Config
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="NET-003"
 TOOL_NAME="DNS Config"
