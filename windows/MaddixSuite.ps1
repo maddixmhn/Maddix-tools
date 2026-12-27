@@ -566,6 +566,7 @@ function Start-MainLoop {
             Write-Log "Session ended" "INFO"
             exit
         }
+        elseif ($input -eq 'ai' -or $input -eq 'chat') { & (Join-Path $PSScriptRoot 'AI\Maddix-AI.ps1'); Pause; continue }
         elseif ($input -eq 'help' -or $input -eq 'h') { Show-Help; continue }
         elseif ($input -eq 'n' -or $input -eq 'next') { $page++; if ($filtered) { $filtered = $false; $filter = "" }; continue }
         elseif ($input -eq 'p' -or $input -eq 'prev') { $page = [math]::Max(1, $page - 1); if ($filtered) { $filtered = $false; $filter = "" }; continue }
