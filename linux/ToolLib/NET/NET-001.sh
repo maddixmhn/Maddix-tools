@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: NET-001 — Network Diagnostic
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="NET-001"
 TOOL_NAME="Network Diagnostic"

@@ -11,7 +11,7 @@ Active Directory (AD) tools are available only on **Windows Server** editions. T
 ## Quick Start
 
 ```powershell
-irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/SRV/Maddix-AD.ps1 | iex
+irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/SRV/Maddix-AD.ps1 | iex
 ```
 
 This loads the AD Management Menu with all 60+ tools.

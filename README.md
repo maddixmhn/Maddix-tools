@@ -3,9 +3,9 @@
 **Created by Mohammad Mehrani (Maddix)** · [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square)](LICENSE)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?style=flat-square&logo=PowerShell)](windows)
 [![Bash](https://img.shields.io/badge/Bash-4%2B-4EAA25?style=flat-square&logo=GNU-Bash)](linux)
-[![Windows CI](https://img.shields.io/github/actions/workflow/status/mohammadmehrani/MaddixSuite/test-windows.yml?label=Windows&logo=windows)](https://github.com/mohammadmehrani/MaddixSuite/actions)
-[![Linux CI](https://img.shields.io/github/actions/workflow/status/mohammadmehrani/MaddixSuite/test-linux.yml?label=Linux&logo=linux)](https://github.com/mohammadmehrani/MaddixSuite/actions)
-[![Lint](https://img.shields.io/github/actions/workflow/status/mohammadmehrani/MaddixSuite/lint.yml?label=Lint)](https://github.com/mohammadmehrani/MaddixSuite/actions)
+[![Windows CI](https://img.shields.io/github/actions/workflow/status/maddixmhn/MaddixSuite/test-windows.yml?label=Windows&logo=windows)](https://github.com/maddixmhn/MaddixSuite/actions)
+[![Linux CI](https://img.shields.io/github/actions/workflow/status/maddixmhn/MaddixSuite/test-linux.yml?label=Linux&logo=linux)](https://github.com/maddixmhn/MaddixSuite/actions)
+[![Lint](https://img.shields.io/github/actions/workflow/status/maddixmhn/MaddixSuite/lint.yml?label=Lint)](https://github.com/maddixmhn/MaddixSuite/actions)
 [![فارسی](https://img.shields.io/badge/📖-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-1a73e8?style=flat-square)](README.fa.md)
 
 > 🛠️ Cross-platform system administration toolkit — 300+ ID-based tools, diagnostic, repair, backup, security, optimization for **Windows** and **Linux**.
@@ -17,8 +17,8 @@
 
 | Platform | Command |
 |----------|---------|
-| **Windows PowerShell** | `irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/MaddixSuite.ps1 \| iex` |
-| **Linux Bash** | `bash <(curl -s https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/linux/MaddixSuite.sh)` |
+| **Windows PowerShell** | `irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/MaddixSuite.ps1 \| iex` |
+| **Linux Bash** | `bash <(curl -s https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/MaddixSuite.sh)` |
 
 ---
 
@@ -26,10 +26,10 @@
 
 | Workflow | Status |
 |----------|--------|
-| **Windows Tests** (Pester) | [![Windows CI](https://img.shields.io/github/actions/workflow/status/mohammadmehrani/MaddixSuite/test-windows.yml?label=Windows%20Tests)](https://github.com/mohammadmehrani/MaddixSuite/actions/workflows/test-windows.yml) |
-| **Linux Tests** (BATS) | [![Linux CI](https://img.shields.io/github/actions/workflow/status/mohammadmehrani/MaddixSuite/test-linux.yml?label=Linux%20Tests)](https://github.com/mohammadmehrani/MaddixSuite/actions/workflows/test-linux.yml) |
-| **Lint** (PSScriptAnalyzer + ShellCheck) | [![Lint](https://img.shields.io/github/actions/workflow/status/mohammadmehrani/MaddixSuite/lint.yml?label=Lint)](https://github.com/mohammadmehrani/MaddixSuite/actions/workflows/lint.yml) |
-| **Security** (Trivy + Gitleaks) | [![Security](https://img.shields.io/github/actions/workflow/status/mohammadmehrani/MaddixSuite/security.yml?label=Security)](https://github.com/mohammadmehrani/MaddixSuite/actions/workflows/security.yml) |
+| **Windows Tests** (Pester) | [![Windows CI](https://img.shields.io/github/actions/workflow/status/maddixmhn/MaddixSuite/test-windows.yml?label=Windows%20Tests)](https://github.com/maddixmhn/MaddixSuite/actions/workflows/test-windows.yml) |
+| **Linux Tests** (BATS) | [![Linux CI](https://img.shields.io/github/actions/workflow/status/maddixmhn/MaddixSuite/test-linux.yml?label=Linux%20Tests)](https://github.com/maddixmhn/MaddixSuite/actions/workflows/test-linux.yml) |
+| **Lint** (PSScriptAnalyzer + ShellCheck) | [![Lint](https://img.shields.io/github/actions/workflow/status/maddixmhn/MaddixSuite/lint.yml?label=Lint)](https://github.com/maddixmhn/MaddixSuite/actions/workflows/lint.yml) |
+| **Security** (Trivy + Gitleaks) | [![Security](https://img.shields.io/github/actions/workflow/status/maddixmhn/MaddixSuite/security.yml?label=Security)](https://github.com/maddixmhn/MaddixSuite/actions/workflows/security.yml) |
 
 ---
 
@@ -40,7 +40,7 @@
 | Script | Description |
 |--------|-------------|
 | [`BSOD-Fix.ps1`](windows/BSOD-Fix.ps1) | Interactive fix for **BSOD 0xD1/0x0A** caused by Intel RST (iaStorAC.sys) on hibernation resume and boot with fast startup. Detects crash pattern, offers 3 solutions, optimizes system, supports post-reboot. [![Stack Overflow](https://img.shields.io/badge/Stack%20Overflow-F58025?style=flat-square&logo=stackoverflow)](https://stackoverflow.com/questions/79974989/driver-irql-not-less-or-equal-0xd1-crash-with-null0xc8-pattern-on-hibernation-r) |
-| [`BSOD-Fix.cmd`](windows/BSOD-Fix.cmd) | CMD launcher (auto-elevates PowerShell). One-liner: `irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/BSOD-Fix.ps1 \| iex` |
+| [`BSOD-Fix.cmd`](windows/BSOD-Fix.cmd) | CMD launcher (auto-elevates PowerShell). One-liner: `irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/BSOD-Fix.ps1 \| iex` |
 | [`bsod-fix.sh`](linux/bsod-fix.sh) | Linux counterpart: kernel crash diagnostic + journal trim + temp cleanup. |
 
 ### 🪟 Windows — 200+ ID-based tools
@@ -109,4 +109,4 @@ MIT — see [LICENSE](LICENSE).
 
 ---
 
-<p align="center"><strong>github.com/mohammadmehrani/MaddixSuite</strong> · <strong>https://iodeck.ir</strong></p>
+<p align="center"><strong>github.com/maddixmhn/MaddixSuite</strong> · <strong>https://iodeck.ir</strong></p>

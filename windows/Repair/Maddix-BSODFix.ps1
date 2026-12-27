@@ -1,11 +1,11 @@
 ﻿# ============================================================================
-# MaddixSuite — https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite — https://github.com/maddixmhn/MaddixSuite
 # Author: Mohammad Mehrani (Maddix) — https://iodeck.ir
 # ============================================================================
 #Requires -RunAsAdministrator
 # Maddix-BSODFix.ps1 — Advanced BSOD Diagnostic & Repair (iaStorAC.sys focus)
 # Author: Mohammad Mehrani (Maddix)
-# Run: irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/Repair/Maddix-BSODFix.ps1 | iex
+# Run: irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/Repair/Maddix-BSODFix.ps1 | iex
 
 param([switch]$Auto)
 

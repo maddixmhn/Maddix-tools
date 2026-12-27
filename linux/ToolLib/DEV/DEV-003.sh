@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: DEV-003 — Node.js Setup
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="DEV-003"
 TOOL_NAME="Node.js Setup"

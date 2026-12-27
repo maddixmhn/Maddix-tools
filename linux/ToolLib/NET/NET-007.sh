@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: NET-007 — Traceroute
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="NET-007"
 TOOL_NAME="Traceroute"

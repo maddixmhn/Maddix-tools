@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SRV-006 — Monitoring Setup
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="SRV-006"
 TOOL_NAME="Monitoring Setup"

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SEC-001 — Security Audit
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="SEC-001"
 TOOL_NAME="Security Audit"

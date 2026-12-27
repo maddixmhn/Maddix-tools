@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SYS-002 — System Update
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="SYS-002"
 TOOL_NAME="System Update"

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SYS-009 — Kernel Module Manager
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="SYS-009"
 TOOL_NAME="Kernel Module Manager"

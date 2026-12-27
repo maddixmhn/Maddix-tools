@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: NET-008 — Network Stats
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="NET-008"
 TOOL_NAME="Network Stats"

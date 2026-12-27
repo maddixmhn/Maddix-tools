@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SEC-003 — Firewall Setup
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="SEC-003"
 TOOL_NAME="Firewall Setup"

@@ -12,7 +12,7 @@ Get started with MaddixSuite in under a minute.
 2. Paste this command and press Enter:
 
 ```powershell
-irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/SysAdminSuite.ps1 | iex
+irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/SysAdminSuite.ps1 | iex
 ```
 
 3. The interactive menu will appear. Select options by number.
@@ -20,13 +20,13 @@ irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/S
 ### Run Safe Diagnostic (if experiencing crashes)
 
 ```powershell
-irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/SafeDiag.ps1 | iex
+irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/SafeDiag.ps1 | iex
 ```
 
 ### Download & Run Locally
 
 ```powershell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/SysAdminSuite.ps1" -OutFile "$env:USERPROFILE\Desktop\SysAdminSuite.ps1"
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/SysAdminSuite.ps1" -OutFile "$env:USERPROFILE\Desktop\SysAdminSuite.ps1"
 ```
 Then right-click the file → **Run with PowerShell**.
 
@@ -34,25 +34,25 @@ Then right-click the file → **Run with PowerShell**.
 
 ```powershell
 # Registry Tool
-irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/Registry/Maddix-RegistryTool.ps1 | iex
+irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/Registry/Maddix-RegistryTool.ps1 | iex
 
 # Network Pro
-irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/Network/Maddix-NetworkPro.ps1 | iex
+irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/Network/Maddix-NetworkPro.ps1 | iex
 
 # System Cleaner
-irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/Cleaner/Maddix-SystemCleaner.ps1 | iex
+irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/Cleaner/Maddix-SystemCleaner.ps1 | iex
 
 # Security Audit
-irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/Security/Maddix-SecurityAudit.ps1 | iex
+irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/Security/Maddix-SecurityAudit.ps1 | iex
 
 # Performance Tuner
-irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/Optimization/Maddix-PerformanceTuner.ps1 | iex
+irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/Optimization/Maddix-PerformanceTuner.ps1 | iex
 
 # Docker Setup
-irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/Docker/Maddix-DockerSetup.ps1 | iex
+irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/Docker/Maddix-DockerSetup.ps1 | iex
 
 # Backup & Restore
-irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/Backup-Restore.ps1 | iex
+irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/Backup-Restore.ps1 | iex
 ```
 
 ---
@@ -62,29 +62,29 @@ irm https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/windows/B
 ### Run Directly from GitHub
 
 ```bash
-bash <(curl -s https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/linux/SysAdminSuite.sh)
+bash <(curl -s https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/SysAdminSuite.sh)
 ```
 
 ### Run Specialized Scripts
 
 ```bash
 # Firewall (iptables)
-sudo bash <(curl -s https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/linux/firewall/maddix-iptables.sh)
+sudo bash <(curl -s https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/firewall/maddix-iptables.sh)
 
 # Dev Tools Setup
-sudo bash <(curl -s https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/linux/devtools/maddix-devsetup.sh)
+sudo bash <(curl -s https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/devtools/maddix-devsetup.sh)
 
 # Docker Management
-bash <(curl -s https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/linux/docker/maddix-docker.sh)
+bash <(curl -s https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/docker/maddix-docker.sh)
 
 # Security Hardening
-sudo bash <(curl -s https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/linux/security/maddix-hardener.sh)
+sudo bash <(curl -s https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/security/maddix-hardener.sh)
 ```
 
 ### Download & Run Locally
 
 ```bash
-curl -O https://raw.githubusercontent.com/mohammadmehrani/MaddixSuite/main/linux/SysAdminSuite.sh
+curl -O https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/SysAdminSuite.sh
 chmod +x SysAdminSuite.sh
 sudo ./SysAdminSuite.sh
 ```

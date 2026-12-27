@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SYS-007 — Service Manager
-# MaddixSuite https://github.com/mohammadmehrani/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/MaddixSuite
 
 TOOL_ID="SYS-007"
 TOOL_NAME="Service Manager"
