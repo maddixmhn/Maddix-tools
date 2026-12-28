@@ -15,6 +15,10 @@ export async function onRequest(context) {
       headers: { 'Content-Type': 'application/json' },
     });
   }
+  const ALLOWED = new Set(["api.anthropic.com","api.openai.com","api.x.ai","api.groq.com","api.deepseek.com","api.mistral.ai","api.cerebras.ai","api.moonshot.cn","api.minimax.chat","openrouter.ai","integrate.api.nvidia.com","generativelanguage.googleapis.com","dashscope.aliyuncs.com","open.bigmodel.cn","models.github.ai","api.cloudflare.com"]);
+  let host;
+  try { host = new URL(url).hostname.toLowerCase(); } catch(e) { return new Response(JSON.stringify({ error: "Invalid upstream URL" }), { status: 400, headers: { "Content-Type": "application/json" } }); }
+  if (!ALLOWED.has(host)) { return new Response(JSON.stringify({ error: "This provider host is not allowed" }), { status: 403, headers: { "Content-Type": "application/json" } }); }
   try {
     const upstream = await fetch(url, {
       method: 'POST',

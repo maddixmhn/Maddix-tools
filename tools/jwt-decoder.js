@@ -42,7 +42,7 @@ export function init(lang) {
       h.style.display='block'; p.style.display='block';
       var sig = parts[2].substring(0,20)+'...';
       info.style.display='block';
-      info.innerHTML = '<span style="color:var(--success)">'+(lang==='fa'?'✅ توکن معتبر است':'✅ Valid token')+'</span> &middot; '+
+      info.innerHTML = '<span style="color:var(--success)">'+(lang==='fa'?'🔓 دیکد شد (امضا بررسی نشد)':'🔓 Decoded (signature not verified)')+'</span> &middot; '+
         (lang==='fa'?'الگوریتم: ':'Algorithm: ')+'<strong>'+(header.alg||'unknown')+'</strong> &middot; '+
         (lang==='fa'?'نوع: ':'Type: ')+'<strong>'+(header.typ||'JWT')+'</strong> &middot; '+
         (lang==='fa'?'امضا: ':'Signature: ')+'<span style="font-family:monospace;font-size:.6875rem">'+sig+'</span>';

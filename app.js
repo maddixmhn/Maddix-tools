@@ -30,6 +30,7 @@ const i18n = {
     navAllTools: 'All tools',
     footer: 'Built by Nima Ha',
     categories: {
+      arsenal: 'Arsenal',
       'red-team': 'Red Team',
       'blue-team': 'Blue Team',
       recon: 'Network & Reconnaissance',
@@ -41,6 +42,10 @@ const i18n = {
       utility: 'Utilities',
     },
     tools: {
+      arsenal: 'Arsenal',
+      'arsenal-desc': "The world's open security tools, with GitHub links, live stars and clone commands",
+      'tool-builder': 'Tool Builder',
+      'tool-builder-desc': 'Write a new security tool from the browser and watch it run',
       'terminal-ngrok': 'Terminal + Ngrok',
       'terminal-ngrok-desc': 'Real browser terminal with WebSocket, multi-shell, and ngrok tunnel',
       'google-dorks': 'Google Dorks',
@@ -238,6 +243,7 @@ const i18n = {
     navAllTools: 'همه ابزارها',
     footer: 'ساخته شده توسط Nima Ha',
     categories: {
+      arsenal: 'زرادخانه',
       'red-team': 'تیم قرمز',
       'blue-team': 'تیم آبی',
       recon: 'شبکه و شناسایی',
@@ -249,6 +255,10 @@ const i18n = {
       utility: 'ابزارهای کاربردی',
     },
     tools: {
+      arsenal: 'زرادخانه',
+      'arsenal-desc': 'ابزارهای امنیتی متن‌باز دنیا، با لینک گیت‌هاب، ستاره و دستور کلون',
+      'tool-builder': 'ابزارساز',
+      'tool-builder-desc': 'یک ابزار امنیتی تازه را در مرورگر بنویس و اجرایش را ببین',
       'terminal-ngrok': 'ترمینال + Ngrok',
       'terminal-ngrok-desc': 'ترمینال واقعی با WebSocket، شل‌های چندگانه و تونل ngrok',
       'google-dorks': 'گوگل دورک',
@@ -437,10 +447,11 @@ const i18n = {
 function tr(key) { const keys = key.split('.'); let v = i18n[state.lang]; for (const k of keys) { v = v?.[k]; } return v ?? key; }
 
 // ── Tool Registry ─────────────────────────────────────
-const CATEGORIES = ['red-team', 'blue-team', 'recon', 'payload', 'system', 'crypto', 'config', 'nova-proxy', 'utility'];
-const CATEGORY_EMOJI = { 'red-team':'🔴','blue-team':'🔵', recon:'🌐', payload:'💣', system:'🖥️', crypto:'🔐', config:'⚙️', 'nova-proxy':'🛡️', utility:'📦' };
+const CATEGORIES = ['arsenal','red-team', 'blue-team', 'recon', 'payload', 'system', 'crypto', 'config', 'nova-proxy', 'utility'];
+const CATEGORY_EMOJI = { arsenal:'🗄️','red-team':'🔴','blue-team':'🔵', recon:'🌐', payload:'💣', system:'🖥️', crypto:'🔐', config:'⚙️', 'nova-proxy':'🛡️', utility:'📦' };
 
 const TOOLS = [
+  { id:'arsenal', cat:'arsenal' }, { id:'tool-builder', cat:'arsenal' },
   // Red Team
   { id:'reverse-shell',  cat:'red-team' }, { id:'xss-payloads',   cat:'red-team' },
   { id:'sqli-payloads',  cat:'red-team' }, { id:'lfi-payloads',   cat:'red-team' },
@@ -527,7 +538,7 @@ function render() {
           <button id="hamburgerBtn" class="btn btn-icon btn-ghost jn-sidebar-hidden" aria-label="Menu" style="font-size:1.25rem;padding:6px">☰</button>
           <a href="#" id="logoBtn" style="display:inline-flex;align-items:center;gap:8px;padding:4px 8px;border-radius:8px;font-size:1.05rem;font-weight:600;text-decoration:none;color:var(--foreground);white-space:nowrap">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-            <span class="tracking-tight"><span style="font-weight:700">Maddix</span> <span style="font-weight:300;opacity:.8">Tools</span></span>
+            <span class="tracking-tight"><span style="font-weight:700">Dark</span><span style="font-weight:300;opacity:.8">net</span></span>
           </a>
         </div>
         <button id="topbarSearchBtn" class="topbar-search" aria-label="${tr('search')}" title="${tr('search')}">
@@ -547,7 +558,7 @@ function render() {
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span id="langBtnText" style="font-weight:600">${state.lang==='fa'?'FA':'EN'}</span>
           </button>
-          <a href="https://github.com/nima-ha/Maddix-tools" target="_blank" rel="noopener" class="btn btn-ghost jn-desktop-only" style="font-size:.8125rem;padding:.375rem .75rem;white-space:nowrap">GitHub</a>
+          <a href="https://github.com/maddixmhn/Maddix-tools" target="_blank" rel="noopener" class="btn btn-ghost jn-desktop-only" style="font-size:.8125rem;padding:.375rem .75rem;white-space:nowrap">GitHub</a>
         </div>
       </div>
     </nav>
@@ -606,7 +617,7 @@ function render() {
     </main>
     </div>
 
-    <footer>${tr('footer')} &mdash; <a href="https://github.com/nima-ha/Maddix-tools" target="_blank" rel="noopener" style="text-decoration:underline">GitHub</a></footer>
+    <footer>${tr('footer')} &mdash; <a href="https://github.com/maddixmhn/Maddix-tools" target="_blank" rel="noopener" style="text-decoration:underline">GitHub</a></footer>
 
     <!-- Mobile Menu -->
     <div id="mobileMenuOverlay" class="hidden" style="position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.4)"></div>
@@ -689,7 +700,7 @@ function renderToolGrid() {
   if (tools.length === 0) { grid.innerHTML = ''; noRes.classList.remove('hidden'); return; }
   noRes.classList.add('hidden');
   grid.innerHTML = tools.map(tool => {
-    const emoji = { 'red-team':'🔴','blue-team':'🔵',recon:'🌐',payload:'💣',system:'🖥️',crypto:'🔐',config:'⚙️',utility:'📦' }[tool.cat]||'🔧';
+    const emoji = { arsenal:'🗄️','red-team':'🔴','blue-team':'🔵',recon:'🌐',payload:'💣',system:'🖥️',crypto:'🔐',config:'⚙️',utility:'📦' }[tool.cat]||'🔧';
     return `<div class="jn-card tool-card" data-tool="${tool.id}" style="cursor:pointer;padding:16px;border-radius:var(--radius)">
       <span class="card-emoji">${emoji}</span>
       <h3 style="margin:0 0 4px;font-size:1rem;font-weight:600;padding-right:2rem">${tr('tools.'+tool.id)}</h3>
@@ -1040,7 +1051,7 @@ function rerender() {
     if (label) label.textContent = cat ? tr('categories.'+cat) : tr('navAllTools');
     if (count) count.textContent = cat ? TOOLS.filter(t=>t.cat===cat).length : TOOLS.length;
   });
-  document.querySelector('footer').innerHTML = tr('footer')+' &mdash; <a href="https://github.com/nima-ha/Maddix-tools" target="_blank" rel="noopener" style="text-decoration:underline">GitHub</a>';
+  document.querySelector('footer').innerHTML = tr('footer')+' &mdash; <a href="https://github.com/maddixmhn/Maddix-tools" target="_blank" rel="noopener" style="text-decoration:underline">GitHub</a>';
   // About section
   const aboutTitle = document.getElementById('aboutTitle');
   const aboutDesc = document.getElementById('aboutDesc');
