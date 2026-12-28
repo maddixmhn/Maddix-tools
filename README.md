@@ -1,4 +1,4 @@
-# Maddix Tools
+# Darknet (Maddix Tools)
 
 [فارسی](README.fa.md) · [Live](https://maddixtools.vercel.app)
 
