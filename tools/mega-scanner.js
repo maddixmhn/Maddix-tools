@@ -39,7 +39,7 @@ export default function render(lang) {
         </div>
         <div>
           <label class="label">${t('پورت‌ها', 'Ports')}</label>
-          <div style="display:flex;flex-wrap:wrap;gap:4px">${commonPorts.map(p => `<label style="display:inline-flex;align-items:center;gap:4px;padding:2px 6px;background:var(--bg-3);border-radius:6px;font-size:.8rem"><input type="checkbox" class="ms-port" value="${p}" ${[443,80].includes(p)?'checked':''}> ${p}</label>`).join('')}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px">${commonPorts.map(p => `<label style="display:inline-flex;align-items:center;gap:4px;padding:2px 6px;background:var(--bg-3);border-radius:6px;font-size:.92rem"><input type="checkbox" class="ms-port" value="${p}" ${[443,80].includes(p)?'checked':''}> ${p}</label>`).join('')}</div>
           <div class="grid two" style="margin-top:8px">
             <div><label class="label">${t('همزمانی', 'Concurrency')}</label><input id="ms-conc" class="field" type="number" value="20" min="1" max="100"></div>
             <div><label class="label">${t('تعداد', 'Count')}</label><input id="ms-count" class="field" type="number" value="30" min="1" max="500"></div>
@@ -93,33 +93,33 @@ export default function render(lang) {
   <div id="ms-cdn" class="mstab-content" style="display:none">
     <div class="panel">
       <div class="flex" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-        <div style="background:rgba(0,255,179,.07);border:1px solid rgba(0,255,179,.18);color:var(--accent);padding:4px 14px;border-radius:20px;font-size:.72rem;font-family:monospace;letter-spacing:1px"><span id="ms-cdn-isp">${t('شناسایی ISP...', 'Detecting ISP...')}</span></div>
-        <span style="font-size:.78rem;color:var(--text-2)" id="ms-cdn-ip">...</span>
+        <div style="background:rgba(0,255,179,.07);border:1px solid rgba(0,255,179,.18);color:var(--ink);padding:4px 14px;border-radius:20px;font-size:.86rem;font-family:monospace;letter-spacing:1px"><span id="ms-cdn-isp">${t('شناسایی ISP...', 'Detecting ISP...')}</span></div>
+        <span style="font-size:.86rem;color:var(--text-2)" id="ms-cdn-ip">...</span>
       </div>
       <h3 class="section-title">${t('اسکنر پیشرفته CDN', 'Advanced CDN Scanner')}</h3>
-      <h4 class="subtle" style="font-size:.82rem;margin:4px 0 8px">${t('انتخاب CDN', 'Select CDN')}</h4>
+      <h4 class="subtle" style="font-size:.92rem;margin:4px 0 8px">${t('انتخاب CDN', 'Select CDN')}</h4>
       <div class="flex" style="gap:8px;flex-wrap:wrap;margin-bottom:8px" id="ms-cdn-cards">
         <div class="cdn-card-ms on" data-cdnc="akamai" style="padding:12px;border:1px solid var(--border);border-radius:10px;cursor:pointer;min-width:130px;flex:1;text-align:center;transition:all .2s;background:var(--bg-3)">
-          <div style="font-size:.72rem;color:var(--text-2)">⚡ Akamai</div>
-          <div class="subtle" style="font-size:.7rem">30% ${t('اینترنت', 'of internet')}</div>
+          <div style="font-size:.86rem;color:var(--text-2)">⚡ Akamai</div>
+          <div class="subtle" style="font-size:.86rem">30% ${t('اینترنت', 'of internet')}</div>
         </div>
         <div class="cdn-card-ms" data-cdnc="google" style="padding:12px;border:1px solid var(--border);border-radius:10px;cursor:pointer;min-width:130px;flex:1;text-align:center;transition:all .2s;background:var(--bg-3)">
-          <div style="font-size:.72rem;color:var(--text-2)">🔵 Google CDN</div>
-          <div class="subtle" style="font-size:.7rem">googleapis</div>
+          <div style="font-size:.86rem;color:var(--text-2)">🔵 Google CDN</div>
+          <div class="subtle" style="font-size:.86rem">googleapis</div>
         </div>
         <div class="cdn-card-ms" data-cdnc="cloudfront" style="padding:12px;border:1px solid var(--border);border-radius:10px;cursor:pointer;min-width:130px;flex:1;text-align:center;transition:all .2s;background:var(--bg-3)">
-          <div style="font-size:.72rem;color:var(--text-2)">🟠 CloudFront</div>
-          <div class="subtle" style="font-size:.7rem">AWS</div>
+          <div style="font-size:.86rem;color:var(--text-2)">🟠 CloudFront</div>
+          <div class="subtle" style="font-size:.86rem">AWS</div>
         </div>
         <div class="cdn-card-ms" data-cdnc="azure" style="padding:12px;border:1px solid var(--border);border-radius:10px;cursor:pointer;min-width:130px;flex:1;text-align:center;transition:all .2s;background:var(--bg-3)">
-          <div style="font-size:.72rem;color:var(--text-2)">🔷 Azure</div>
-          <div class="subtle" style="font-size:.7rem">Microsoft</div>
+          <div style="font-size:.86rem;color:var(--text-2)">🔷 Azure</div>
+          <div class="subtle" style="font-size:.86rem">Microsoft</div>
         </div>
       </div>
       <div style="margin-bottom:8px">
-        <label class="label" style="font-size:.78rem">🔒 ${t('SNI Hostname', 'SNI Hostname')}</label>
+        <label class="label" style="font-size:.86rem">🔒 ${t('SNI Hostname', 'SNI Hostname')}</label>
         <div id="ms-cdn-sni-list" class="flex" style="gap:4px;flex-wrap:wrap;margin-top:4px"></div>
-        <div class="sni-output" id="ms-cdn-sni-sel" style="background:var(--bg-3);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:.78rem;font-family:monospace;margin-top:4px;color:var(--accent);user-select:all;cursor:text"></div>
+        <div class="sni-output" id="ms-cdn-sni-sel" style="background:var(--bg-3);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:.86rem;font-family:monospace;margin-top:4px;color:var(--ink);user-select:all;cursor:text"></div>
       </div>
       <div class="flex" style="gap:6px;flex-wrap:wrap;margin-bottom:8px">
         <button class="chip" onclick="document.getElementById('ms-cdn-preset').value='quick';msCdnScan()">⚡ ${t('سریع', 'Quick')}</button>
@@ -157,8 +157,8 @@ export default function render(lang) {
         <div class="table-scroll"><table><thead><tr><th>#</th><th>IP</th><th>${t('CDN', 'CDN')}</th><th>${t('پینگ', 'Ping')}</th><th>${t('وضعیت', 'Status')}</th><th>${t('کیفیت', 'Quality')}</th></tr></thead><tbody id="ms-cdn-tbody"></tbody></table></div>
       </div>
       <div class="copy-section" id="ms-cdn-copy-section" style="margin-top:10px;display:none">
-        <label class="label" style="font-size:.78rem">📋 ${t('IPهای زنده', 'Live IPs')}</label>
-        <div id="ms-cdn-copy-box" style="background:var(--bg-3);border:1px solid var(--accent);border-radius:8px;padding:10px;font-family:monospace;font-size:.78rem;color:var(--accent);user-select:all;cursor:text;line-height:1.6"></div>
+        <label class="label" style="font-size:.86rem">📋 ${t('IPهای زنده', 'Live IPs')}</label>
+        <div id="ms-cdn-copy-box" style="background:var(--bg-3);border:1px solid var(--accent);border-radius:8px;padding:10px;font-family:monospace;font-size:.86rem;color:var(--ink);user-select:all;cursor:text;line-height:1.6"></div>
         <div class="flex" style="gap:8px;margin-top:6px">
           <button class="secondary-btn" id="ms-cdn-copy-btn">📋 ${t('کپی', 'Copy')}</button>
           <button class="secondary-btn" id="ms-cdn-dl-btn">💾 TXT</button>
@@ -203,7 +203,7 @@ export default function render(lang) {
       <h3 class="section-title">${t('تست سرعت', 'Speed Test')}</h3>
       <p class="subtle">${t('اندازه‌گیری پهنای باند با دانلود فایل آزمایشی', 'Measure bandwidth by downloading a test file')}</p>
       <div style="margin:24px 0">
-        <div style="font-size:3rem;font-weight:700;color:var(--accent)" id="ms-speed-result">-</div>
+        <div style="font-size:3rem;font-weight:700;color:var(--ink)" id="ms-speed-result">-</div>
         <div class="subtle">Mbps</div>
       </div>
       <div id="ms-speed-details" class="flex" style="justify-content:center;gap:24px;margin-bottom:16px">
@@ -424,13 +424,13 @@ export function init(lang) {
       if(!CDN_DATA[key])return;
       CDN_DATA[key].ranges.forEach(c=>{
         const chip=document.createElement('span');
-        chip.style.cssText='padding:4px 8px;border:1px solid var(--border);border-radius:6px;font-size:.72rem;font-family:monospace;cursor:pointer;background:var(--bg-3);transition:all.15s';
+        chip.style.cssText='padding:4px 8px;border:1px solid var(--border);border-radius:6px;font-size:.86rem;font-family:monospace;cursor:pointer;background:var(--bg-3);transition:all.15s';
         chip.textContent=c+' '+key;
         chip.onclick=()=>{
           const ta=document.getElementById('ms-cdn-ipta');
           const lines=ta.value.split('\n').map(l=>l.trim()).filter(Boolean);
           if(lines.includes(c)){ta.value=lines.filter(l=>l!==c).join('\n');chip.style.borderColor='var(--border)';}
-          else{ta.value+=(ta.value?'\n':'')+c;chip.style.borderColor='var(--accent)';}
+          else{ta.value+=(ta.value?'\n':'')+c;chip.style.borderColor='var(--ink)';}
         };
         wrap.appendChild(chip);
       });
@@ -444,7 +444,7 @@ export function init(lang) {
       if(!CDN_DATA[key])return;
       CDN_DATA[key].snis.forEach(sni=>{
         const el=document.createElement('span');
-        el.style.cssText='padding:3px 8px;border:1px solid '+(sni===selSNI?'var(--accent)':'var(--border)')+';border-radius:5px;font-size:.72rem;font-family:monospace;cursor:pointer;background:'+(sni===selSNI?'rgba(0,255,179,.1)':'var(--bg-3)')+';color:'+(sni===selSNI?'var(--accent)':'var(--text-2)');
+        el.style.cssText='padding:3px 8px;border:1px solid '+(sni===selSNI?'var(--accent)':'var(--border)')+';border-radius:5px;font-size:.86rem;font-family:monospace;cursor:pointer;background:'+(sni===selSNI?'rgba(0,255,179,.1)':'var(--bg-3)')+';color:'+(sni===selSNI?'var(--accent)':'var(--text-2)');
         el.textContent=sni;
         el.onclick=()=>{selSNI=sni;renderSNIsCDN();document.getElementById('ms-cdn-sni-sel').textContent=sni;};
         list.appendChild(el);
@@ -519,7 +519,7 @@ export function init(lang) {
         done++;
         const q=ok?ping<200?'عالی':ping<500?'خوب':'ضعیف':'—';
         const row=document.createElement('tr');
-        row.innerHTML=`<td>${done}</td><td><code>${ip}</code></td><td style="font-size:.72rem">${[...selCDN].find(k=>CDN_DATA[k]?.ranges.some(r=>ip.startsWith(r.split('/')[0].split('.').slice(0,2).join('.'))))||'-'}</td><td>${ping?Math.round(ping)+'ms':'-'}</td><td><span class="status ${ok?'good':'bad'}">${ok?t('باز','Open'):t('بسته','Closed')}</span></td><td>${q}</td>`;
+        row.innerHTML=`<td>${done}</td><td><code>${ip}</code></td><td style="font-size:.86rem">${[...selCDN].find(k=>CDN_DATA[k]?.ranges.some(r=>ip.startsWith(r.split('/')[0].split('.').slice(0,2).join('.'))))||'-'}</td><td>${ping?Math.round(ping)+'ms':'-'}</td><td><span class="status ${ok?'good':'bad'}">${ok?t('باز','Open'):t('بسته','Closed')}</span></td><td>${q}</td>`;
         tbody.appendChild(row);
         if(ok)cdnResults.push({ip,ping});
         bar.style.width=`${(done/total*100).toFixed(1)}%`;
@@ -579,7 +579,7 @@ export function init(lang) {
       const types=type==='ALL'?['A','AAAA','MX','CNAME','TXT','NS','SOA']:[type];
       let allAnswers=[];
       for(const rt of types){const data=await dnsQuery(domain,rt);if(data.Answer)allAnswers.push(...data.Answer.map(a=>({...a,queryType:rt})));}
-      tbody.innerHTML=allAnswers.length?allAnswers.map(a=>`<tr><td>${typeName(a.type)||a.queryType}</td><td style="font-size:.82rem">${a.name}</td><td style="font-size:.82rem">${a.data}</td><td>${a.TTL||'-'}</td></tr>`).join(''):`<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--text-3)">${t('رکوردی یافت نشد','No records')}</td></tr>`;
+      tbody.innerHTML=allAnswers.length?allAnswers.map(a=>`<tr><td>${typeName(a.type)||a.queryType}</td><td style="font-size:.92rem">${a.name}</td><td style="font-size:.92rem">${a.data}</td><td>${a.TTL||'-'}</td></tr>`).join(''):`<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--text-3)">${t('رکوردی یافت نشد','No records')}</td></tr>`;
     }catch(e){tbody.innerHTML=`<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--danger)">${t('خطا','Error')}: ${e.message}</td></tr>`;}
   });
 

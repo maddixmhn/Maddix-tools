@@ -314,7 +314,7 @@ export default function(lang) {
   '</div>';
 
   // Project selection cards
-  html += '<h3 style="font-size:.8125rem;font-weight:600;color:var(--muted-foreground);margin:0 0 10px">' +
+  html += '<h3 style="font-size:.92rem;font-weight:600;color:var(--muted-foreground);margin:0 0 10px">' +
     (f ? '۱) نوع پروژه را انتخاب کن' : '1) Select your project type') + '</h3>';
   html += '<div id="scn-projects" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:20px">';
   PROJECTS.forEach(p => {
@@ -322,14 +322,14 @@ export default function(lang) {
       '<span style="font-size:1.5rem;line-height:1">' + p.icon + '</span>' +
       '<span style="min-width:0">' +
         '<span style="display:block;font-weight:600;font-size:.875rem">' + (f ? p.nameFa : p.name) + '</span>' +
-        '<span style="display:block;font-size:.72rem;color:var(--muted-foreground);margin-top:2px;line-height:1.4">' + (f ? p.descFa : p.desc) + '</span>' +
+        '<span style="display:block;font-size:.86rem;color:var(--muted-foreground);margin-top:2px;line-height:1.4">' + (f ? p.descFa : p.desc) + '</span>' +
       '</span>' +
     '</button>';
   });
   html += '</div>';
 
   // Objective select
-  html += '<h3 style="font-size:.8125rem;font-weight:600;color:var(--muted-foreground);margin:0 0 10px">' +
+  html += '<h3 style="font-size:.92rem;font-weight:600;color:var(--muted-foreground);margin:0 0 10px">' +
     (f ? '۲) هدف از این ارزیابی چیست؟' : '2) What is the objective of this assessment?') + '</h3>';
   html += '<select id="scn-goal" style="width:100%;max-width:520px;padding:10px 12px;border:1px solid var(--input);border-radius:8px;background:var(--card);color:var(--foreground);font-size:.875rem;margin-bottom:20px">' +
     '<option value="compliance">' + (f ? 'تست نفوذ کامل (کاملترین پوشش)' : 'Full pentest (most complete coverage)') + '</option>' +
@@ -347,7 +347,7 @@ export default function(lang) {
 
   html += '<div style="margin-top:16px;padding:14px;background:var(--muted);border-radius:var(--radius)">' +
     '<h4 style="margin:0 0 8px;font-size:.875rem">' + (f ? '⚠️ نکته قانونی' : '⚠️ Legal notice') + '</h4>' +
-    '<p style="margin:0;font-size:.78rem;color:var(--muted-foreground);line-height:1.6">' +
+    '<p style="margin:0;font-size:.86rem;color:var(--muted-foreground);line-height:1.6">' +
       (f ? 'فقط روی سیستمهایی تست کن که مجوز کتبی داری. این ابزار قالب آموزشی است و جایگزین روششناسی رسمی نیست.' : 'Only test systems you have written authorization for. This is an educational template, not a replacement for official methodology.') +
     '</p>' +
   '</div>';
@@ -382,17 +382,17 @@ function buildScenario(project, goal, f) {
   h += '<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap">' +
     '<span style="font-size:2rem">' + project.icon + '</span>' +
     '<div style="flex:1;min-width:200px">' +
-      '<div style="font-size:.6875rem;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground);margin-bottom:2px">' + (f ? 'سناریوی' : 'Scenario') + ' · ' + goalTitles[goal] + '</div>' +
+      '<div style="font-size:.8rem;font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground);margin-bottom:2px">' + (f ? 'سناریوی' : 'Scenario') + ' · ' + goalTitles[goal] + '</div>' +
       '<h3 style="margin:0;font-size:1.25rem;font-weight:700">' + (f ? project.nameFa : project.name) + '</h3>' +
     '</div>' +
-    '<span style="font-size:.72rem;color:var(--muted-foreground);background:var(--muted);border-radius:6px;padding:4px 10px">' + desc[goal] + '</span>' +
+    '<span style="font-size:.86rem;color:var(--muted-foreground);background:var(--muted);border-radius:6px;padding:4px 10px">' + desc[goal] + '</span>' +
   '</div>';
 
   h += '<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px">';
   project.phases.forEach((ph, idx) => {
     h += '<div class="scn-phase" style="border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--card)">' +
       '<div style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--muted);cursor:pointer" data-phase-toggle="' + idx + '">' +
-        '<span style="display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--action);color:var(--action-foreground);font-size:.75rem;font-weight:700">' + (idx + 1) + '</span>' +
+        '<span style="display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--action);color:var(--action-foreground);font-size:.86rem;font-weight:700">' + (idx + 1) + '</span>' +
         '<span style="font-weight:600;font-size:.9375rem">' + (f ? ph.nameFa : ph.name) + '</span>' +
         '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-left:auto;transition:transform .2s" data-phase-chevron="' + idx + '"><path d="m6 9 6 6 6-6"/></svg>' +
       '</div>' +
@@ -404,7 +404,7 @@ function buildScenario(project, goal, f) {
         h += '<div style="display:flex;flex-wrap:wrap;gap:6px">' +
           task.tools.map(tid => {
             const name = (f ? { 'subdomain-finder': 'یاب زیردامنه', 'whois-lookup': 'استعلام WHOIS', 'ip-info': 'اطلاعات IP', 'http-headers': 'هدرهای HTTP', 'url-analyzer': 'تحلیل URL', 'google-dorks': 'دورک گوگل', 'network-checker': 'بررسی شبکه', 'sqli-payloads': 'پیلودهای SQLi', 'xss-payloads': 'پیلودهای XSS', 'lfi-payloads': 'پیلودهای LFI', 'jwt-decoder': 'رمزگشای JWT', 'http-repeater': 'تکرارگر HTTP', 'reverse-shell': 'شل معکوس', 'notepad': 'یادداشت', 'markdown-preview': 'پیشنمایش مارکداون', 'ip-scanner': 'اسکنر IP', 'port-scanner': 'اسکنر پورت', 'port-reference': 'مرجع پورت', 'network-diag': 'تشخیص شبکه', 'msf-commands': 'دستورات MSF', 'msf-venom': 'MSF Venom', 'password-tools': 'ابزار رمز عبور', 'tunnel-tools': 'ابزار تونل', 'fsociety-tools': 'کیت Fsociety', 'dns-lookup': 'استعلام DNS', 'osint-arsenal': 'اسلحهخانه OSINT', 'email-extractor': 'استخراج ایمیل', 'env-wizard': 'جادوگر محیط', 'ngrok-tunnel': 'تونل Ngrok', 'aes-crypto': 'رمزنگاری AES', 'tty-shell': 'شل TTY' }[tid] : tid);
-            return '<a href="#" data-scn-tool="' + tid + '" style="font-size:.72rem;padding:3px 10px;border:1px solid var(--border);border-radius:6px;background:var(--muted);color:var(--foreground);text-decoration:none">🔧 ' + name + '</a>';
+            return '<a href="#" data-scn-tool="' + tid + '" style="font-size:.86rem;padding:3px 10px;border:1px solid var(--border);border-radius:6px;background:var(--muted);color:var(--foreground);text-decoration:none">🔧 ' + name + '</a>';
           }).join('') +
         '</div>';
       }
@@ -414,7 +414,7 @@ function buildScenario(project, goal, f) {
   });
   h += '</div>';
 
-  h += '<div style="padding:12px 16px;border:1px solid var(--border);border-left:3px solid var(--warning);border-radius:8px;background:var(--muted);font-size:.78rem;color:var(--muted-foreground)">' + legal + '</div>';
+  h += '<div style="padding:12px 16px;border:1px solid var(--border);border-left:3px solid var(--warning);border-radius:8px;background:var(--muted);font-size:.86rem;color:var(--muted-foreground)">' + legal + '</div>';
 
   h += '<button id="scn-download" class="btn btn-ghost" style="margin-top:16px">' + (f ? '⬇️ دانلود سناریو (TXT)' : '⬇️ Download scenario (TXT)') + '</button>';
   h += '</div>';

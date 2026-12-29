@@ -147,17 +147,17 @@ export default function render(lang) {
   ].map(c => `<div style="flex:1;min-width:150px;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:12px;text-align:center">
       <div style="font-size:1.3rem">${c.icon}</div>
       <div style="font-size:1.25rem;font-weight:700;margin-top:4px">${c.value}</div>
-      <div style="font-size:.72rem;color:var(--muted-foreground);margin-top:2px">${c.label}</div>
+      <div style="font-size:.86rem;color:var(--muted-foreground);margin-top:2px">${c.label}</div>
     </div>`).join('');
 
   const tierBadges = [
-    { key:'sub', icon:'💳', label:T('سابسکریپشن','Subscription'), count: tierCount.sub, color:'#f59e0b' },
-    { key:'cheap', icon:'🏷️', label:T('ارزان','Cheap'), count: tierCount.cheap, color:'#3b82f6' },
-    { key:'free', icon:'🎁', label:T('رایگان','FREE'), count: tierCount.free, color:'#22c55e' },
+    { key:'sub', icon:'💳', label:T('سابسکریپشن','Subscription'), count: tierCount.sub, color:'var(--warn)' },
+    { key:'cheap', icon:'🏷️', label:T('ارزان','Cheap'), count: tierCount.cheap, color:'var(--ink)' },
+    { key:'free', icon:'🎁', label:T('رایگان','FREE'), count: tierCount.free, color:'var(--ok)' },
   ].map(t => `<div style="flex:1;min-width:130px;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:12px;text-align:center">
       <div style="font-size:1.1rem">${t.icon} ${t.label}</div>
       <div style="font-size:1.6rem;font-weight:800;color:${t.color};margin-top:2px">${t.count}</div>
-      <div style="font-size:.7rem;color:var(--muted-foreground)">${T('پروایدر فعال','active providers')}</div>
+      <div style="font-size:.86rem;color:var(--muted-foreground)">${T('پروایدر فعال','active providers')}</div>
     </div>`).join('');
 
   return `
@@ -165,13 +165,13 @@ export default function render(lang) {
   <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
     <span style="font-size:2rem">🔀</span>
     <div style="flex:1;min-width:220px">
-      <h2 style="margin:0;font-size:1.4rem;font-weight:800;letter-spacing:-.02em">AI Router <span style="color:var(--accent)">·</span> ${T('یک روتر، همه پروایدرها','One router, all providers')}</h2>
-      <p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.8125rem">${T('گیتوی هوشمند بین ابزارهای شما و پروایدرهای AI — fallback سه‌لایه، صفر قطعی', 'Smart gateway between your tools and AI providers — 3-tier fallback, zero downtime')}</p>
+      <h2 style="margin:0;font-size:1.4rem;font-weight:800;letter-spacing:-.02em">AI Router <span style="color:var(--ink)">·</span> ${T('یک روتر، همه پروایدرها','One router, all providers')}</h2>
+      <p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.92rem">${T('گیتوی هوشمند بین ابزارهای شما و پروایدرهای AI — fallback سه‌لایه، صفر قطعی', 'Smart gateway between your tools and AI providers — 3-tier fallback, zero downtime')}</p>
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap">
-      <span style="background:var(--muted);border-radius:999px;padding:4px 10px;font-size:.75rem;font-weight:700">16 ${T('پروایدر','providers')}</span>
-      <span style="background:var(--muted);border-radius:999px;padding:4px 10px;font-size:.75rem;font-weight:700">3 ${T('لایه','tiers')}</span>
-      <a href="https://github.com/decolua/9router" target="_blank" rel="noopener" style="background:var(--muted);border-radius:999px;padding:4px 10px;font-size:.75rem;font-weight:700;text-decoration:none;color:var(--foreground)">GitHub ↗</a>
+      <span style="background:var(--muted);border-radius:999px;padding:4px 10px;font-size:.86rem;font-weight:700">16 ${T('پروایدر','providers')}</span>
+      <span style="background:var(--muted);border-radius:999px;padding:4px 10px;font-size:.86rem;font-weight:700">3 ${T('لایه','tiers')}</span>
+      <a href="https://github.com/decolua/9router" target="_blank" rel="noopener" style="background:var(--muted);border-radius:999px;padding:4px 10px;font-size:.86rem;font-weight:700;text-decoration:none;color:var(--foreground)">GitHub ↗</a>
     </div>
   </div>
 
@@ -179,11 +179,11 @@ export default function render(lang) {
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">${tierBadges}</div>
 
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:8px" id="arTabs">
-    <button class="ar-tab active" data-panel="overview" style="padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:.8125rem;font-weight:600;cursor:pointer">📊 ${T('مرور','Overview')}</button>
-    <button class="ar-tab" data-panel="providers" style="padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:.8125rem;font-weight:600;cursor:pointer">🧩 ${T('پروایدرها','Providers')}</button>
-    <button class="ar-tab" data-panel="router" style="padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:.8125rem;font-weight:600;cursor:pointer">🔀 ${T('مسیریاب','Router')}</button>
-    <button class="ar-tab" data-panel="usage" style="padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:.8125rem;font-weight:600;cursor:pointer">📈 ${T('مصرف','Usage')}</button>
-    <button class="ar-tab" data-panel="translator" style="padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:.8125rem;font-weight:600;cursor:pointer">🔄 ${T('مترجم فرمت','Translator')}</button>
+    <button class="ar-tab active" data-panel="overview" style="padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:.92rem;font-weight:600;cursor:pointer">📊 ${T('مرور','Overview')}</button>
+    <button class="ar-tab" data-panel="providers" style="padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:.92rem;font-weight:600;cursor:pointer">🧩 ${T('پروایدرها','Providers')}</button>
+    <button class="ar-tab" data-panel="router" style="padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:.92rem;font-weight:600;cursor:pointer">🔀 ${T('مسیریاب','Router')}</button>
+    <button class="ar-tab" data-panel="usage" style="padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:.92rem;font-weight:600;cursor:pointer">📈 ${T('مصرف','Usage')}</button>
+    <button class="ar-tab" data-panel="translator" style="padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:.92rem;font-weight:600;cursor:pointer">🔄 ${T('مترجم فرمت','Translator')}</button>
   </div>
 
   <div id="arPanel-overview" class="ar-panel">${overviewHtml(f, st)}</div>
@@ -207,14 +207,14 @@ function overviewHtml(f, st) {
         return `<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:6px">
           <span style="font-size:1.2rem">${p.icon}</span>
           <div style="flex:1;min-width:0">
-            <div style="font-size:.8125rem;font-weight:600">${p.name} <span style="font-size:.65rem;color:var(--muted-foreground)">${key ? '· API' : ''}</span></div>
-            <div style="font-size:.68rem;color:var(--muted-foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m}</div>
+            <div style="font-size:.92rem;font-weight:600">${p.name} <span style="font-size:.8rem;color:var(--muted-foreground)">${key ? '· API' : ''}</span></div>
+            <div style="font-size:.8rem;color:var(--muted-foreground);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m}</div>
           </div>
-          <span style="font-size:.68rem;color:${tierColor(p.tier)};font-weight:700">${TIER_LABEL[p.tier][f?'fa':'en']}</span>
+          <span style="font-size:.8rem;color:${tierColor(p.tier)};font-weight:700">${TIER_LABEL[p.tier][f?'fa':'en']}</span>
           <div style="width:70px;height:6px;border-radius:99px;background:var(--muted);overflow:hidden"><div style="height:100%;width:${pct}%;background:${tierColor(p.tier)}"></div></div>
         </div>`;
       }).join('')
-    : `<div style="padding:24px;text-align:center;color:var(--muted-foreground);font-size:.8125rem">${T('هنوز پروایدری فعال نشده — از تب «پروایدرها» شروع کن','No active providers yet — start from the Providers tab')}</div>`;
+    : `<div style="padding:24px;text-align:center;color:var(--muted-foreground);font-size:.92rem">${T('هنوز پروایدری فعال نشده — از تب «پروایدرها» شروع کن','No active providers yet — start from the Providers tab')}</div>`;
 
   return `
     <div style="padding:16px;background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:12px">
@@ -223,12 +223,12 @@ function overviewHtml(f, st) {
     </div>
     <div style="padding:14px;background:var(--card);border:1px solid var(--border);border-radius:12px">
       <h3 style="margin:0 0 8px;font-size:.9375rem;font-weight:700">⚡ ${T('Fallback سه‌لایه','3-Tier Fallback')}</h3>
-      <p style="margin:0;font-size:.78rem;color:var(--muted-foreground);line-height:1.7">
+      <p style="margin:0;font-size:.86rem;color:var(--muted-foreground);line-height:1.7">
         ${T('مسیریاب به‌صورت خودکار از پروایدرهای سابسکریپشن شروع می‌کند؛ وقتی کوتا تمام شد به لایه ارزان و در نهایت رایگان می‌رود — بدون قطعی.', 'The router automatically starts with Subscription providers; when quota runs out it falls back to Cheap, then FREE — zero downtime.')}
       </p>
       <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
-        <span style="font-size:.72rem;padding:3px 10px;border-radius:99px;background:#fef3c7;color:#92400e">💳 Sub → Cheap → FREE</span>
-        <span style="font-size:.72rem;padding:3px 10px;border-radius:99px;background:#dcfce7;color:#166534">⚡ ${T('پایان کوتا = جابه‌جایی خودکار','quota out = auto switch')}</span>
+        <span style="font-size:.86rem;padding:3px 10px;border-radius:99px;background:#fef3c7;color:#92400e">💳 Sub → Cheap → FREE</span>
+        <span style="font-size:.86rem;padding:3px 10px;border-radius:99px;background:#dcfce7;color:#166534">⚡ ${T('پایان کوتا = جابه‌جایی خودکار','quota out = auto switch')}</span>
       </div>
     </div>`;
 }
@@ -248,21 +248,21 @@ function providersHtml(f, st) {
         <span style="font-size:1.4rem">${p.icon}</span>
         <div style="flex:1;min-width:0">
           <div style="font-size:.85rem;font-weight:700">${p.name}</div>
-          <div style="font-size:.65rem;color:${tierColor(p.tier)};font-weight:700">${TIER_LABEL[p.tier][f?'fa':'en']} · $${p.costIn}/$${p.costOut} ${T('هر میلیون','per M')}</div>
+          <div style="font-size:.8rem;color:${tierColor(p.tier)};font-weight:700">${TIER_LABEL[p.tier][f?'fa':'en']} · $${p.costIn}/$${p.costOut} ${T('هر میلیون','per M')}</div>
         </div>
-        <label style="display:inline-flex;align-items:center;gap:5px;font-size:.72rem;cursor:pointer">
+        <label style="display:inline-flex;align-items:center;gap:5px;font-size:.86rem;cursor:pointer">
           <input type="checkbox" class="ar-enable" data-pid="${p.id}" ${enabled ? 'checked' : ''} style="accent-color:var(--accent)"> ${T('فعال','On')}
         </label>
       </div>
-      <select class="ar-model" data-pid="${p.id}" style="width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--input);background:var(--background);color:var(--foreground);font-size:.75rem;outline:none">${modelsOpts}</select>
-      <input type="password" class="ar-key" data-pid="${p.id}" placeholder="${T('کلید API...','API key...')}" value="${esc(key)}" style="width:100%;box-sizing:border-box;padding:7px 9px;border-radius:8px;border:1px solid var(--input);background:var(--background);color:var(--foreground);font-size:.75rem;outline:none" autocomplete="off" spellcheck="false">
+      <select class="ar-model" data-pid="${p.id}" style="width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--input);background:var(--background);color:var(--foreground);font-size:.86rem;outline:none">${modelsOpts}</select>
+      <input type="password" class="ar-key" data-pid="${p.id}" placeholder="${T('کلید API...','API key...')}" value="${esc(key)}" style="width:100%;box-sizing:border-box;padding:7px 9px;border-radius:8px;border:1px solid var(--input);background:var(--background);color:var(--foreground);font-size:.86rem;outline:none" autocomplete="off" spellcheck="false">
       <div style="height:5px;border-radius:99px;background:var(--muted);overflow:hidden"><div style="height:100%;width:${pct}%;background:${tierColor(p.tier)}"></div></div>
-      <div style="font-size:.65rem;color:var(--muted-foreground);display:flex;justify-content:space-between"><span>${T('مصرف ماه','month usage')}</span><span>${pct}%</span></div>
+      <div style="font-size:.8rem;color:var(--muted-foreground);display:flex;justify-content:space-between"><span>${T('مصرف ماه','month usage')}</span><span>${pct}%</span></div>
     </div>`;
   }).join('');
 
   return `
-    <div style="margin-bottom:10px;font-size:.78rem;color:var(--muted-foreground)">${T('کلیدها فقط در مرورگر شما (localStorage) ذخیره می‌شوند.','Keys are stored only in your browser (localStorage).')}</div>
+    <div style="margin-bottom:10px;font-size:.86rem;color:var(--muted-foreground)">${T('کلیدها فقط در مرورگر شما (localStorage) ذخیره می‌شوند.','Keys are stored only in your browser (localStorage).')}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px">${cards}</div>`;
 }
 
@@ -273,32 +273,32 @@ function routerHtml(f, st) {
 
   const chainList = chain.map((p, i) => `
     <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:6px" data-ar-chain-pid="${p.id}">
-      <span style="font-size:.72rem;font-weight:800;color:var(--muted-foreground);width:18px;text-align:center">${i+1}</span>
+      <span style="font-size:.86rem;font-weight:800;color:var(--muted-foreground);width:18px;text-align:center">${i+1}</span>
       <span style="font-size:1.15rem">${p.icon}</span>
       <div style="flex:1;min-width:0">
-        <div style="font-size:.8125rem;font-weight:600">${p.name}</div>
-        <div style="font-size:.65rem;color:var(--muted-foreground)">${st.models[p.id] || p.models[0]}</div>
+        <div style="font-size:.92rem;font-weight:600">${p.name}</div>
+        <div style="font-size:.8rem;color:var(--muted-foreground)">${st.models[p.id] || p.models[0]}</div>
       </div>
-      <span style="font-size:.65rem;color:${tierColor(p.tier)};font-weight:700">${TIER_LABEL[p.tier][f?'fa':'en']}</span>
-      <button class="ar-chain-up" data-pid="${p.id}" title="${T('بالا','Up')}" style="border:1px solid var(--border);background:var(--muted);border-radius:6px;cursor:pointer;padding:2px 7px;font-size:.75rem">↑</button>
-      <button class="ar-chain-down" data-pid="${p.id}" title="${T('پایین','Down')}" style="border:1px solid var(--border);background:var(--muted);border-radius:6px;cursor:pointer;padding:2px 7px;font-size:.75rem">↓</button>
-    </div>`).join('') || `<div style="padding:16px;text-align:center;color:var(--muted-foreground);font-size:.8125rem">${T('ابتدا پروایدرها را فعال کن','Enable some providers first')}</div>`;
+      <span style="font-size:.8rem;color:${tierColor(p.tier)};font-weight:700">${TIER_LABEL[p.tier][f?'fa':'en']}</span>
+      <button class="ar-chain-up" data-pid="${p.id}" title="${T('بالا','Up')}" style="border:1px solid var(--border);background:var(--muted);border-radius:6px;cursor:pointer;padding:2px 7px;font-size:.86rem">↑</button>
+      <button class="ar-chain-down" data-pid="${p.id}" title="${T('پایین','Down')}" style="border:1px solid var(--border);background:var(--muted);border-radius:6px;cursor:pointer;padding:2px 7px;font-size:.86rem">↓</button>
+    </div>`).join('') || `<div style="padding:16px;text-align:center;color:var(--muted-foreground);font-size:.92rem">${T('ابتدا پروایدرها را فعال کن','Enable some providers first')}</div>`;
 
   return `
     <div style="display:grid;grid-template-columns:1fr;gap:12px">
       <div style="padding:16px;background:var(--card);border:1px solid var(--border);border-radius:12px">
         <h3 style="margin:0 0 4px;font-size:.9375rem;font-weight:700">🔗 ${T('زنجیره Fallback','Fallback Chain')}</h3>
-        <p style="margin:0 0 10px;font-size:.75rem;color:var(--muted-foreground)">${T('ترتیب پروایدرها را با ↑ ↓ تنظیم کن. مسیریاب به همین ترتیب امتحان می‌کند.','Reorder providers with ↑ ↓. The router tries them in this order.')}</p>
+        <p style="margin:0 0 10px;font-size:.86rem;color:var(--muted-foreground)">${T('ترتیب پروایدرها را با ↑ ↓ تنظیم کن. مسیریاب به همین ترتیب امتحان می‌کند.','Reorder providers with ↑ ↓. The router tries them in this order.')}</p>
         <div id="arChainList">${chainList}</div>
       </div>
       <div style="padding:16px;background:var(--card);border:1px solid var(--border);border-radius:12px">
         <h3 style="margin:0 0 10px;font-size:.9375rem;font-weight:700">🧪 ${T('کنسول تست','Test Console')}</h3>
-        <textarea id="arTestPrompt" rows="3" placeholder="${T('پیام تست را بنویس...','Write a test prompt...')}" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--input);background:var(--background);color:var(--foreground);font-size:.8125rem;outline:none;resize:vertical"></textarea>
+        <textarea id="arTestPrompt" rows="3" placeholder="${T('پیام تست را بنویس...','Write a test prompt...')}" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--input);background:var(--background);color:var(--foreground);font-size:.92rem;outline:none;resize:vertical"></textarea>
         <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-          <button id="arTestRun" style="padding:9px 18px;border-radius:10px;border:none;background:linear-gradient(135deg,#6d28d9,#7c3aed);color:#fff;font-size:.8125rem;font-weight:700;cursor:pointer">🚀 ${T('اجرای زنجیره','Run chain')}</button>
-          <span id="arTestStatus" style="align-self:center;font-size:.78rem;color:var(--muted-foreground)"></span>
+          <button id="arTestRun" style="padding:9px 18px;border-radius:10px;border:none;background:linear-gradient(135deg,#6d28d9,#7c3aed);color:var(--paper);font-size:.92rem;font-weight:700;cursor:pointer">🚀 ${T('اجرای زنجیره','Run chain')}</button>
+          <span id="arTestStatus" style="align-self:center;font-size:.86rem;color:var(--muted-foreground)"></span>
         </div>
-        <div id="arTestLog" style="margin-top:10px;font-size:.75rem;font-family:ui-monospace,monospace;white-space:pre-wrap;line-height:1.6"></div>
+        <div id="arTestLog" style="margin-top:10px;font-size:.86rem;font-family:ui-monospace,monospace;white-space:pre-wrap;line-height:1.6"></div>
       </div>
     </div>`;
 }
@@ -319,24 +319,24 @@ function usageHtml(f, st) {
         <span style="font-size:1.3rem">${p.icon}</span>
         <div style="flex:1;min-width:140px">
           <div style="font-size:.85rem;font-weight:700">${p.name}</div>
-          <div style="font-size:.68rem;color:var(--muted-foreground)">${T('ریست','reset')} ${reset} ${T('روز دیگر','days')}</div>
+          <div style="font-size:.8rem;color:var(--muted-foreground)">${T('ریست','reset')} ${reset} ${T('روز دیگر','days')}</div>
         </div>
-        <div style="text-align:center;min-width:70px"><div style="font-size:.95rem;font-weight:700">${formatNum(tokens)}</div><div style="font-size:.62rem;color:var(--muted-foreground)">${T('توکن','tokens')}</div></div>
-        <div style="text-align:center;min-width:60px"><div style="font-size:.95rem;font-weight:700">$${cost.toFixed(2)}</div><div style="font-size:.62rem;color:var(--muted-foreground)">${T('هزینه','cost')}</div></div>
-        <div style="text-align:center;min-width:50px"><div style="font-size:.95rem;font-weight:700">${req}</div><div style="font-size:.62rem;color:var(--muted-foreground)">${T('درخواست','req')}</div></div>
+        <div style="text-align:center;min-width:70px"><div style="font-size:.95rem;font-weight:700">${formatNum(tokens)}</div><div style="font-size:.8rem;color:var(--muted-foreground)">${T('توکن','tokens')}</div></div>
+        <div style="text-align:center;min-width:60px"><div style="font-size:.95rem;font-weight:700">$${cost.toFixed(2)}</div><div style="font-size:.8rem;color:var(--muted-foreground)">${T('هزینه','cost')}</div></div>
+        <div style="text-align:center;min-width:50px"><div style="font-size:.95rem;font-weight:700">${req}</div><div style="font-size:.8rem;color:var(--muted-foreground)">${T('درخواست','req')}</div></div>
         <div style="width:110px;height:8px;border-radius:99px;background:var(--muted);overflow:hidden"><div style="height:100%;width:${pct}%;background:${pct > 85 ? 'var(--destructive)' : tierColor(p.tier)}"></div></div>
-        <span style="font-size:.68rem;color:var(--muted-foreground);min-width:42px;text-align:right">${pct}%</span>
+        <span style="font-size:.8rem;color:var(--muted-foreground);min-width:42px;text-align:right">${pct}%</span>
       </div>
     </div>`;
-  }).join('') || `<div style="padding:24px;text-align:center;color:var(--muted-foreground);font-size:.8125rem">${T('پروایدر فعالی نیست','No active providers')}</div>`;
+  }).join('') || `<div style="padding:24px;text-align:center;color:var(--muted-foreground);font-size:.92rem">${T('پروایدر فعالی نیست','No active providers')}</div>`;
 
   const now = new Date();
   return `
     <div style="padding:14px;background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap">
-      <div style="flex:1;min-width:150px;text-align:center"><div style="font-size:1.2rem;font-weight:800">${st.totalRequests}</div><div style="font-size:.68rem;color:var(--muted-foreground)">${T('مجموع درخواست‌ها','total requests')}</div></div>
-      <div style="flex:1;min-width:150px;text-align:center"><div style="font-size:1.2rem;font-weight:800">${formatNum(st.totalTokens)}</div><div style="font-size:.68rem;color:var(--muted-foreground)">${T('مجموع توکن‌ها','total tokens')}</div></div>
-      <div style="flex:1;min-width:150px;text-align:center"><div style="font-size:1.2rem;font-weight:800">$${st.totalCost.toFixed(2)}</div><div style="font-size:.68rem;color:var(--muted-foreground)">${T('مجموع هزینه','total cost')}</div></div>
-      <div style="flex:1;min-width:150px;text-align:center"><div style="font-size:1.2rem;font-weight:800">${daysToMonthEnd()}</div><div style="font-size:.68rem;color:var(--muted-foreground)">${T('روز تا ریست ماهانه','days to monthly reset')}</div></div>
+      <div style="flex:1;min-width:150px;text-align:center"><div style="font-size:1.2rem;font-weight:800">${st.totalRequests}</div><div style="font-size:.8rem;color:var(--muted-foreground)">${T('مجموع درخواست‌ها','total requests')}</div></div>
+      <div style="flex:1;min-width:150px;text-align:center"><div style="font-size:1.2rem;font-weight:800">${formatNum(st.totalTokens)}</div><div style="font-size:.8rem;color:var(--muted-foreground)">${T('مجموع توکن‌ها','total tokens')}</div></div>
+      <div style="flex:1;min-width:150px;text-align:center"><div style="font-size:1.2rem;font-weight:800">$${st.totalCost.toFixed(2)}</div><div style="font-size:.8rem;color:var(--muted-foreground)">${T('مجموع هزینه','total cost')}</div></div>
+      <div style="flex:1;min-width:150px;text-align:center"><div style="font-size:1.2rem;font-weight:800">${daysToMonthEnd()}</div><div style="font-size:.8rem;color:var(--muted-foreground)">${T('روز تا ریست ماهانه','days to monthly reset')}</div></div>
     </div>
     ${rows}`;
 }
@@ -349,16 +349,16 @@ function translatorHtml(f) {
   return `
     <div style="padding:16px;background:var(--card);border:1px solid var(--border);border-radius:12px">
       <h3 style="margin:0 0 6px;font-size:.9375rem;font-weight:700">🔄 ${T('تبدیل بین فرمت‌های پروایدر','Convert between provider formats')}</h3>
-      <p style="margin:0 0 12px;font-size:.75rem;color:var(--muted-foreground)">${T('فرمت پیام را بین OpenAI / Anthropic / Gemini تبدیل کن.','Convert message format between OpenAI / Anthropic / Gemini.')}</p>
+      <p style="margin:0 0 12px;font-size:.86rem;color:var(--muted-foreground)">${T('فرمت پیام را بین OpenAI / Anthropic / Gemini تبدیل کن.','Convert message format between OpenAI / Anthropic / Gemini.')}</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-        <select id="arTransFrom" style="padding:8px 10px;border-radius:8px;border:1px solid var(--input);background:var(--background);color:var(--foreground);font-size:.78rem;outline:none">${opts}</select>
+        <select id="arTransFrom" style="padding:8px 10px;border-radius:8px;border:1px solid var(--input);background:var(--background);color:var(--foreground);font-size:.86rem;outline:none">${opts}</select>
         <span style="align-self:center;font-size:.85rem">→</span>
-        <select id="arTransTo" style="padding:8px 10px;border-radius:8px;border:1px solid var(--input);background:var(--background);color:var(--foreground);font-size:.78rem;outline:none">${opts}</select>
-        <button id="arTransBtn" style="padding:8px 16px;border-radius:8px;border:none;background:linear-gradient(135deg,#6d28d9,#7c3aed);color:#fff;font-size:.78rem;font-weight:700;cursor:pointer">${T('تبدیل','Convert')}</button>
+        <select id="arTransTo" style="padding:8px 10px;border-radius:8px;border:1px solid var(--input);background:var(--background);color:var(--foreground);font-size:.86rem;outline:none">${opts}</select>
+        <button id="arTransBtn" style="padding:8px 16px;border-radius:8px;border:none;background:linear-gradient(135deg,#6d28d9,#7c3aed);color:var(--paper);font-size:.86rem;font-weight:700;cursor:pointer">${T('تبدیل','Convert')}</button>
       </div>
-      <textarea id="arTransInput" rows="7" spellcheck="false" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--input);background:var(--background);color:var(--foreground);font-size:.75rem;outline:none;font-family:ui-monospace,monospace;direction:ltr;text-align:left">${esc(example)}</textarea>
-      <div style="font-size:.68rem;color:var(--muted-foreground);margin:6px 0 10px">${T('خروجی به‌صورت خودکار در پایین نمایش داده می‌شود.','Output is shown below automatically.')}</div>
-      <pre id="arTransOutput" style="margin:0;padding:12px;background:var(--background);border:1px solid var(--border);border-radius:10px;font-size:.75rem;font-family:ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;color:var(--muted-foreground);direction:ltr;text-align:left">—</pre>
+      <textarea id="arTransInput" rows="7" spellcheck="false" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--input);background:var(--background);color:var(--foreground);font-size:.86rem;outline:none;font-family:ui-monospace,monospace;direction:ltr;text-align:left">${esc(example)}</textarea>
+      <div style="font-size:.8rem;color:var(--muted-foreground);margin:6px 0 10px">${T('خروجی به‌صورت خودکار در پایین نمایش داده می‌شود.','Output is shown below automatically.')}</div>
+      <pre id="arTransOutput" style="margin:0;padding:12px;background:var(--background);border:1px solid var(--border);border-radius:10px;font-size:.86rem;font-family:ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;color:var(--muted-foreground);direction:ltr;text-align:left">—</pre>
     </div>`;
 }
 

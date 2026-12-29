@@ -12,7 +12,7 @@ export default function(lang) {
           '<span style="font-size:3rem">🖼️</span>'+
           '<span style="color:var(--muted-foreground);font-size:.875rem">'+(f?'کلیک کنید یا تصویر را بکشید':'Click or drag an image')+'</span>'+
           '<input id="img-file-input" type="file" accept="image/*" style="display:none">'+
-          '<button id="img-choose-btn" style="padding:8px 20px;border:1px solid var(--border,#444);border-radius:8px;background:transparent;color:var(--text);cursor:pointer;font-size:.8125rem">'+(f?'انتخاب فایل':'Choose File')+'</button>'+
+          '<button id="img-choose-btn" style="padding:8px 20px;border:1px solid var(--border,#444);border-radius:8px;background:transparent;color:var(--text);cursor:pointer;font-size:.92rem">'+(f?'انتخاب فایل':'Choose File')+'</button>'+
         '</div>'+
         '<div id="img-controls" style="display:none;margin-top:12px">'+
           '<div class="tab-bar" id="img-tabs" style="margin-bottom:12px">'+
@@ -24,62 +24,62 @@ export default function(lang) {
 
           '<div class="imgtab-content" data-imgtab="resize">'+
             '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">'+
-              '<label style="font-size:.8125rem;color:var(--text-dim,#888)">'+(f?'عرض:':'Width:')+'</label>'+
-              '<input id="img-resize-w" type="number" value="800" min="1" max="10000" style="width:80px;padding:6px 8px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.8125rem;outline:none">'+
-              '<label style="font-size:.8125rem;color:var(--text-dim,#888)">'+(f?'ارتفاع:':'Height:')+'</label>'+
-              '<input id="img-resize-h" type="number" value="600" min="1" max="10000" style="width:80px;padding:6px 8px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.8125rem;outline:none">'+
-              '<label style="font-size:.8125rem;color:var(--text-dim,#888)">'+
+              '<label style="font-size:.92rem;color:var(--text-dim,#888)">'+(f?'عرض:':'Width:')+'</label>'+
+              '<input id="img-resize-w" type="number" value="800" min="1" max="10000" style="width:80px;padding:6px 8px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.92rem;outline:none">'+
+              '<label style="font-size:.92rem;color:var(--text-dim,#888)">'+(f?'ارتفاع:':'Height:')+'</label>'+
+              '<input id="img-resize-h" type="number" value="600" min="1" max="10000" style="width:80px;padding:6px 8px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.92rem;outline:none">'+
+              '<label style="font-size:.92rem;color:var(--text-dim,#888)">'+
                 '<input id="img-keep-ratio" type="checkbox" checked> '+(f?'حفظ نسبت':'Keep ratio')+
               '</label>'+
-              '<button id="img-resize-btn" style="padding:7px 16px;border:none;border-radius:6px;background:var(--primary,#00c8ff);color:#000;cursor:pointer;font-size:.8125rem;font-weight:600">'+(f?'اعمال':'Apply')+'</button>'+
+              '<button id="img-resize-btn" style="padding:7px 16px;border:none;border-radius:6px;background:var(--primary,#00c8ff);color:#000;cursor:pointer;font-size:.92rem;font-weight:600">'+(f?'اعمال':'Apply')+'</button>'+
             '</div>'+
           '</div>'+
 
           '<div class="imgtab-content" data-imgtab="crop" style="display:none">'+
             '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">'+
-              '<label style="font-size:.8125rem;color:var(--text-dim,#888)">X:</label>'+
-              '<input id="img-crop-x" type="number" value="0" min="0" style="width:60px;padding:6px 8px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.8125rem;outline:none">'+
-              '<label style="font-size:.8125rem;color:var(--text-dim,#888)">Y:</label>'+
-              '<input id="img-crop-y" type="number" value="0" min="0" style="width:60px;padding:6px 8px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.8125rem;outline:none">'+
-              '<label style="font-size:.8125rem;color:var(--text-dim,#888)">'+(f?'عرض:':'W:')+'</label>'+
-              '<input id="img-crop-w" type="number" value="400" min="1" style="width:60px;padding:6px 8px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.8125rem;outline:none">'+
-              '<label style="font-size:.8125rem;color:var(--text-dim,#888)">'+(f?'ارتفاع:':'H:')+'</label>'+
-              '<input id="img-crop-h" type="number" value="400" min="1" style="width:60px;padding:6px 8px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.8125rem;outline:none">'+
-              '<button id="img-crop-btn" style="padding:7px 16px;border:none;border-radius:6px;background:var(--primary,#00c8ff);color:#000;cursor:pointer;font-size:.8125rem;font-weight:600">'+(f?'برش':'Crop')+'</button>'+
+              '<label style="font-size:.92rem;color:var(--text-dim,#888)">X:</label>'+
+              '<input id="img-crop-x" type="number" value="0" min="0" style="width:60px;padding:6px 8px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.92rem;outline:none">'+
+              '<label style="font-size:.92rem;color:var(--text-dim,#888)">Y:</label>'+
+              '<input id="img-crop-y" type="number" value="0" min="0" style="width:60px;padding:6px 8px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.92rem;outline:none">'+
+              '<label style="font-size:.92rem;color:var(--text-dim,#888)">'+(f?'عرض:':'W:')+'</label>'+
+              '<input id="img-crop-w" type="number" value="400" min="1" style="width:60px;padding:6px 8px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.92rem;outline:none">'+
+              '<label style="font-size:.92rem;color:var(--text-dim,#888)">'+(f?'ارتفاع:':'H:')+'</label>'+
+              '<input id="img-crop-h" type="number" value="400" min="1" style="width:60px;padding:6px 8px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.92rem;outline:none">'+
+              '<button id="img-crop-btn" style="padding:7px 16px;border:none;border-radius:6px;background:var(--primary,#00c8ff);color:#000;cursor:pointer;font-size:.92rem;font-weight:600">'+(f?'برش':'Crop')+'</button>'+
             '</div>'+
           '</div>'+
 
           '<div class="imgtab-content" data-imgtab="filter" style="display:none">'+
             '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
-              '<button class="img-filter-btn" data-filter="grayscale" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.75rem">'+(f?'خاکستری':'Grayscale')+'</button>'+
-              '<button class="img-filter-btn" data-filter="sepia" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.75rem">'+(f?'سپیا':'Sepia')+'</button>'+
-              '<button class="img-filter-btn" data-filter="invert" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.75rem">'+(f?'معکوس':'Invert')+'</button>'+
-              '<button class="img-filter-btn" data-filter="brightness" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.75rem">'+(f?'روشنایی':'Brightness')+'</button>'+
-              '<button class="img-filter-btn" data-filter="contrast" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.75rem">'+(f?'کنتراست':'Contrast')+'</button>'+
-              '<button class="img-filter-btn" data-filter="blur" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.75rem">'+(f?'محو':'Blur')+'</button>'+
-              '<button class="img-filter-btn" data-filter="sharpen" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.75rem">'+(f?'شارپ':'Sharpen')+'</button>'+
-              '<button class="img-filter-btn" data-filter="threshold" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.75rem">'+(f?'آستانه':'Threshold')+'</button>'+
-              '<button class="img-filter-btn" data-filter="pixelate" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.75rem">'+(f?'پیکسلی':'Pixelate')+'</button>'+
+              '<button class="img-filter-btn" data-filter="grayscale" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.86rem">'+(f?'خاکستری':'Grayscale')+'</button>'+
+              '<button class="img-filter-btn" data-filter="sepia" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.86rem">'+(f?'سپیا':'Sepia')+'</button>'+
+              '<button class="img-filter-btn" data-filter="invert" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.86rem">'+(f?'معکوس':'Invert')+'</button>'+
+              '<button class="img-filter-btn" data-filter="brightness" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.86rem">'+(f?'روشنایی':'Brightness')+'</button>'+
+              '<button class="img-filter-btn" data-filter="contrast" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.86rem">'+(f?'کنتراست':'Contrast')+'</button>'+
+              '<button class="img-filter-btn" data-filter="blur" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.86rem">'+(f?'محو':'Blur')+'</button>'+
+              '<button class="img-filter-btn" data-filter="sharpen" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.86rem">'+(f?'شارپ':'Sharpen')+'</button>'+
+              '<button class="img-filter-btn" data-filter="threshold" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.86rem">'+(f?'آستانه':'Threshold')+'</button>'+
+              '<button class="img-filter-btn" data-filter="pixelate" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.86rem">'+(f?'پیکسلی':'Pixelate')+'</button>'+
             '</div>'+
           '</div>'+
 
           '<div class="imgtab-content" data-imgtab="rotate" style="display:none">'+
             '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
-              '<button id="img-rotate-cw" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.75rem">↻ 90° '+(f?'راست':'CW')+'</button>'+
-              '<button id="img-rotate-ccw" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.75rem">↺ 90° '+(f?'چپ':'CCW')+'</button>'+
-              '<button id="img-flip-h" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.75rem">↔ '+(f?'افقی':'Flip H')+'</button>'+
-              '<button id="img-flip-v" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.75rem">↕ '+(f?'عمودی':'Flip V')+'</button>'+
+              '<button id="img-rotate-cw" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.86rem">↻ 90° '+(f?'راست':'CW')+'</button>'+
+              '<button id="img-rotate-ccw" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.86rem">↺ 90° '+(f?'چپ':'CCW')+'</button>'+
+              '<button id="img-flip-h" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.86rem">↔ '+(f?'افقی':'Flip H')+'</button>'+
+              '<button id="img-flip-v" style="padding:7px 14px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.86rem">↕ '+(f?'عمودی':'Flip V')+'</button>'+
               '<div style="display:flex;gap:6px;align-items:center;margin-left:8px">'+
-                '<label style="font-size:.8125rem;color:var(--text-dim,#888)">°</label>'+
-                '<input id="img-rotate-angle" type="number" value="45" min="-360" max="360" style="width:60px;padding:6px 8px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.8125rem;outline:none">'+
-                '<button id="img-rotate-angle-btn" style="padding:7px 14px;border:none;border-radius:6px;background:var(--primary,#00c8ff);color:#000;cursor:pointer;font-size:.75rem;font-weight:600">'+(f?'چرخش':'Rotate')+'</button>'+
+                '<label style="font-size:.92rem;color:var(--text-dim,#888)">°</label>'+
+                '<input id="img-rotate-angle" type="number" value="45" min="-360" max="360" style="width:60px;padding:6px 8px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.92rem;outline:none">'+
+                '<button id="img-rotate-angle-btn" style="padding:7px 14px;border:none;border-radius:6px;background:var(--primary,#00c8ff);color:#000;cursor:pointer;font-size:.86rem;font-weight:600">'+(f?'چرخش':'Rotate')+'</button>'+
               '</div>'+
             '</div>'+
           '</div>'+
 
           '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">'+
-            '<button id="img-reset-btn" style="padding:7px 16px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.8125rem">↺ '+(f?'بازنشانی':'Reset')+'</button>'+
-            '<button id="img-download-btn" style="padding:7px 16px;border:none;border-radius:6px;background:var(--success,#22c55e);color:#000;cursor:pointer;font-size:.8125rem;font-weight:600">⬇ '+(f?'دانلود':'Download')+'</button>'+
+            '<button id="img-reset-btn" style="padding:7px 16px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;font-size:.92rem">↺ '+(f?'بازنشانی':'Reset')+'</button>'+
+            '<button id="img-download-btn" style="padding:7px 16px;border:none;border-radius:6px;background:var(--success,#22c55e);color:#000;cursor:pointer;font-size:.92rem;font-weight:600">⬇ '+(f?'دانلود':'Download')+'</button>'+
           '</div>'+
         '</div>'+
       '</div>'+
@@ -88,7 +88,7 @@ export default function(lang) {
           '<div style="text-align:center;color:var(--text-dim,#666);font-size:.875rem" id="img-placeholder">'+(f?'تصویری بارگذاری نشده':'No image loaded')+'</div>'+
           '<canvas id="img-canvas" style="display:none;max-width:100%;max-height:500px"></canvas>'+
         '</div>'+
-        '<div id="img-info" style="display:none;margin-top:8px;padding:8px;background:var(--bg-card,#1a1a2e);border-radius:6px;font-size:.75rem;color:var(--text-dim,#888);text-align:center"></div>'+
+        '<div id="img-info" style="display:none;margin-top:8px;padding:8px;background:var(--bg-card,#1a1a2e);border-radius:6px;font-size:.86rem;color:var(--text-dim,#888);text-align:center"></div>'+
       '</div>'+
     '</div>'+
   '</div>';

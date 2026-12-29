@@ -186,7 +186,7 @@ export function init(lang) {
         return;
       }
 
-      tbody.innerHTML = allAnswers.map((a, i) => `<tr><td>${typeName(a.type)}</td><td style="font-size:.82rem">${a.name}</td><td style="font-size:.82rem">${a.data}</td><td>${a.TTL || '-'}</td></tr>`).join('');
+      tbody.innerHTML = allAnswers.map((a, i) => `<tr><td>${typeName(a.type)}</td><td style="font-size:.92rem">${a.name}</td><td style="font-size:.92rem">${a.data}</td><td>${a.TTL || '-'}</td></tr>`).join('');
     } catch (e) {
       tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--danger)">${t('خطا', 'Error')}: ${e.message}</td></tr>`;
     }
@@ -263,7 +263,7 @@ export function init(lang) {
 
     tbody.innerHTML = results.map(r => `<tr>
       <td>${r.provider}</td>
-      <td style="font-size:.82rem">${r.ip}</td>
+      <td style="font-size:.92rem">${r.ip}</td>
       <td><span class="status ${r.ok ? 'good' : 'bad'}">${r.ok ? 'OK' : 'FAIL'}</span></td>
     </tr>`).join('');
   });
@@ -330,7 +330,7 @@ export function init(lang) {
 
       tbody.innerHTML = rows.map(r => `<tr>
         <td><code>${r.ip}</code></td>
-        <td style="font-size:.82rem">${r.ptr}</td>
+        <td style="font-size:.92rem">${r.ptr}</td>
         <td><span class="status ${r.ok ? 'good' : 'bad'}">${r.ok ? 'OK' : 'N/A'}</span></td>
       </tr>`).join('');
     } catch (e) {

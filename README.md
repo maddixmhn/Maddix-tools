@@ -1,8 +1,10 @@
-# Darknet (Maddix Tools)
+# Maddix Tools
 
 [فارسی](README.fa.md) · [Live](https://maddixtools.vercel.app)
 
 A bilingual (Persian and English) toolbox for network checks, security labs and everyday developer work. It is one page of plain JavaScript; each tool is a file in `tools/`.
+
+![The page: 92 tools in groups, with search](docs/home.png)
 
 | Group | Examples |
 |---|---|
@@ -26,7 +28,7 @@ Without Node.js, `python server.py` serves the page alone. The terminal tool run
 
 ## Add a tool
 
-Create `tools/<name>.js` and add it to the list in `app.js`.
+Create `tools/<name>.js` (the default export returns the HTML, `init` starts it) and add one line to `catalog.js`.
 
 ## Licence
 

@@ -15,7 +15,7 @@ export default function(lang) {
     '</div>'+
     '<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">'+
       '<input id="http-search" type="text" placeholder="'+(f?'جستجوی کد یا نام...':'Search code or name...')+'" style="flex:1;min-width:180px;padding:8px 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none">'+
-      '<select id="http-cat-filter" style="padding:8px 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;outline:none;cursor:pointer">'+
+      '<select id="http-cat-filter" style="padding:8px 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;outline:none;cursor:pointer">'+
         '<option value="">'+(f?'همه کدها':'All codes')+'</option>'+
         '<option value="1xx">1xx '+(f?'اطلاعاتی':'Informational')+'</option>'+
         '<option value="2xx">2xx '+(f?'موفقیت':'Success')+'</option>'+
@@ -25,19 +25,19 @@ export default function(lang) {
       '</select>'+
     '</div>'+
     '<div style="overflow-x:auto">'+
-      '<table style="width:100%;border-collapse:collapse;font-size:.8125rem">'+
+      '<table style="width:100%;border-collapse:collapse;font-size:.92rem">'+
         '<thead><tr>'+
           '<th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--border);color:var(--muted-foreground);width:80px">'+(f?'کد':'Code')+'</th>'+
           '<th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--border);color:var(--muted-foreground)">'+(f?'نام':'Name')+'</th>'+
           '<th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--border);color:var(--muted-foreground);width:60px">'+(f?'دسته':'Class')+'</th>'+
         '</tr></thead><tbody id="http-tbody">'+
         codes.map(function(c){ return '<tr data-code="'+c[0]+'" data-cat="'+c[3]+'" data-name="'+c[1].toLowerCase()+'">'+
-          '<td style="padding:6px 10px;border-bottom:1px solid var(--border);font-weight:700;font-family:monospace"><span class="badge badge-'+c[2]+'" style="font-size:.75rem">'+c[0]+'</span></td>'+
+          '<td style="padding:6px 10px;border-bottom:1px solid var(--border);font-weight:700;font-family:monospace"><span class="badge badge-'+c[2]+'" style="font-size:.86rem">'+c[0]+'</span></td>'+
           '<td style="padding:6px 10px;border-bottom:1px solid var(--border)">'+c[1]+'</td>'+
-          '<td style="padding:6px 10px;border-bottom:1px solid var(--border)"><span style="font-size:.6875rem;color:var(--muted-foreground)">'+c[3]+'</span></td>'+
+          '<td style="padding:6px 10px;border-bottom:1px solid var(--border)"><span style="font-size:.8rem;color:var(--muted-foreground)">'+c[3]+'</span></td>'+
         '</tr>'; }).join('')+
         '</tbody></table></div>'+
-    '<div style="margin-top:12px;padding:8px;background:var(--muted);border-radius:var(--radius);font-size:.75rem;color:var(--muted-foreground);text-align:center">'+(f?'تعداد: ':'Total: ')+codes.length+' '+(f?'کد':'codes')+'</div>'+
+    '<div style="margin-top:12px;padding:8px;background:var(--muted);border-radius:var(--radius);font-size:.86rem;color:var(--muted-foreground);text-align:center">'+(f?'تعداد: ':'Total: ')+codes.length+' '+(f?'کد':'codes')+'</div>'+
   '</div>';
 }
 export function init(lang) {

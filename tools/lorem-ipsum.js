@@ -4,21 +4,21 @@ export default function(lang) {
     '<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">'+
       '<span style="font-size:2rem">📄</span>'+
       '<div><h2 style="margin:0;font-size:1.25rem;font-weight:600">Lorem Ipsum</h2>'+
-      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f,'تولید متن placeholder','Generate placeholder text')+'</p></div>'+
+      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f?'تولید متن placeholder':'Generate placeholder text')+'</p></div>'+
     '</div>'+
     '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:end">'+
-      '<div><label style="font-size:.8125rem;font-weight:500;display:block;margin-bottom:4px">'+(f,'نوع','Type')+'</label>'+
-        '<select id="lorem-type" style="padding:8px 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;outline:none">'+
-          '<option value="words">'+(f,'کلمات','Words')+'</option>'+
-          '<option value="sentences" selected>'+(f,'جملات','Sentences')+'</option>'+
-          '<option value="paragraphs">'+(f,'پاراگراف','Paragraphs')+'</option>'+
+      '<div><label style="font-size:.92rem;font-weight:500;display:block;margin-bottom:4px">'+(f?'نوع':'Type')+'</label>'+
+        '<select id="lorem-type" style="padding:8px 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;outline:none">'+
+          '<option value="words">'+(f?'کلمات':'Words')+'</option>'+
+          '<option value="sentences" selected>'+(f?'جملات':'Sentences')+'</option>'+
+          '<option value="paragraphs">'+(f?'پاراگراف':'Paragraphs')+'</option>'+
         '</select></div>'+
-      '<div><label style="font-size:.8125rem;font-weight:500;display:block;margin-bottom:4px">'+(f,'تعداد','Count')+'</label>'+
-        '<input id="lorem-count" type="number" value="3" min="1" max="100" style="width:80px;padding:8px 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;outline:none"></div>'+
-      '<div><button id="lorem-gen" class="primary" style="padding:8px 20px">'+(f,'تولید','Generate')+'</button></div>'+
-      '<div><button id="lorem-copy" style="padding:8px 20px">'+(f,'کپی','Copy')+'</button></div>'+
+      '<div><label style="font-size:.92rem;font-weight:500;display:block;margin-bottom:4px">'+(f?'تعداد':'Count')+'</label>'+
+        '<input id="lorem-count" type="number" value="3" min="1" max="100" style="width:80px;padding:8px 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;outline:none"></div>'+
+      '<div><button id="lorem-gen" class="primary" style="padding:8px 20px">'+(f?'تولید':'Generate')+'</button></div>'+
+      '<div><button id="lorem-copy" style="padding:8px 20px">'+(f?'کپی':'Copy')+'</button></div>'+
     '</div>'+
-    '<textarea id="lorem-output" rows="10" readonly style="width:100%;padding:14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;outline:none;resize:vertical;font-family:Georgia,serif;line-height:1.7;direction:ltr"></textarea>'+
+    '<textarea id="lorem-output" rows="10" readonly style="width:100%;padding:14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;outline:none;resize:vertical;font-family:Georgia,serif;line-height:1.7;direction:ltr"></textarea>'+
   '</div>';
 }
 export function init(lang) {

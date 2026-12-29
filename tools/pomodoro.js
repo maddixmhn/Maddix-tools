@@ -4,25 +4,25 @@ export default function(lang) {
     '<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">'+
       '<span style="font-size:2rem">🍅</span>'+
       '<div><h2 style="margin:0;font-size:1.25rem;font-weight:600">Pomodoro Timer</h2>'+
-      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f,'تایمر بهره‌وری با روش Pomodoro','Productivity timer using the Pomodoro technique')+'</p></div>'+
+      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f?'تایمر بهره‌وری با روش Pomodoro':'Productivity timer using the Pomodoro technique')+'</p></div>'+
     '</div>'+
     '<div style="text-align:center;padding:24px">'+
       '<div style="font-size:5rem;font-weight:700;font-family:monospace;letter-spacing:4px;line-height:1.2" id="pm-display">25:00</div>'+
-      '<div style="font-size:.875rem;color:var(--muted-foreground);margin:8px 0" id="pm-phase">'+(f,'فوکوس','Focus')+'</div>'+
+      '<div style="font-size:.875rem;color:var(--muted-foreground);margin:8px 0" id="pm-phase">'+(f?'فوکوس':'Focus')+'</div>'+
       '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0">'+
-        '<button id="pm-start" class="primary" style="padding:10px 28px;font-size:1rem">'+(f,'شروع','Start')+'</button>'+
-        '<button id="pm-pause" style="padding:10px 28px;font-size:1rem">'+(f,'توقف','Pause')+'</button>'+
-        '<button id="pm-reset" style="padding:10px 28px;font-size:1rem">'+(f,'ریست','Reset')+'</button>'+
+        '<button id="pm-start" class="primary" style="padding:10px 28px;font-size:1rem">'+(f?'شروع':'Start')+'</button>'+
+        '<button id="pm-pause" style="padding:10px 28px;font-size:1rem">'+(f?'توقف':'Pause')+'</button>'+
+        '<button id="pm-reset" style="padding:10px 28px;font-size:1rem">'+(f?'ریست':'Reset')+'</button>'+
       '</div>'+
       '<div style="display:flex;gap:12px;justify-content:center;margin:16px 0;flex-wrap:wrap">'+
-        '<div style="text-align:center"><div style="font-size:.6875rem;color:var(--muted-foreground)">'+(f,'فوکوس','Focus')+'</div><input id="pm-focus" type="number" value="25" min="1" max="120" style="width:60px;padding:6px 8px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;text-align:center;outline:none"></div>'+
-        '<div style="text-align:center"><div style="font-size:.6875rem;color:var(--muted-foreground)">'+(f,'استراحت کوتاه','Short break')+'</div><input id="pm-short" type="number" value="5" min="1" max="30" style="width:60px;padding:6px 8px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;text-align:center;outline:none"></div>'+
-        '<div style="text-align:center"><div style="font-size:.6875rem;color:var(--muted-foreground)">'+(f,'استراحت طولانی','Long break')+'</div><input id="pm-long" type="number" value="15" min="1" max="60" style="width:60px;padding:6px 8px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;text-align:center;outline:none"></div>'+
-        '<div style="text-align:center"><div style="font-size:.6875rem;color:var(--muted-foreground)">'+(f,'تعداد','Intervals')+'</div><input id="pm-intervals" type="number" value="4" min="1" max="20" style="width:60px;padding:6px 8px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;text-align:center;outline:none"></div>'+
+        '<div style="text-align:center"><div style="font-size:.8rem;color:var(--muted-foreground)">'+(f?'فوکوس':'Focus')+'</div><input id="pm-focus" type="number" value="25" min="1" max="120" style="width:60px;padding:6px 8px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;text-align:center;outline:none"></div>'+
+        '<div style="text-align:center"><div style="font-size:.8rem;color:var(--muted-foreground)">'+(f?'استراحت کوتاه':'Short break')+'</div><input id="pm-short" type="number" value="5" min="1" max="30" style="width:60px;padding:6px 8px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;text-align:center;outline:none"></div>'+
+        '<div style="text-align:center"><div style="font-size:.8rem;color:var(--muted-foreground)">'+(f?'استراحت طولانی':'Long break')+'</div><input id="pm-long" type="number" value="15" min="1" max="60" style="width:60px;padding:6px 8px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;text-align:center;outline:none"></div>'+
+        '<div style="text-align:center"><div style="font-size:.8rem;color:var(--muted-foreground)">'+(f?'تعداد':'Intervals')+'</div><input id="pm-intervals" type="number" value="4" min="1" max="20" style="width:60px;padding:6px 8px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;text-align:center;outline:none"></div>'+
       '</div>'+
-      '<div style="margin-top:12px;font-size:.8125rem;color:var(--muted-foreground)">'+
-        '<span id="pm-completed">0</span> '+(f,'پومودورو کامل شده','pomodoros completed')+' &middot; '+
-        '<span id="pm-count">1</span>/<span id="pm-total">4</span> '+(f,'دوره','cycles')+
+      '<div style="margin-top:12px;font-size:.92rem;color:var(--muted-foreground)">'+
+        '<span id="pm-completed">0</span> '+(f?'پومودورو کامل شده':'pomodoros completed')+' &middot; '+
+        '<span id="pm-count">1</span>/<span id="pm-total">4</span> '+(f?'دوره':'cycles')+
       '</div>'+
       '<div style="margin-top:12px;height:6px;background:var(--muted);border-radius:3px;overflow:hidden;max-width:400px;margin-left:auto;margin-right:auto">'+
         '<div id="pm-progress" style="height:100%;width:0%;background:var(--action);border-radius:3px;transition:width .3s"></div>'+
@@ -58,7 +58,7 @@ export function init(lang) {
   function updateDisplay(){
     display.textContent=formatTime(timeLeft);
     progress.style.width=((1-timeLeft/totalTime)*100)+'%';
-    var labels={focus:(f,'فوکوس','Focus'),short:(f,'استراحت کوتاه','Short Break'),long:(f,'استراحت طولانی','Long Break')};
+    var labels={focus:(f?'فوکوس':'Focus'),short:(f?'استراحت کوتاه':'Short Break'),long:(f?'استراحت طولانی':'Long Break')};
     phase.textContent=labels[mode]||'';
     countEl.textContent=currentCount+1;
     totalEl.textContent=getIntervals();

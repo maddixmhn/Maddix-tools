@@ -4,10 +4,10 @@ export default function(lang) {
     '<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">'+
       '<span style="font-size:2rem">🔎</span>'+
       '<div><h2 style="margin:0;font-size:1.25rem;font-weight:600">Hash Identifier</h2>'+
-      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f,'تشخیص نوع هش از روی الگو و طول','Identify hash types by pattern and length')+'</p></div>'+
+      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f?'تشخیص نوع هش از روی الگو و طول':'Identify hash types by pattern and length')+'</p></div>'+
     '</div>'+
     '<div style="margin-bottom:16px">'+
-      '<label style="font-size:.8125rem;font-weight:500;display:block;margin-bottom:4px">'+(f,'هش مورد نظر','Hash to identify')+'</label>'+
+      '<label style="font-size:.92rem;font-weight:500;display:block;margin-bottom:4px">'+(f?'هش مورد نظر':'Hash to identify')+'</label>'+
       '<textarea id="hi-input" rows="3" placeholder="e10adc3949ba59abbe56e057f20f883e" style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea>'+
     '</div>'+
     '<div id="hi-results" style="padding:16px;background:var(--muted);border-radius:var(--radius);min-height:60px"></div>'+
@@ -73,21 +73,21 @@ export function init(lang) {
   }
   function render(){
     var hash=input.value.trim();
-    if(!hash){results.innerHTML='<span style="color:var(--muted-foreground)">'+(f,'هش را وارد کنید...','Enter a hash to identify...')+'</span>';return;}
+    if(!hash){results.innerHTML='<span style="color:var(--muted-foreground)">'+(f?'هش را وارد کنید...':'Enter a hash to identify...')+'</span>';return;}
     var matches=identify(hash);
     if(matches.length===0){
-      results.innerHTML='<span style="color:var(--warning)">⚠️ '+(f,'هش شناسایی نشد. لطفاً مطمئن شوید مقدار صحیح است.','Hash not recognized. Please verify the input.')+'</span>'+
-        '<div style="margin-top:8px;font-size:.75rem;color:var(--muted-foreground)">'+(f,'طول:','Length:')+' '+hash.length+' '+(f,'کاراکتر','chars')+'</div>';
+      results.innerHTML='<span style="color:var(--warning)">⚠️ '+(f?'هش شناسایی نشد. لطفاً مطمئن شوید مقدار صحیح است.':'Hash not recognized. Please verify the input.')+'</span>'+
+        '<div style="margin-top:8px;font-size:.86rem;color:var(--muted-foreground)">'+(f?'طول:':'Length:')+' '+hash.length+' '+(f?'کاراکتر':'chars')+'</div>';
       return;
     }
-    var html='<div style="font-size:.8125rem;margin-bottom:8px;color:var(--success)">✅ '+(f,'تعداد نتایج:','Matches:')+' '+matches.length+'</div>';
+    var html='<div style="font-size:.92rem;margin-bottom:8px;color:var(--success)">✅ '+(f?'تعداد نتایج:':'Matches:')+' '+matches.length+'</div>';
     matches.forEach(function(m,i){
       html+='<div style="padding:8px 12px;margin:4px 0;background:var(--card);border-radius:var(--radius);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px">'+
         '<strong style="font-family:monospace;font-size:.875rem">'+(i+1)+'. '+m.name+'</strong>'+
-        '<span style="font-size:.75rem;color:var(--muted-foreground)">'+m.desc+'</span>'+
+        '<span style="font-size:.86rem;color:var(--muted-foreground)">'+m.desc+'</span>'+
       '</div>';
     });
-    html+='<div style="margin-top:12px;padding:8px;background:var(--card);border-radius:var(--radius);font-size:.75rem;color:var(--muted-foreground)">'+(f,'طول هش:','Hash length:')+' '+hash.length+' '+(f,'کاراکتر','chars')+'</div>';
+    html+='<div style="margin-top:12px;padding:8px;background:var(--card);border-radius:var(--radius);font-size:.86rem;color:var(--muted-foreground)">'+(f?'طول هش:':'Hash length:')+' '+hash.length+' '+(f?'کاراکتر':'chars')+'</div>';
     results.innerHTML=html;
   }
   input.addEventListener('input',render);

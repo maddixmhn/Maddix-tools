@@ -13,12 +13,12 @@ export default function(lang) {
       '</div>'+
       '<div style="display:flex;gap:8px;margin-bottom:16px">'+
         '<input id="wi-domain" type="text" placeholder="'+(isFa?'example.com':'example.com')+'" style="flex:1;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none;direction:ltr" dir="ltr">'+
-        '<button id="wi-lookup-btn" class="btn btn-primary" style="padding:10px 20px;border:none;border-radius:var(--radius);background:var(--action);color:#fff;font-size:.875rem;font-weight:500;cursor:pointer;white-space:nowrap">'+(isFa?'جستجو':'Lookup')+'</button>'+
+        '<button id="wi-lookup-btn" class="btn btn-primary" style="padding:10px 20px;border:none;border-radius:var(--radius);background:var(--action);color:var(--paper);font-size:.875rem;font-weight:500;cursor:pointer;white-space:nowrap">'+(isFa?'جستجو':'Lookup')+'</button>'+
       '</div>'+
-      '<div id="wi-result" style="padding:16px;background:var(--muted);border-radius:var(--radius);min-height:100px;font-family:monospace;font-size:.8125rem;line-height:1.6;white-space:pre-wrap;overflow-x:auto;direction:ltr">'+
+      '<div id="wi-result" style="padding:16px;background:var(--muted);border-radius:var(--radius);min-height:100px;font-family:monospace;font-size:.92rem;line-height:1.6;white-space:pre-wrap;overflow-x:auto;direction:ltr">'+
         '<span style="color:var(--muted-foreground)">'+(isFa?'نام دامنه را وارد کنید و دکمه جستجو را بزنید':'Enter a domain name and click Lookup')+'</span>'+
       '</div>'+
-      '<div style="margin-top:12px;padding:8px 12px;background:var(--muted);border-radius:var(--radius);font-size:.75rem;color:var(--muted-foreground)">'+
+      '<div style="margin-top:12px;padding:8px 12px;background:var(--muted);border-radius:var(--radius);font-size:.86rem;color:var(--muted-foreground)">'+
         (isFa?'توسط api.vercel.pizza قدرت گرفته':'Powered by api.vercel.pizza')+
       '</div>'+
     '</div>'

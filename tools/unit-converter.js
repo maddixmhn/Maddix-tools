@@ -3,23 +3,23 @@ export default function(lang) {
   return '<div style="padding:16px">'+
     '<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">'+
       '<span style="font-size:2rem">📐</span>'+
-      '<div><h2 style="margin:0;font-size:1.25rem;font-weight:600">'+(f,'مبدل واحد','Unit Converter')+'</h2>'+
-      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f,'تبدیل واحدهای طول، وزن، دما، مساحت، حجم، سرعت','Convert length, weight, temperature, area, volume, speed')+'</p></div>'+
+      '<div><h2 style="margin:0;font-size:1.25rem;font-weight:600">'+(f?'مبدل واحد':'Unit Converter')+'</h2>'+
+      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f?'تبدیل واحدهای طول، وزن، دما، مساحت، حجم، سرعت':'Convert length, weight, temperature, area, volume, speed')+'</p></div>'+
     '</div>'+
     '<div class="tab-bar" id="uc-tabs" style="margin-bottom:16px">'+
-      '<button class="active" data-uctab="length">'+(f,'طول','Length')+'</button>'+
-      '<button data-uctab="weight">'+(f,'وزن','Weight')+'</button>'+
-      '<button data-uctab="temp">'+(f,'دما','Temp')+'</button>'+
-      '<button data-uctab="area">'+(f,'مساحت','Area')+'</button>'+
-      '<button data-uctab="volume">'+(f,'حجم','Volume')+'</button>'+
-      '<button data-uctab="speed">'+(f,'سرعت','Speed')+'</button>'+
+      '<button class="active" data-uctab="length">'+(f?'طول':'Length')+'</button>'+
+      '<button data-uctab="weight">'+(f?'وزن':'Weight')+'</button>'+
+      '<button data-uctab="temp">'+(f?'دما':'Temp')+'</button>'+
+      '<button data-uctab="area">'+(f?'مساحت':'Area')+'</button>'+
+      '<button data-uctab="volume">'+(f?'حجم':'Volume')+'</button>'+
+      '<button data-uctab="speed">'+(f?'سرعت':'Speed')+'</button>'+
     '</div>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:end">'+
-      '<div style="flex:1;min-width:140px"><label style="font-size:.75rem;font-weight:500;display:block;margin-bottom:4px;color:var(--muted-foreground)">'+(f,'از','From')+'</label><select id="uc-from" style="width:100%;padding:8px 10px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;outline:none"></select></div>'+
-      '<div style="flex:1;min-width:140px"><label style="font-size:.75rem;font-weight:500;display:block;margin-bottom:4px;color:var(--muted-foreground)">'+(f,'به','To')+'</label><select id="uc-to" style="width:100%;padding:8px 10px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;outline:none"></select></div>'+
+      '<div style="flex:1;min-width:140px"><label style="font-size:.86rem;font-weight:500;display:block;margin-bottom:4px;color:var(--muted-foreground)">'+(f?'از':'From')+'</label><select id="uc-from" style="width:100%;padding:8px 10px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;outline:none"></select></div>'+
+      '<div style="flex:1;min-width:140px"><label style="font-size:.86rem;font-weight:500;display:block;margin-bottom:4px;color:var(--muted-foreground)">'+(f?'به':'To')+'</label><select id="uc-to" style="width:100%;padding:8px 10px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;outline:none"></select></div>'+
     '</div>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:end">'+
-      '<div style="flex:1;min-width:140px"><label style="font-size:.75rem;font-weight:500;display:block;margin-bottom:4px;color:var(--muted-foreground)">'+(f,'مقدار','Value')+'</label><input id="uc-value" type="number" value="1" step="any" style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none"></div>'+
+      '<div style="flex:1;min-width:140px"><label style="font-size:.86rem;font-weight:500;display:block;margin-bottom:4px;color:var(--muted-foreground)">'+(f?'مقدار':'Value')+'</label><input id="uc-value" type="number" value="1" step="any" style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none"></div>'+
       '<div><button id="uc-swap" style="padding:8px 14px;margin-top:20px">⇄</button></div>'+
     '</div>'+
     '<div id="uc-result" style="padding:20px;background:var(--muted);border-radius:var(--radius);text-align:center"><span style="font-size:2rem;font-weight:700" id="uc-result-val"></span><div style="font-size:.875rem;color:var(--muted-foreground)" id="uc-result-label"></div></div>'+

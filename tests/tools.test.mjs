@@ -14,7 +14,7 @@ const answer = (body, status = 200) => {
 
 test('every listed tool has a file and draws itself in both languages', async () => {
   globalThis.localStorage = { getItem: () => null, setItem() {} };
-  const ids = [...new Set([...read('app.js').matchAll(/\bid:\s*'([a-z0-9-]+)'\s*,\s*cat:/g)].map((m) => m[1]))];
+  const ids = [...new Set([...read('catalog.js').matchAll(/\bid: '([a-z0-9-]+)', cat:/g)].map((m) => m[1]))];
   assert.ok(ids.length > 80);
   for (const id of ids) {
     const { default: render } = await import(new URL(`tools/${id}.js`, root));
@@ -67,3 +67,27 @@ test('range lists keep only IPv4 ranges', async () => {
 });
 
 test('esc makes text from a service safe in HTML', () => assert.equal(esc('<img onerror="x">'), '&#60;img onerror=&#34;x&#34;&#62;'));
+
+test('every colour a tool names exists', () => {
+  const css = read('styles.css');
+  const known = new Set([...css.matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
+  const lost = files.flatMap((f) => { const s = read(`tools/${f}`); return [...s.matchAll(/var\((--[a-z0-9-]+)\)/g)].map((m) => m[1]).filter((v) => !known.has(v) && !s.includes(`${v}:`)).map((v) => `${f} ${v}`); });
+  assert.deepEqual([...new Set(lost)], []);
+});
+
+test('Persian texts are chosen, not skipped by a comma', () => {
+  assert.deepEqual(files.filter((f) => /(?<![\w$.\])])\((f|fa|isFa), ?['"`]/.test(read(`tools/${f}`))), []);
+});
+
+test('coloured JSON is the same JSON, and a tag in it stays text', async () => {
+  const { colourJson } = await import('../lib/json-colour.js');
+  const src = JSON.stringify({ a: 1.5, b: '<img onerror=1>', c: [true, null], 'd 2': '"x": 3' }, null, 2);
+  const html = colourJson(src);
+  assert.ok(!html.includes('<img'));
+  assert.equal(html.replace(/<\/?span[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), src);
+});
+
+test('the subdomain finder asks for every name once', async () => {
+  const s = read('tools/subdomain-finder.js');
+  assert.match(s, /\}\)\(next\+\+\)/);
+});

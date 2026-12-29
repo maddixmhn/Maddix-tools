@@ -19,9 +19,9 @@ export default function(lang) {
     '<button id="qr-gen-btn" style="padding:10px 24px;border:none;border-radius:var(--radius);background:var(--action);color:#fff;font-size:.875rem;cursor:pointer;margin:12px 0">📱 '+(f?'تولید':'Generate')+'</button>'+
     '<div id="qr-out" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px;background:var(--muted);border-radius:var(--radius);min-height:180px">'+
       '<div id="qr-img-wrap" style="background:#fff;padding:12px;border-radius:8px;display:none"><img id="qr-img" crossorigin="anonymous"></div>'+
-      '<div id="qr-err" style="color:var(--muted-foreground);font-size:.8125rem"></div>'+
+      '<div id="qr-err" style="color:var(--muted-foreground);font-size:.92rem"></div>'+
     '</div>'+
-    '<a id="qr-dl" style="display:none;padding:8px 16px;background:var(--action);color:#fff;border-radius:var(--radius);text-decoration:none;font-size:.8125rem;margin-top:8px;text-align:center;cursor:pointer">⬇️ PNG</a>'+
+    '<a id="qr-dl" style="display:none;padding:8px 16px;background:var(--action);color:#fff;border-radius:var(--radius);text-decoration:none;font-size:.92rem;margin-top:8px;text-align:center;cursor:pointer">⬇️ PNG</a>'+
   '</div>';
 }
 export function init(lang) {

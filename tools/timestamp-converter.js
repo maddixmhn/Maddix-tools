@@ -14,7 +14,7 @@ export default function(lang) {
       '<button data-tstab="now">'+(f?'هم اکنون':'Now')+'</button>'+
     '</div>'+
     '<div class="tstab-content" data-tstab="unix">'+
-      '<label style="font-size:.8125rem;font-weight:500;display:block;margin-bottom:4px">Unix '+(f?'Timestamp':'Timestamp')+'</label>'+
+      '<label style="font-size:.92rem;font-weight:500;display:block;margin-bottom:4px">Unix '+(f?'Timestamp':'Timestamp')+'</label>'+
       '<div style="display:flex;gap:8px">'+
         '<input id="ts-unix-input" type="number" value="'+now+'" style="flex:1;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none;font-family:monospace">'+
         '<button id="ts-now-btn" style="white-space:nowrap">'+(f?'هم اکنون':'Now')+'</button>'+
@@ -22,7 +22,7 @@ export default function(lang) {
       '<div id="ts-unix-results" style="margin-top:12px;padding:14px;background:var(--muted);border-radius:var(--radius);font-size:.875rem;line-height:1.8"></div>'+
     '</div>'+
     '<div class="tstab-content" data-tstab="date" style="display:none">'+
-      '<label style="font-size:.8125rem;font-weight:500;display:block;margin-bottom:4px">'+(f?'تاریخ و زمان':'Date & Time')+'</label>'+
+      '<label style="font-size:.92rem;font-weight:500;display:block;margin-bottom:4px">'+(f?'تاریخ و زمان':'Date & Time')+'</label>'+
       '<div style="display:flex;gap:8px">'+
         '<input id="ts-date-input" type="text" value="'+nowISO+'" style="flex:1;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none;font-family:monospace">'+
         '<button id="ts-to-unix-btn">'+(f?'تبدیل':'Convert')+'</button>'+

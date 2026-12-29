@@ -91,19 +91,19 @@ function renderCard(tool, lang) {
       <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
         <span style="font-size:1.3rem;flex-shrink:0">${tool.icon}</span>
         <div>
-          <div style="font-weight:600;font-size:.95rem;color:var(--accent)">${escapeHtml(name)}</div>
-          <div style="font-size:.78rem;color:var(--muted-foreground);margin-top:2px">${escapeHtml(desc)}</div>
+          <div style="font-weight:600;font-size:.95rem;color:var(--ink)">${escapeHtml(name)}</div>
+          <div style="font-size:.86rem;color:var(--muted-foreground);margin-top:2px">${escapeHtml(desc)}</div>
         </div>
       </div>
-      <span class="chip" style="flex-shrink:0;font-size:.7rem;padding:2px 10px;border-radius:99px;background:var(--bg-3);color:var(--text-2)">${isFa ? catLabels.fa[tool.category] : tool.category}</span>
+      <span class="chip" style="flex-shrink:0;font-size:.86rem;padding:2px 10px;border-radius:99px;background:var(--bg-3);color:var(--text-2)">${isFa ? catLabels.fa[tool.category] : tool.category}</span>
     </div>
     <details style="margin-top:10px">
-      <summary style="cursor:pointer;font-size:.78rem;color:var(--text-2);user-select:none">${usageLabel}</summary>
-      <pre style="margin:8px 0 0;padding:10px;background:var(--bg-3);border-radius:6px;overflow:auto;font-size:.75rem;line-height:1.5;white-space:pre-wrap;word-break:break-word;font-family:monospace">${escapeHtml(tool.usage)}</pre>
+      <summary style="cursor:pointer;font-size:.86rem;color:var(--text-2);user-select:none">${usageLabel}</summary>
+      <pre style="margin:8px 0 0;padding:10px;background:var(--bg-3);border-radius:6px;overflow:auto;font-size:.86rem;line-height:1.5;white-space:pre-wrap;word-break:break-word;font-family:monospace">${escapeHtml(tool.usage)}</pre>
     </details>
     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-      <button class="secondary-btn fs-copy-install" data-install="${escapeHtml(tool.install)}" style="font-size:.78rem">${label}</button>
-      <button class="secondary-btn fs-copy-cmd" data-cmd="${escapeHtml(tool.install)}" style="font-size:.78rem">${copyLabel}</button>
+      <button class="secondary-btn fs-copy-install" data-install="${escapeHtml(tool.install)}" style="font-size:.86rem">${label}</button>
+      <button class="secondary-btn fs-copy-cmd" data-cmd="${escapeHtml(tool.install)}" style="font-size:.86rem">${copyLabel}</button>
     </div>
   </div>`;
 }
@@ -120,7 +120,7 @@ export default function render(lang) {
   const totalLabel = isFa ? "تعداد ابزارها" : "Total tools";
 
   const catBtns = categories.map((c, i) =>
-    `<button class="tab${i === 0 ? ' active' : ''}" data-tab="fs-cat-${i}" data-cat="${escapeHtml(c)}" style="font-size:.78rem;padding:6px 14px">${isFa ? catLabels.fa[c] : c}</button>`
+    `<button class="tab${i === 0 ? ' active' : ''}" data-tab="fs-cat-${i}" data-cat="${escapeHtml(c)}" style="font-size:.86rem;padding:6px 14px">${isFa ? catLabels.fa[c] : c}</button>`
   ).join('');
 
   const toolCards = toolsData.map(t => renderCard(t, lang)).join('');
@@ -131,17 +131,17 @@ export default function render(lang) {
   <p style="color:var(--muted-foreground);font-size:.875rem;margin:4px 0 0">${subtitle}</p>
 </div>
 <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
-  <input id="fs-search" type="text" placeholder="${searchPlaceholder}" style="flex:1;min-width:180px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-2);color:var(--text);font-size:.8rem" />
-  <button class="primary" id="fs-install-all" style="font-size:.78rem;white-space:nowrap" title="${copyAllLabel}">📥 ${quickLabel}</button>
+  <input id="fs-search" type="text" placeholder="${searchPlaceholder}" style="flex:1;min-width:180px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-2);color:var(--text);font-size:.92rem" />
+  <button class="primary" id="fs-install-all" style="font-size:.86rem;white-space:nowrap" title="${copyAllLabel}">📥 ${quickLabel}</button>
 </div>
-<div style="font-size:.75rem;color:var(--muted-foreground);margin-bottom:10px">${totalLabel}: ${toolsData.length}</div>
+<div style="font-size:.86rem;color:var(--muted-foreground);margin-bottom:10px">${totalLabel}: ${toolsData.length}</div>
 <div class="tabs" id="fs-tabs" style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px">
   ${catBtns}
 </div>
 <div id="fs-cards-container">
   ${toolCards}
 </div>
-<textarea id="fs-clipboard-helper" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0" readonly></textarea>`;
+<textarea id="fs-clipboard-helper" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none" readonly></textarea>`;
 }
 
 export function init(lang) {
@@ -178,7 +178,7 @@ export function init(lang) {
       const ta = document.getElementById('fs-clipboard-helper');
       ta.value = cmd;
       ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
+      ta.style.left = '0'; ta.style.top = '0'; ta.style.opacity = '0';
       ta.select();
       document.execCommand('copy');
       ta.style.position = 'absolute';
@@ -194,7 +194,7 @@ export function init(lang) {
       const ta = document.getElementById('fs-clipboard-helper');
       ta.value = cmd;
       ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
+      ta.style.left = '0'; ta.style.top = '0'; ta.style.opacity = '0';
       ta.select();
       document.execCommand('copy');
       ta.style.position = 'absolute';
@@ -209,7 +209,7 @@ export function init(lang) {
       const ta = document.getElementById('fs-clipboard-helper');
       ta.value = quickInstall;
       ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
+      ta.style.left = '0'; ta.style.top = '0'; ta.style.opacity = '0';
       ta.select();
       document.execCommand('copy');
       ta.style.position = 'absolute';

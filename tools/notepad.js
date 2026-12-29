@@ -13,7 +13,7 @@ export default function render(lang) {
           <button class="danger-btn" onclick="npClear()">${t('پاک کردن', 'Clear')}</button>
         </div>
       </div>
-      <div class="subtle" style="font-size:.78rem">${t('ذخیره خودکار در localStorage', 'Auto-saved to localStorage')}</div>
+      <div class="subtle" style="font-size:.86rem">${t('ذخیره خودکار در localStorage', 'Auto-saved to localStorage')}</div>
     </div>
   </div>`;
 }
@@ -36,7 +36,7 @@ export function init() {
   window.npClear = function() { ta.value = ''; autoSave(); };
   window.npFullscreen = function() {
     if (!document.fullscreenElement) {
-      ta.requestFullscreen();
+      ta.requestFullscreen?.()?.catch(() => {});
     } else {
       document.exitFullscreen();
     }

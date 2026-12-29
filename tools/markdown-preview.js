@@ -9,16 +9,16 @@ export default function(lang) {
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:400px">'+
       '<div style="display:flex;flex-direction:column">'+
         '<div style="display:flex;justify-content:space-between;margin-bottom:6px">'+
-          '<span style="font-size:.8125rem;font-weight:500">'+(f,'مارک‌داون','Markdown')+'</span>'+
+          '<span style="font-size:.92rem;font-weight:500">'+(f?'مارک‌داون':'Markdown')+'</span>'+
           '<div style="display:flex;gap:4px">'+
-            '<button class="md-tool" data-wrap="**" style="padding:2px 8px;font-size:.75rem;border:1px solid var(--border);border-radius:4px;cursor:pointer;background:var(--muted);color:var(--muted-foreground)"><strong>B</strong></button>'+
-            '<button class="md-tool" data-wrap="*" style="padding:2px 8px;font-size:.75rem;border:1px solid var(--border);border-radius:4px;cursor:pointer;background:var(--muted);color:var(--muted-foreground)"><em>I</em></button>'+
-            '<button class="md-tool" data-wrap="`" style="padding:2px 8px;font-size:.75rem;border:1px solid var(--border);border-radius:4px;cursor:pointer;background:var(--muted);color:var(--muted-foreground)">&lt;/&gt;</button>'+
-            '<button class="md-tool" data-wrap="[","](url)" style="padding:2px 8px;font-size:.75rem;border:1px solid var(--border);border-radius:4px;cursor:pointer;background:var(--muted);color:var(--muted-foreground)">🔗</button>'+
-            '<button id="md-clear" style="padding:2px 8px;font-size:.75rem;border:1px solid var(--border);border-radius:4px;cursor:pointer;background:transparent;color:var(--muted-foreground)">🗑</button>'+
+            '<button class="md-tool" data-wrap="**" style="padding:2px 8px;font-size:.86rem;border:1px solid var(--border);border-radius:4px;cursor:pointer;background:var(--muted);color:var(--muted-foreground)"><strong>B</strong></button>'+
+            '<button class="md-tool" data-wrap="*" style="padding:2px 8px;font-size:.86rem;border:1px solid var(--border);border-radius:4px;cursor:pointer;background:var(--muted);color:var(--muted-foreground)"><em>I</em></button>'+
+            '<button class="md-tool" data-wrap="`" style="padding:2px 8px;font-size:.86rem;border:1px solid var(--border);border-radius:4px;cursor:pointer;background:var(--muted);color:var(--muted-foreground)">&lt;/&gt;</button>'+
+            '<button class="md-tool" data-wrap="[","](url)" style="padding:2px 8px;font-size:.86rem;border:1px solid var(--border);border-radius:4px;cursor:pointer;background:var(--muted);color:var(--muted-foreground)">🔗</button>'+
+            '<button id="md-clear" style="padding:2px 8px;font-size:.86rem;border:1px solid var(--border);border-radius:4px;cursor:pointer;background:transparent;color:var(--muted-foreground)">🗑</button>'+
           '</div>'+
         '</div>'+
-        '<textarea id="md-input" style="flex:1;width:100%;padding:12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;outline:none;resize:none;font-family:ui-monospace,monospace;line-height:1.6;min-height:350px;direction:ltr">'+
+        '<textarea id="md-input" style="flex:1;width:100%;padding:12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;outline:none;resize:none;font-family:ui-monospace,monospace;line-height:1.6;min-height:350px;direction:ltr">'+
 '# Markdown Preview\n\n'+
 '## Typography\n'+
 '**Bold**, *Italic*, ~~Strikethrough~~, `inline code`\n\n'+
@@ -44,7 +44,7 @@ export default function(lang) {
 '[Visit GitHub](https://github.com)</textarea>'+
       '</div>'+
       '<div style="display:flex;flex-direction:column">'+
-        '<div style="font-size:.8125rem;font-weight:500;margin-bottom:6px">'+(f,'پیش‌نمایش','Preview')+'</div>'+
+        '<div style="font-size:.92rem;font-weight:500;margin-bottom:6px">'+(f?'پیش‌نمایش':'Preview')+'</div>'+
         '<div id="md-preview" style="flex:1;padding:12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--foreground);overflow-y:auto;line-height:1.7;font-size:.875rem;min-height:350px"></div>'+
       '</div>'+
     '</div>'+
@@ -82,7 +82,7 @@ export function init(lang) {
       .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
       // Code blocks (fenced)
       .replace(/```(\w*)\n([\s\S]*?)```/g, function(m,lang,code){
-        return '<pre style="padding:12px;background:var(--muted);border-radius:var(--radius);overflow-x:auto;font-size:.8125rem;line-height:1.5"><code>'+
+        return '<pre style="padding:12px;background:var(--muted);border-radius:var(--radius);overflow-x:auto;font-size:.92rem;line-height:1.5"><code>'+
           code.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</code></pre>';
       })
       // Inline code
@@ -114,7 +114,7 @@ export function init(lang) {
       .replace(/\|(.+)\|[\s\S]*?\|(.+)\|/g, function(m){
         var rows = m.split('\n').filter(function(r){ return r.trim(); });
         if (rows.length<2) return m;
-        var html = '<table style="width:100%;border-collapse:collapse;font-size:.8125rem;margin:8px 0"><thead><tr>';
+        var html = '<table style="width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0"><thead><tr>';
         rows[0].split('|').filter(Boolean).forEach(function(c){ html += '<th style="padding:6px 8px;border:1px solid var(--border);background:var(--muted);font-weight:600">'+c.trim()+'</th>'; });
         html += '</tr></thead><tbody>';
         for (var i=2; i<rows.length; i++) {

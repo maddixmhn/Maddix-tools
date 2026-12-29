@@ -301,7 +301,7 @@ export default function render(lang) {
         const circleSize = isRtl ? '42px' : '36px';
         return `<div style="display:flex;align-items:center;gap:0;flex-shrink:0">
           <div style="display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer" data-ew-goto="${s}" data-ew-step-circle>
-            <div style="width:${circleSize};height:${circleSize};border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:${active?'18px':'16px'};font-weight:700;transition:all .3s ease;background:${active?'var(--accent,#6366f1)':done?'#22c55e':'var(--card,#1e1e2e)'};color:${active||done?'#fff':'var(--muted-foreground,#64748b)'};border:2px solid ${active?'var(--accent,#6366f1)':done?'#22c55e':'var(--border,#334155)'};box-shadow:${active?'0 0 12px rgba(99,102,241,.4)':'none'}">
+            <div style="width:${circleSize};height:${circleSize};border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:${active?'18px':'16px'};font-weight:700;transition:all .3s ease;background:${active?'var(--accent,#6366f1)':done?'#22c55e':'var(--card,#1e1e2e)'};color:${active||done?'#fff':'var(--muted-foreground,#64748b)'};border:2px solid ${active?'var(--accent,#6366f1)':done?'#22c55e':'var(--border,#334155)'};box-shadow:${active?'0 0 12px var(--p2)':'none'}">
               ${done ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : emojis[i]}
             </div>
             <span style="font-size:11px;font-weight:${active?'700':'500'};color:${active?'var(--foreground,#fff)':'var(--muted-foreground,#64748b)'};white-space:nowrap;transition:color .3s;display:${isRtl?'none':'block'}">${labels[i]}</span>
@@ -321,10 +321,10 @@ export default function render(lang) {
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;max-width:700px;margin:0 auto">
         ${SHELLS.map(sh => {
           const sel = state.shell === sh.id;
-          return `<div data-ew-shell="${sh.id}" style="cursor:pointer;border:2px solid ${sel?'var(--accent,#6366f1)':'var(--border,#334155)'};border-radius:12px;padding:16px;background:${sel?'rgba(99,102,241,.1)':'var(--card,#1e1e2e)'};transition:all .2s;text-align:center;user-select:none" onmouseover="this.style.borderColor='${sel?'var(--accent,#6366f1)':'var(--accent-hover,#818cf8)'}'" onmouseout="this.style.borderColor='${sel?'var(--accent,#6366f1)':'var(--border,#334155)'}'">
+          return `<div data-ew-shell="${sh.id}" style="cursor:pointer;border:2px solid ${sel?'var(--accent,#6366f1)':'var(--border,#334155)'};border-radius:12px;padding:16px;background:${sel?'var(--p2)':'var(--card,#1e1e2e)'};transition:all .2s;text-align:center;user-select:none" onmouseover="this.style.borderColor='${sel?'var(--accent,#6366f1)':'var(--accent-hover,#818cf8)'}'" onmouseout="this.style.borderColor='${sel?'var(--accent,#6366f1)':'var(--border,#334155)'}'">
             <div style="font-size:2rem;margin-bottom:6px">${sh.icon}</div>
             <div style="font-weight:700;font-size:.9rem;margin-bottom:4px">${lang === 'fa' ? sh.name_fa : sh.name_en}</div>
-            <div style="font-size:.75rem;color:var(--muted-foreground,#64748b);line-height:1.3">${txt(sh.desc_key)}</div>
+            <div style="font-size:.86rem;color:var(--muted-foreground,#64748b);line-height:1.3">${txt(sh.desc_key)}</div>
           </div>`;
         }).join('')}
       </div>
@@ -345,7 +345,7 @@ export default function render(lang) {
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:16px" id="ew-cat-tabs">
         ${cats.map((cat, idx) =>
-          `<button class="ew-cat-tab ${idx===0?'active':''}" data-ew-cat="${cat}" style="padding:6px 14px;border-radius:6px;border:1px solid var(--border,#334155);background:${idx===0?'var(--accent,#6366f1)':'var(--card,#1e1e2e)'};color:${idx===0?'#fff':'var(--foreground,#c0caf5)'};cursor:pointer;font-size:.8rem;transition:all .15s;display:inline-flex;align-items:center;gap:4px">${CATEGORY_EMOJI[cat]} ${txt('tab_'+cat)}</button>`
+          `<button class="ew-cat-tab ${idx===0?'active':''}" data-ew-cat="${cat}" style="padding:6px 14px;border-radius:6px;border:1px solid var(--border,#334155);background:${idx===0?'var(--accent,#6366f1)':'var(--card,#1e1e2e)'};color:${idx===0?'#fff':'var(--foreground,#c0caf5)'};cursor:pointer;font-size:.92rem;transition:all .15s;display:inline-flex;align-items:center;gap:4px">${CATEGORY_EMOJI[cat]} ${txt('tab_'+cat)}</button>`
         ).join('')}
       </div>
       ${cats.map(cat => {
@@ -353,18 +353,18 @@ export default function render(lang) {
         const catSelected = catTools.filter(t => selected.includes(t.id));
         return `<div class="ew-tools-cat" data-ew-cat-panel="${cat}" style="display:${cats.indexOf(cat)===0?'block':'none'};margin-bottom:16px">
           <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
-            <button class="ew-sel-all" data-ew-cat="${cat}" style="padding:4px 12px;border-radius:6px;border:1px solid var(--accent,#6366f1);background:transparent;color:var(--accent,#6366f1);cursor:pointer;font-size:.78rem">${txt('select_all')}</button>
-            <button class="ew-sel-none" data-ew-cat="${cat}" style="padding:4px 12px;border-radius:6px;border:1px solid var(--border,#334155);background:transparent;color:var(--muted-foreground,#64748b);cursor:pointer;font-size:.78rem">${txt('deselect_all')}</button>
-            <span style="font-size:.78rem;color:var(--muted-foreground,#64748b);line-height:30px">${catSelected.length}/${catTools.length}</span>
+            <button class="ew-sel-all" data-ew-cat="${cat}" style="padding:4px 12px;border-radius:6px;border:1px solid var(--accent,#6366f1);background:transparent;color:var(--ink);cursor:pointer;font-size:.86rem">${txt('select_all')}</button>
+            <button class="ew-sel-none" data-ew-cat="${cat}" style="padding:4px 12px;border-radius:6px;border:1px solid var(--border,#334155);background:transparent;color:var(--muted-foreground,#64748b);cursor:pointer;font-size:.86rem">${txt('deselect_all')}</button>
+            <span style="font-size:.86rem;color:var(--muted-foreground,#64748b);line-height:30px">${catSelected.length}/${catTools.length}</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px">
             ${catTools.map(tool => {
               const isSel = selected.includes(tool.id);
-              return `<label data-ew-tool-label="${tool.id}" style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;border:1px solid ${isSel?'var(--accent,#6366f1)':'var(--border,#334155)'};background:${isSel?'rgba(99,102,241,.08)':'var(--card,#1e1e2e)'};cursor:pointer;transition:all .15s;user-select:none">
+              return `<label data-ew-tool-label="${tool.id}" style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;border:1px solid ${isSel?'var(--accent,#6366f1)':'var(--border,#334155)'};background:${isSel?'var(--p2)':'var(--card,#1e1e2e)'};cursor:pointer;transition:all .15s;user-select:none">
                 <input type="checkbox" data-ew-tool="${tool.id}" ${isSel?'checked':''} style="accent-color:var(--accent,#6366f1);width:16px;height:16px;cursor:pointer;flex-shrink:0">
                 <div style="flex:1;min-width:0">
-                  <div style="font-weight:600;font-size:.82rem">${tool.name}</div>
-                  <div style="font-size:.7rem;color:var(--muted-foreground,#64748b);line-height:1.2">${lang === 'fa' ? tool.desc_fa : tool.desc_en}</div>
+                  <div style="font-weight:600;font-size:.92rem">${tool.name}</div>
+                  <div style="font-size:.86rem;color:var(--muted-foreground,#64748b);line-height:1.2">${lang === 'fa' ? tool.desc_fa : tool.desc_en}</div>
                 </div>
               </label>`;
             }).join('')}
@@ -390,10 +390,10 @@ export default function render(lang) {
             <div style="flex:1;position:relative">
               <input id="ew-ngrok-token-input" type="password" value="${esc(state.ngrokToken)}" placeholder="${txt('ngrok_token_placeholder')}" style="width:100%;padding:10px 12px;padding-right:${isRtl?'50px':'auto'};padding-left:${isRtl?'auto':'50px'};border-radius:8px;border:1px solid var(--border,#334155);background:var(--card,#1e1e2e);color:var(--foreground,#c0caf5);font-size:.9rem;outline:none;box-sizing:border-box;font-family:monospace" dir="ltr">
             </div>
-            <button id="ew-ngrok-toggle" style="padding:8px 12px;border-radius:8px;border:1px solid var(--border,#334155);background:var(--card,#1e1e2e);color:var(--foreground,#c0caf5);cursor:pointer;font-size:.8rem;white-space:nowrap">${txt('ngrok_show')}</button>
-            <button id="ew-ngrok-test" style="padding:8px 12px;border-radius:8px;border:1px solid var(--accent,#6366f1);background:var(--accent,#6366f1);color:#fff;cursor:pointer;font-size:.8rem;white-space:nowrap">${txt('ngrok_test')}</button>
+            <button id="ew-ngrok-toggle" style="padding:8px 12px;border-radius:8px;border:1px solid var(--border,#334155);background:var(--card,#1e1e2e);color:var(--foreground,#c0caf5);cursor:pointer;font-size:.92rem;white-space:nowrap">${txt('ngrok_show')}</button>
+            <button id="ew-ngrok-test" style="padding:8px 12px;border-radius:8px;border:1px solid var(--accent,#6366f1);background:var(--ink);color:var(--paper);cursor:pointer;font-size:.92rem;white-space:nowrap">${txt('ngrok_test')}</button>
           </div>
-          <div id="ew-ngrok-status" style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:.8rem;color:${statusColors[state.ngrokTokenStatus] || statusColors.required}">
+          <div id="ew-ngrok-status" style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:.92rem;color:${statusColors[state.ngrokTokenStatus] || statusColors.required}">
             <span>${statusIcons[state.ngrokTokenStatus] || statusIcons.required}</span>
             <span>${txt('ngrok_token_'+state.ngrokTokenStatus)}</span>
           </div>
@@ -454,7 +454,7 @@ export default function render(lang) {
             const icons = { secret: '🔑', ssh: '🔐', password: '👤', api: '🔌' };
             const labels = { secret: txt('auth_secret'), ssh: txt('auth_ssh'), password: txt('auth_password'), api: txt('auth_api') };
             const active = state.authMethod === m;
-            return `<button data-ew-auth-method="${m}" style="padding:8px 16px;border-radius:8px;border:2px solid ${active?'var(--accent,#6366f1)':'var(--border,#334155)'};background:${active?'rgba(99,102,241,.1)':'var(--card,#1e1e2e)'};color:var(--foreground,#c0caf5);cursor:pointer;font-size:.85rem;display:flex;align-items:center;gap:6px;transition:all .15s">
+            return `<button data-ew-auth-method="${m}" style="padding:8px 16px;border-radius:8px;border:2px solid ${active?'var(--accent,#6366f1)':'var(--border,#334155)'};background:${active?'var(--p2)':'var(--card,#1e1e2e)'};color:var(--foreground,#c0caf5);cursor:pointer;font-size:.85rem;display:flex;align-items:center;gap:6px;transition:all .15s">
               <span>${icons[m]}</span> ${labels[m]}
             </button>`;
           }).join('')}
@@ -464,8 +464,8 @@ export default function render(lang) {
             <label style="display:block;font-size:.85rem;font-weight:600;margin-bottom:4px">${txt('auth_secret')}</label>
             <div style="display:flex;gap:8px">
               <input id="ew-auth-secret-input" type="text" value="${esc(state.authSecretToken)}" readonly style="flex:1;padding:10px 12px;border-radius:8px;border:1px solid var(--border,#334155);background:var(--card,#1e1e2e);color:var(--foreground,#c0caf5);font-size:.9rem;outline:none;font-family:monospace;cursor:default" dir="ltr">
-              <button id="ew-auth-secret-copy" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border,#334155);background:var(--card,#1e1e2e);color:var(--foreground,#c0caf5);cursor:pointer;font-size:.8rem">${txt('auth_copy')}</button>
-              <button id="ew-auth-secret-gen" style="padding:8px 14px;border-radius:8px;border:1px solid var(--accent,#6366f1);background:var(--accent,#6366f1);color:#fff;cursor:pointer;font-size:.8rem">${txt('auth_generate')}</button>
+              <button id="ew-auth-secret-copy" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border,#334155);background:var(--card,#1e1e2e);color:var(--foreground,#c0caf5);cursor:pointer;font-size:.92rem">${txt('auth_copy')}</button>
+              <button id="ew-auth-secret-gen" style="padding:8px 14px;border-radius:8px;border:1px solid var(--accent,#6366f1);background:var(--ink);color:var(--paper);cursor:pointer;font-size:.92rem">${txt('auth_generate')}</button>
             </div>
           </div>
           <div>
@@ -476,15 +476,15 @@ export default function render(lang) {
         <div id="ew-auth-ssh" style="display:${state.authMethod==='ssh'?'block':'none'}">
           <div style="margin-bottom:12px">
             <label style="display:block;font-size:.85rem;font-weight:600;margin-bottom:4px">${txt('auth_public_key')}</label>
-            <textarea id="ew-auth-ssh-input" rows="4" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border,#334155);background:var(--card,#1e1e2e);color:var(--foreground,#c0caf5);font-size:.82rem;outline:none;resize:vertical;font-family:monospace;box-sizing:border-box" dir="ltr" placeholder="ssh-rsa AAAA...">${esc(state.authSSHKey)}</textarea>
+            <textarea id="ew-auth-ssh-input" rows="4" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border,#334155);background:var(--card,#1e1e2e);color:var(--foreground,#c0caf5);font-size:.92rem;outline:none;resize:vertical;font-family:monospace;box-sizing:border-box" dir="ltr" placeholder="ssh-rsa AAAA...">${esc(state.authSSHKey)}</textarea>
           </div>
           <div style="margin-bottom:12px">
-            <button id="ew-auth-ssh-gen" style="padding:8px 14px;border-radius:8px;border:1px solid var(--accent,#6366f1);background:var(--accent,#6366f1);color:#fff;cursor:pointer;font-size:.8rem">${txt('auth_generate_keypair')}</button>
+            <button id="ew-auth-ssh-gen" style="padding:8px 14px;border-radius:8px;border:1px solid var(--accent,#6366f1);background:var(--ink);color:var(--paper);cursor:pointer;font-size:.92rem">${txt('auth_generate_keypair')}</button>
           </div>
-          <div id="ew-auth-ssh-instructions" style="display:none;padding:12px;border-radius:8px;background:var(--card,#1e1e2e);border:1px solid var(--border,#334155);font-size:.82rem;font-family:monospace;line-height:1.6" dir="ltr">
+          <div id="ew-auth-ssh-instructions" style="display:none;padding:12px;border-radius:8px;background:var(--card,#1e1e2e);border:1px solid var(--border,#334155);font-size:.92rem;font-family:monospace;line-height:1.6" dir="ltr">
             <div style="font-weight:600;margin-bottom:8px">${txt('auth_instructions')}</div>
             <div>${txt('auth_gen_ssh')}</div>
-            <code style="display:block;padding:8px;background:#0a0a0f;border-radius:4px;margin:6px 0;color:#22c55e">ssh-keygen -t rsa -b 4096 -C "maddix@env"</code>
+            <code style="display:block;padding:8px;background:#0a0a0f;border-radius:4px;margin:6px 0;color:var(--ok)">ssh-keygen -t rsa -b 4096 -C "maddix@env"</code>
             <div style="color:var(--muted-foreground,#64748b)">${txt('auth_gen_ssh_cmd')}</div>
           </div>
         </div>
@@ -500,7 +500,7 @@ export default function render(lang) {
             </div>
           </div>
           <div style="margin-bottom:12px">
-            <div style="display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:4px">
+            <div style="display:flex;justify-content:space-between;font-size:.86rem;margin-bottom:4px">
               <span style="color:var(--muted-foreground,#64748b)">${txt('auth_password_label')} ${txt('auth_strength_' + ['weak','weak','medium','strong','strong'][Math.min(strength, 4)])}</span>
               <span style="color:${strengthColors[Math.min(strength, 2)] || '#ef4444'}">${strengthLabels[Math.min(strength, 2)] || strengthLabels[0]}</span>
             </div>
@@ -514,8 +514,8 @@ export default function render(lang) {
             <label style="display:block;font-size:.85rem;font-weight:600;margin-bottom:4px">${txt('auth_api')}</label>
             <div style="display:flex;gap:8px">
               <input id="ew-auth-api-input" type="text" value="${esc(state.authAPIKey)}" readonly style="flex:1;padding:10px 12px;border-radius:8px;border:1px solid var(--border,#334155);background:var(--card,#1e1e2e);color:var(--foreground,#c0caf5);font-size:.9rem;outline:none;font-family:monospace;cursor:default" dir="ltr">
-              <button id="ew-auth-api-copy" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border,#334155);background:var(--card,#1e1e2e);color:var(--foreground,#c0caf5);cursor:pointer;font-size:.8rem">${txt('auth_copy')}</button>
-              <button id="ew-auth-api-gen" style="padding:8px 14px;border-radius:8px;border:1px solid var(--accent,#6366f1);background:var(--accent,#6366f1);color:#fff;cursor:pointer;font-size:.8rem">${txt('auth_generate')}</button>
+              <button id="ew-auth-api-copy" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border,#334155);background:var(--card,#1e1e2e);color:var(--foreground,#c0caf5);cursor:pointer;font-size:.92rem">${txt('auth_copy')}</button>
+              <button id="ew-auth-api-gen" style="padding:8px 14px;border-radius:8px;border:1px solid var(--accent,#6366f1);background:var(--ink);color:var(--paper);cursor:pointer;font-size:.92rem">${txt('auth_generate')}</button>
             </div>
           </div>
         </div>
@@ -588,53 +588,53 @@ ${ngrokCmdParts.join(' ')}
       <div style="max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:12px">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
           <div style="padding:14px;border-radius:10px;background:var(--card,#1e1e2e);border:1px solid var(--border,#334155)">
-            <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground,#64748b);margin-bottom:4px">${txt('summary_shell')}</div>
+            <div style="font-size:.86rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground,#64748b);margin-bottom:4px">${txt('summary_shell')}</div>
             <div style="font-size:1rem;font-weight:700">${shellInfo.icon} ${shellName}</div>
           </div>
           <div style="padding:14px;border-radius:10px;background:var(--card,#1e1e2e);border:1px solid var(--border,#334155)">
-            <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground,#64748b);margin-bottom:4px">${txt('summary_tools')}</div>
+            <div style="font-size:.86rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground,#64748b);margin-bottom:4px">${txt('summary_tools')}</div>
             <div style="font-size:1rem;font-weight:700">${selectedTools.length} ${txt('summary_tools_count')}</div>
-            <div style="font-size:.75rem;color:var(--muted-foreground,#64748b);margin-top:2px;display:flex;flex-wrap:wrap;gap:3px">${selectedTools.slice(0, 8).map(t => `<span style="background:rgba(99,102,241,.12);padding:1px 6px;border-radius:4px;font-size:.7rem">${t.name}</span>`).join('')}${selectedTools.length > 8 ? `<span style="font-size:.7rem;color:var(--muted-foreground,#64748b)">+${selectedTools.length - 8}</span>` : ''}</div>
+            <div style="font-size:.86rem;color:var(--muted-foreground,#64748b);margin-top:2px;display:flex;flex-wrap:wrap;gap:3px">${selectedTools.slice(0, 8).map(t => `<span style="background:var(--p2);padding:1px 6px;border-radius:4px;font-size:.86rem">${t.name}</span>`).join('')}${selectedTools.length > 8 ? `<span style="font-size:.86rem;color:var(--muted-foreground,#64748b)">+${selectedTools.length - 8}</span>` : ''}</div>
           </div>
         </div>
         <div style="padding:14px;border-radius:10px;background:var(--card,#1e1e2e);border:1px solid var(--border,#334155)">
-          <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground,#64748b);margin-bottom:8px">${txt('summary_ngrok')}</div>
+          <div style="font-size:.86rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground,#64748b);margin-bottom:8px">${txt('summary_ngrok')}</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.85rem">
             <div><span style="color:var(--muted-foreground,#64748b)">${txt('summary_ngrok_token')}:</span> ${state.ngrokToken ? '✅' : '❌'}</div>
             <div><span style="color:var(--muted-foreground,#64748b)">${txt('summary_ngrok_tunnel')}:</span> ${tunnelType}</div>
             <div><span style="color:var(--muted-foreground,#64748b)">${txt('summary_ngrok_port')}:</span> ${state.ngrokPort}</div>
             <div><span style="color:var(--muted-foreground,#64748b)">${txt('summary_ngrok_region')}:</span> ${state.ngrokRegion.toUpperCase()}</div>
           </div>
-          ${state.ngrokDomain ? `<div style="font-size:.8rem;margin-top:4px"><span style="color:var(--muted-foreground,#64748b)">${txt('ngrok_custom_domain')}:</span> ${esc(state.ngrokDomain)}</div>` : ''}
+          ${state.ngrokDomain ? `<div style="font-size:.92rem;margin-top:4px"><span style="color:var(--muted-foreground,#64748b)">${txt('ngrok_custom_domain')}:</span> ${esc(state.ngrokDomain)}</div>` : ''}
         </div>
         <div style="padding:14px;border-radius:10px;background:var(--card,#1e1e2e);border:1px solid var(--border,#334155)">
-          <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground,#64748b);margin-bottom:8px">${txt('summary_auth')}</div>
+          <div style="font-size:.86rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground,#64748b);margin-bottom:8px">${txt('summary_auth')}</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.85rem">
             <div><span style="color:var(--muted-foreground,#64748b)">${txt('summary_auth_method')}:</span> ${txt('auth_'+state.authMethod)}</div>
-            <div><span style="color:var(--muted-foreground,#64748b)">${txt('summary_auth_value')}:</span> <span style="font-family:monospace;font-size:.78rem;word-break:break-all">${esc(authValue)}</span></div>
+            <div><span style="color:var(--muted-foreground,#64748b)">${txt('summary_auth_value')}:</span> <span style="font-family:monospace;font-size:.86rem;word-break:break-all">${esc(authValue)}</span></div>
           </div>
-          ${state.authRequireAll ? `<div style="font-size:.8rem;margin-top:4px;color:var(--muted-foreground,#64748b)">${txt('auth_require_all')}: ✅</div>` : ''}
-          ${state.authAutoIP ? `<div style="font-size:.8rem;margin-top:2px"><span style="color:var(--muted-foreground,#64748b)">${txt('auth_auto_ip')}:</span> ${esc(state.authAutoIP)}</div>` : ''}
+          ${state.authRequireAll ? `<div style="font-size:.92rem;margin-top:4px;color:var(--muted-foreground,#64748b)">${txt('auth_require_all')}: ✅</div>` : ''}
+          ${state.authAutoIP ? `<div style="font-size:.92rem;margin-top:2px"><span style="color:var(--muted-foreground,#64748b)">${txt('auth_auto_ip')}:</span> ${esc(state.authAutoIP)}</div>` : ''}
         </div>
         <div style="padding:14px;border-radius:10px;background:var(--card,#1e1e2e);border:1px solid var(--border,#334155)">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-            <span style="font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground,#64748b)">${txt('summary_launch_command')}</span>
-            <span style="font-size:.7rem;color:var(--muted-foreground,#64748b)">${txt('copy_title')}</span>
+            <span style="font-size:.86rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground,#64748b)">${txt('summary_launch_command')}</span>
+            <span style="font-size:.86rem;color:var(--muted-foreground,#64748b)">${txt('copy_title')}</span>
           </div>
           <div style="position:relative">
-            <textarea id="ew-launch-command" rows="6" readonly style="width:100%;padding:12px;padding-right:${isRtl?'auto':'40px'};padding-left:${isRtl?'40px':'auto'};border-radius:8px;border:1px solid var(--border,#334155);background:#0a0a0f;color:#22c55e;font-size:.78rem;font-family:monospace;outline:none;resize:none;box-sizing:border-box;line-height:1.5;cursor:default" dir="ltr">${esc(combinedCmd)}</textarea>
-            <button id="ew-copy-cmd" style="position:absolute;top:8px;${isRtl?'left':'right'}:8px;padding:4px 8px;border-radius:4px;border:1px solid var(--border,#334155);background:var(--card,#1e1e2e);color:var(--foreground,#c0caf5);cursor:pointer;font-size:.72rem">${txt('copy_command')}</button>
+            <textarea id="ew-launch-command" rows="6" readonly style="width:100%;padding:12px;padding-right:${isRtl?'auto':'40px'};padding-left:${isRtl?'40px':'auto'};border-radius:8px;border:1px solid var(--border,#334155);background:#0a0a0f;color:var(--ok);font-size:.86rem;font-family:monospace;outline:none;resize:none;box-sizing:border-box;line-height:1.5;cursor:default" dir="ltr">${esc(combinedCmd)}</textarea>
+            <button id="ew-copy-cmd" style="position:absolute;top:8px;${isRtl?'left':'right'}:8px;padding:4px 8px;border-radius:4px;border:1px solid var(--border,#334155);background:var(--card,#1e1e2e);color:var(--foreground,#c0caf5);cursor:pointer;font-size:.86rem">${txt('copy_command')}</button>
           </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px">
           <button id="ew-download-config" style="padding:10px 20px;border-radius:8px;border:1px solid var(--border,#334155);background:var(--card,#1e1e2e);color:var(--foreground,#c0caf5);cursor:pointer;font-size:.85rem;display:flex;align-items:center;gap:6px">
             <span>⬇️</span> ${txt('download_config')}
           </button>
-          <button id="ew-connect-web" style="padding:10px 20px;border-radius:8px;border:1px solid var(--accent,#6366f1);background:var(--accent,#6366f1);color:#fff;cursor:pointer;font-size:.85rem;display:flex;align-items:center;gap:6px">
+          <button id="ew-connect-web" style="padding:10px 20px;border-radius:8px;border:1px solid var(--accent,#6366f1);background:var(--ink);color:var(--paper);cursor:pointer;font-size:.85rem;display:flex;align-items:center;gap:6px">
             <span>🌐</span> ${txt('connect_web')}
           </button>
         </div>
-        <div style="text-align:center;padding:8px;font-size:.75rem;color:var(--muted-foreground,#64748b)">
+        <div style="text-align:center;padding:8px;font-size:.86rem;color:var(--muted-foreground,#64748b)">
           ${txt('qr_hint')}
         </div>
       </div>
@@ -645,7 +645,7 @@ ${ngrokCmdParts.join(' ')}
     <style>
       .ew-step { animation: ewFadeIn .3s ease }
       @keyframes ewFadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
-      .ew-cat-tab.active { background:var(--accent,#6366f1)!important;color:#fff!important;border-color:var(--accent,#6366f1)!important }
+      .ew-cat-tab.active { background:var(--accent,#6366f1)!important;color:var(--paper)!important;border-color:var(--accent,#6366f1)!important }
       .ew-cat-tab:hover { border-color:var(--accent,#6366f1)!important }
       #ew-root ::-webkit-scrollbar { width:6px;height:6px }
       #ew-root ::-webkit-scrollbar-track { background:transparent }
@@ -664,9 +664,9 @@ ${ngrokCmdParts.join(' ')}
         ${state.step > 1 ? `<button id="ew-back-btn" style="padding:10px 20px;border-radius:8px;border:1px solid var(--border,#334155);background:var(--card,#1e1e2e);color:var(--foreground,#c0caf5);cursor:pointer;font-size:.9rem;display:flex;align-items:center;gap:6px">
           ${isRtl ? '' : '←'} ${txt('back')} ${isRtl ? '→' : ''}
         </button>` : '<div></div>'}
-        ${state.step < 5 ? `<button id="ew-next-btn" style="padding:10px 24px;border-radius:8px;border:1px solid var(--accent,#6366f1);background:var(--accent,#6366f1);color:#fff;cursor:pointer;font-size:.9rem;display:flex;align-items:center;gap:6px">
+        ${state.step < 5 ? `<button id="ew-next-btn" style="padding:10px 24px;border-radius:8px;border:1px solid var(--accent,#6366f1);background:var(--ink);color:var(--paper);cursor:pointer;font-size:.9rem;display:flex;align-items:center;gap:6px">
           ${txt('next')} ${isRtl ? '←' : '→'}
-        </button>` : `<button id="ew-finish-btn" style="padding:10px 24px;border-radius:8px;border:1px solid #22c55e;background:#22c55e;color:#fff;cursor:pointer;font-size:.9rem;display:flex;align-items:center;gap:6px">
+        </button>` : `<button id="ew-finish-btn" style="padding:10px 24px;border-radius:8px;border:1px solid var(--ok);background:var(--ok);color:var(--paper);cursor:pointer;font-size:.9rem;display:flex;align-items:center;gap:6px">
           ✅ ${txt('finish')}
         </button>`}
       </div>
@@ -799,7 +799,7 @@ ${ngrokCmd}
       root.querySelectorAll('[data-ew-shell]').forEach(c => {
         const selected = c.getAttribute('data-ew-shell') === shell;
         c.style.borderColor = selected ? 'var(--accent,#6366f1)' : 'var(--border,#334155)';
-        c.style.background = selected ? 'rgba(99,102,241,.1)' : 'var(--card,#1e1e2e)';
+        c.style.background = selected ? 'var(--p2)' : 'var(--card,#1e1e2e)';
       });
     });
   });
@@ -811,7 +811,7 @@ ${ngrokCmd}
       if (el.checked) {
         if (!state.tools.includes(id)) state.tools.push(id);
         const label = root.querySelector(`[data-ew-tool-label="${id}"]`);
-        if (label) { label.style.borderColor = 'var(--accent,#6366f1)'; label.style.background = 'rgba(99,102,241,.08)'; }
+        if (label) { label.style.borderColor = 'var(--ink)'; label.style.background = 'var(--p2)'; }
       } else {
         state.tools = state.tools.filter(t => t !== id);
         const label = root.querySelector(`[data-ew-tool-label="${id}"]`);
@@ -832,7 +832,7 @@ ${ngrokCmd}
         const cb = root.querySelector(`[data-ew-tool="${t.id}"]`);
         if (cb) cb.checked = true;
         const label = root.querySelector(`[data-ew-tool-label="${t.id}"]`);
-        if (label) { label.style.borderColor = 'var(--accent,#6366f1)'; label.style.background = 'rgba(99,102,241,.08)'; }
+        if (label) { label.style.borderColor = 'var(--ink)'; label.style.background = 'var(--p2)'; }
       });
       saveState();
       updateToolCount();
@@ -941,7 +941,7 @@ ${ngrokCmd}
       root.querySelectorAll('[data-ew-auth-method]').forEach(b => {
         const active = b.getAttribute('data-ew-auth-method') === method;
         b.style.borderColor = active ? 'var(--accent,#6366f1)' : 'var(--border,#334155)';
-        b.style.background = active ? 'rgba(99,102,241,.1)' : 'var(--card,#1e1e2e)';
+        b.style.background = active ? 'var(--p2)' : 'var(--card,#1e1e2e)';
       });
       ['secret','ssh','password','api'].forEach(m => {
         const panel = document.getElementById('ew-auth-' + m);

@@ -206,12 +206,12 @@ export default function(lang){
       <div><h2 style="margin:0;font-size:1.25rem;font-weight:600">${f?'زرادخانه':'Arsenal'}</h2>
       <p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">${f?'ابزارهای امنیتی متن‌باز دنیا، با لینک گیت‌هاب، ستاره‌ها و دستور کلون. تب «جدیدترین‌ها» مستقیم از گیت‌هاب می‌خواند.':'The world\u2019s open security tools, with GitHub links, live stars and a clone command. The "Newest" tab reads straight from GitHub.'}</p></div>
     </div>
-    <p style="font-size:.78rem;color:var(--muted-foreground);margin:0 0 14px">${f?'فقط روی سامانه‌هایی که مال خودتان است یا اجازهٔ آزمایش دارید استفاده کنید.':'Use these only on systems you own or are authorised to test.'}</p>
+    <p style="font-size:.86rem;color:var(--muted-foreground);margin:0 0 14px">${f?'فقط روی سامانه‌هایی که مال خودتان است یا اجازهٔ آزمایش دارید استفاده کنید.':'Use these only on systems you own or are authorised to test.'}</p>
     <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
       <button class="chip" data-artab="browse" style="font-weight:600">${f?'مجموعه':'Catalogue'}</button>
       <button class="chip" data-artab="new">${f?'جدیدترین‌های گیت‌هاب':'Newest on GitHub'}</button>
       <span style="flex:1"></span>
-      <span id="ar-count" style="font-size:.8rem;color:var(--muted-foreground);align-self:center"></span>
+      <span id="ar-count" style="font-size:.92rem;color:var(--muted-foreground);align-self:center"></span>
     </div>
     <input id="ar-q" placeholder="${f?'جستجو در نام یا توضیح…':'Search a name or description…'}" style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none;margin-bottom:10px">
     <div id="ar-browse">
@@ -241,13 +241,13 @@ export function init(lang){
     const s = star != null ? star : (fresh(repo) ? stars[repo].s : null);
     return `<div style="border:1px solid var(--border);border-radius:var(--radius);padding:12px;background:var(--card);display:flex;flex-direction:column;gap:6px">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline">
-        <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener" style="font-weight:600;color:var(--accent);text-decoration:none;direction:ltr;word-break:break-all">${esc(repo)}</a>
-        <span class="ar-star" data-repo="${esc(repo)}" style="font-size:.8rem;color:var(--muted-foreground);white-space:nowrap">${s != null ? '★ ' + human(s) : ''}</span>
+        <a href="https://github.com/${esc(repo)}" target="_blank" rel="noopener" style="font-weight:600;color:var(--ink);text-decoration:none;direction:ltr;word-break:break-all">${esc(repo)}</a>
+        <span class="ar-star" data-repo="${esc(repo)}" style="font-size:.92rem;color:var(--muted-foreground);white-space:nowrap">${s != null ? '★ ' + human(s) : ''}</span>
       </div>
-      <div style="font-size:.82rem;color:var(--muted-foreground);line-height:1.5">${esc(desc)}</div>
-      ${upd ? `<div style="font-size:.72rem;color:var(--muted-foreground)">${f?'آخرین تغییر':'updated'} ${esc(upd)}</div>` : ''}
+      <div style="font-size:.92rem;color:var(--muted-foreground);line-height:1.5">${esc(desc)}</div>
+      ${upd ? `<div style="font-size:.86rem;color:var(--muted-foreground)">${f?'آخرین تغییر':'updated'} ${esc(upd)}</div>` : ''}
       <div style="display:flex;gap:6px;margin-top:2px">
-        <code style="flex:1;font-size:.72rem;background:var(--muted);padding:5px 8px;border-radius:6px;direction:ltr;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">git clone https://github.com/${esc(repo)}</code>
+        <code style="flex:1;font-size:.86rem;background:var(--muted);padding:5px 8px;border-radius:6px;direction:ltr;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">git clone https://github.com/${esc(repo)}</code>
         <button class="chip ar-copy" data-cmd="git clone https://github.com/${esc(repo)}">${f?'رونوشت':'Copy'}</button>
       </div>
     </div>`;

@@ -1,3 +1,4 @@
+import { colourJson } from '../lib/json-colour.js';
 const t = (fa, en) => (lang) => lang === 'fa' ? fa : en;
 
 export default function render(lang) {
@@ -42,12 +43,12 @@ export default function render(lang) {
       <div id="hr-loading" style="display:none" class="subtle">${_('در حال ارسال...', 'Sending...')}</div>
       <div id="hr-result" style="display:none">
         <div id="hr-status" style="margin-bottom:8px"></div>
-        <div id="hr-request-preview" style="display:none;margin-bottom:8px;padding:8px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);font-family:monospace;font-size:.8125rem;white-space:pre-wrap;word-break:break-all"></div>
+        <div id="hr-request-preview" style="display:none;margin-bottom:8px;padding:8px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);font-family:monospace;font-size:.92rem;white-space:pre-wrap;word-break:break-all"></div>
         <div class="button-row" style="margin-bottom:8px">
           <button class="secondary-btn tiny" id="hr-copy-raw">${_('کپی پاسخ', 'Copy Response')}</button>
           <button class="secondary-btn tiny" id="hr-pretty-btn">${_('مرتب‌سازی JSON', 'Pretty JSON')}</button>
         </div>
-        <div id="hr-stats" class="subtle" style="margin-bottom:8px;font-size:.75rem"></div>
+        <div id="hr-stats" class="subtle" style="margin-bottom:8px;font-size:.86rem"></div>
         <div class="tabs" id="hr-tabs">
           <button class="tab active" data-tab="raw">${_('خام', 'Raw')}</button>
           <button class="tab" data-tab="preview">${_('پیش‌نمایش', 'Preview')}</button>
@@ -59,7 +60,7 @@ export default function render(lang) {
           <pre class="out" id="hr-raw-out" style="min-height:100px;white-space:pre-wrap;word-break:break-all"></pre>
         </div>
         <div class="tab-pane" id="hr-preview-pane">
-          <div id="hr-preview-out" style="min-height:100px;border:1px solid var(--border);border-radius:var(--radius);overflow:auto;background:#fff;color:#000"></div>
+          <div id="hr-preview-out" style="min-height:100px;border:1px solid var(--border);border-radius:var(--radius);overflow:auto;background:#fff;color:var(--paper)"></div>
         </div>
         <div class="tab-pane" id="hr-headers-pane">
           <pre class="out" id="hr-headers-out" style="min-height:100px;white-space:pre-wrap;word-break:break-all"></pre>
@@ -127,21 +128,7 @@ export function init(lang) {
   function syntaxHighlightJson(text) {
     if (!text) return '';
     try {
-      const parsed = JSON.parse(text);
-      const json = JSON.stringify(parsed, null, 2);
-      return json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(
-        /("(?:[^"\\]|\\.)*")\s*:/g,
-        '<span style="color:var(--accent)">$1</span>:'
-      ).replace(
-        /"(?:[^"\\]|\\.)*"/g,
-        '<span style="color:#22c55e">$&</span>'
-      ).replace(
-        /\b(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)\b/g,
-        '<span style="color:#f59e0b">$1</span>'
-      ).replace(
-        /\b(true|false|null)\b/g,
-        '<span style="color:#ef4444">$1</span>'
-      );
+      return colourJson(JSON.stringify(JSON.parse(text), null, 2));
     } catch {
       return escapeHtml(text);
     }
@@ -203,14 +190,14 @@ export function init(lang) {
   async function sendRequest() {
     const method = methodEl.value;
     const proto = protoEl.value;
-    const urlStr = urlEl.value.trim();
+    const typed = urlEl.value.trim(), given = typed.match(/^(https?:\/\/)(.*)$/i), urlStr = given ? given[2] : typed;
     if (!urlStr) {
       statusEl.innerHTML = `<span class="status bad">${_('لطفاً URL را وارد کنید', 'Please enter a URL')}</span>`;
       resultEl.style.display = 'block';
       reqPreviewEl.style.display = 'none';
       return;
     }
-    const fullUrl = proto + urlStr;
+    const fullUrl = (given ? given[1] : proto) + urlStr;
     const headersText = headersEl.value.trim();
     const bodyText = bodyEl.value;
     const headers = parseHeaders(headersText);

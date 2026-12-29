@@ -4,21 +4,21 @@ export default function(lang) {
     '<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">'+
       '<span style="font-size:2rem">📁</span>'+
       '<div><h2 style="margin:0;font-size:1.25rem;font-weight:600">MIME Types</h2>'+
-      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f,'مرجع انواع MIME بر اساس پسوند فایل','MIME type reference by file extension')+'</p></div>'+
+      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f?'مرجع انواع MIME بر اساس پسوند فایل':'MIME type reference by file extension')+'</p></div>'+
     '</div>'+
     '<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">'+
-      '<input id="mime-search" type="text" placeholder="'+(f,'جستجوی پسوند یا MIME...','Search extension or MIME...')+'" style="flex:1;min-width:180px;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none">'+
-      '<select id="mime-cat" style="padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;outline:none;cursor:pointer">'+
-        '<option value="">'+(f,'همه','All')+'</option>'+
+      '<input id="mime-search" type="text" placeholder="'+(f?'جستجوی پسوند یا MIME...':'Search extension or MIME...')+'" style="flex:1;min-width:180px;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none">'+
+      '<select id="mime-cat" style="padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;outline:none;cursor:pointer">'+
+        '<option value="">'+(f?'همه':'All')+'</option>'+
         '<option value="text">Text</option><option value="image">Image</option><option value="audio">Audio</option>'+
         '<option value="video">Video</option><option value="application">Application</option><option value="font">Font</option>'+
       '</select>'+
     '</div>'+
-    '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.8125rem">'+
-      '<thead><tr><th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--border);color:var(--muted-foreground)">'+(f,'پسوند','Extension')+'</th>'+
+    '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.92rem">'+
+      '<thead><tr><th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--border);color:var(--muted-foreground)">'+(f?'پسوند':'Extension')+'</th>'+
       '<th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--border);color:var(--muted-foreground)">MIME Type</th>'+
-      '<th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--border);color:var(--muted-foreground)">'+(f,'دسته','Category')+'</th></tr></thead><tbody id="mime-tbody"></tbody></table></div>'+
-    '<div id="mime-count" style="margin-top:12px;padding:8px;background:var(--muted);border-radius:var(--radius);font-size:.75rem;color:var(--muted-foreground);text-align:center"></div>'+
+      '<th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--border);color:var(--muted-foreground)">'+(f?'دسته':'Category')+'</th></tr></thead><tbody id="mime-tbody"></tbody></table></div>'+
+    '<div id="mime-count" style="margin-top:12px;padding:8px;background:var(--muted);border-radius:var(--radius);font-size:.86rem;color:var(--muted-foreground);text-align:center"></div>'+
   '</div>';
 }
 export function init(lang) {
@@ -53,8 +53,8 @@ export function init(lang) {
       if(c&&row[2]!==c)return;
       visible++;
       html+='<tr><td style="padding:5px 10px;border-bottom:1px solid var(--border);font-family:monospace;font-weight:600">'+row[0]+'</td>'+
-        '<td style="padding:5px 10px;border-bottom:1px solid var(--border);font-size:.75rem;word-break:break-all">'+row[1]+'</td>'+
-        '<td style="padding:5px 10px;border-bottom:1px solid var(--border)"><span style="padding:1px 8px;border-radius:4px;font-size:.6875rem;background:var(--muted);color:var(--muted-foreground)">'+row[2]+'</span></td></tr>';
+        '<td style="padding:5px 10px;border-bottom:1px solid var(--border);font-size:.86rem;word-break:break-all">'+row[1]+'</td>'+
+        '<td style="padding:5px 10px;border-bottom:1px solid var(--border)"><span style="padding:1px 8px;border-radius:4px;font-size:.8rem;background:var(--muted);color:var(--muted-foreground)">'+row[2]+'</span></td></tr>';
     });
     tbody.innerHTML=html;
     count.textContent=''+visible+' '+(lang==='fa','نوع MIME','MIME types');

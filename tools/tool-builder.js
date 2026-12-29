@@ -18,15 +18,15 @@ export default function(lang){
       <div><label class="label">${f?'دسته':'Category'}</label><select id="tb-cat" style="width:100%;padding:8px 10px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground)">${cats}</select></div>
       <div style="grid-column:1/3"><label class="label">${f?'توضیح یک‌خطی':'One-line description'}</label><input id="tb-desc" class="field" placeholder="What it does" style="width:100%;padding:8px 10px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground)"></div>
       <div style="grid-column:1/3"><label class="label">${f?'کاری که روی ورودی انجام می‌دهد (JavaScript؛ از input بخوان، خروجی را return کن)':'What it does to the input (JavaScript; read `input`, return the output)'}</label>
-        <textarea id="tb-logic" rows="5" style="width:100%;padding:10px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-family:monospace;font-size:.8rem;direction:ltr">// 'input' is the text the user typed. Return a string.
+        <textarea id="tb-logic" rows="5" style="width:100%;padding:10px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-family:monospace;font-size:.92rem;direction:ltr">// 'input' is the text the user typed. Return a string.
 return input.split('').reverse().join('');</textarea></div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="primary-btn" id="tb-make">${f?'بساز و اجرا کن':'Build & run'}</button><button class="chip" id="tb-copy">${f?'رونوشت کد':'Copy code'}</button><button class="chip" id="tb-dl">${f?'دانلود فایل':'Download file'}</button></div>
-    <div id="tb-preview" style="margin-top:16px;border:1px solid var(--border);border-radius:var(--radius);display:none"><div style="padding:6px 12px;background:var(--muted);font-size:.78rem;color:var(--muted-foreground)">${f?'پیش‌نمایش زنده':'Live preview'}</div><div id="tb-run" style="padding:4px"></div></div>
+    <div id="tb-preview" style="margin-top:16px;border:1px solid var(--border);border-radius:var(--radius);display:none"><div style="padding:6px 12px;background:var(--muted);font-size:.86rem;color:var(--muted-foreground)">${f?'پیش‌نمایش زنده':'Live preview'}</div><div id="tb-run" style="padding:4px"></div></div>
     <details style="margin-top:14px"><summary style="cursor:pointer;font-size:.85rem">${f?'کد ابزار و نحوهٔ افزودن':'Tool code and how to add it'}</summary>
-      <p style="font-size:.8rem;color:var(--muted-foreground)">${f?'فایل را در پوشهٔ tools بگذارید و این خط را به آرایهٔ TOOLS در app.js اضافه کنید:':'Drop the file in tools/ and add this line to the TOOLS array in app.js:'}</p>
-      <pre id="tb-reg" style="background:var(--muted);padding:10px;border-radius:8px;font-size:.75rem;direction:ltr;overflow:auto"></pre>
-      <pre id="tb-code" style="background:var(--muted);padding:10px;border-radius:8px;font-size:.72rem;direction:ltr;overflow:auto;max-height:340px"></pre>
+      <p style="font-size:.92rem;color:var(--muted-foreground)">${f?'فایل را در پوشهٔ tools بگذارید و این خط را به آرایهٔ TOOLS در app.js اضافه کنید:':'Drop the file in tools/ and add this line to the TOOLS array in app.js:'}</p>
+      <pre id="tb-reg" style="background:var(--muted);padding:10px;border-radius:8px;font-size:.86rem;direction:ltr;overflow:auto"></pre>
+      <pre id="tb-code" style="background:var(--muted);padding:10px;border-radius:8px;font-size:.86rem;direction:ltr;overflow:auto;max-height:340px"></pre>
     </details>
   </div>`;
 }

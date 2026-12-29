@@ -237,7 +237,7 @@ export function init(lang) {
       done++;
 
       const row = document.createElement('tr');
-      row.innerHTML = `<td>${done}</td><td><code>${ip}</code></td><td>${ping !== null ? Math.round(ping)+'ms' : '-'}</td><td>${tlsTime !== null ? Math.round(tlsTime)+'ms' : '-'}</td><td>${statusHTML(ok)}</td><td><button class="secondary-btn" data-copy="${suffixIP(ip,443)}" style="font-size:.78rem;padding:4px 8px">${t('کپی','Copy')}</button></td>`;
+      row.innerHTML = `<td>${done}</td><td><code>${ip}</code></td><td>${ping !== null ? Math.round(ping)+'ms' : '-'}</td><td>${tlsTime !== null ? Math.round(tlsTime)+'ms' : '-'}</td><td>${statusHTML(ok)}</td><td><button class="secondary-btn" data-copy="${suffixIP(ip,443)}" style="font-size:.86rem;padding:4px 8px">${t('کپی','Copy')}</button></td>`;
       tbody.appendChild(row);
       if (ok) results.push({ ip, ping, tls: tlsTime });
 

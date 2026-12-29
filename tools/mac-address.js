@@ -7,32 +7,32 @@ export default function(lang) {
       '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f?'تولید MAC random و جستجوی فروشنده با OUI':'Generate random MACs and lookup vendor by OUI prefix')+'</p></div>'+
     '</div>'+
     '<div class="tab-bar" id="mac-tabs" style="margin-bottom:16px">'+
-      '<button class="active" data-mactab="generator">'+(f,'تولید','Generator')+'</button>'+
-      '<button data-mactab="lookup">'+(f,'جستجوی OUI','OUI Lookup')+'</button>'+
+      '<button class="active" data-mactab="generator">'+(f?'تولید':'Generator')+'</button>'+
+      '<button data-mactab="lookup">'+(f?'جستجوی OUI':'OUI Lookup')+'</button>'+
     '</div>'+
     '<div class="mactab-content" data-mactab="generator">'+
       '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">'+
-        '<label style="display:flex;align-items:center;gap:4px;font-size:.8125rem"><input type="radio" name="mac-type" value="random" checked> '+(f,'تصادفی','Random')+'</label>'+
-        '<label style="display:flex;align-items:center;gap:4px;font-size:.8125rem"><input type="radio" name="mac-type" value="unicast"> '+(f,'Unicast','Unicast')+'</label>'+
-        '<label style="display:flex;align-items:center;gap:4px;font-size:.8125rem"><input type="radio" name="mac-type" value="multicast"> '+(f,'Multicast','Multicast')+'</label>'+
-        '<label style="display:flex;align-items:center;gap:4px;font-size:.8125rem"><input type="radio" name="mac-type" value="local"> '+(f,'محلی','Local')+'</label>'+
+        '<label style="display:flex;align-items:center;gap:4px;font-size:.92rem"><input type="radio" name="mac-type" value="random" checked> '+(f?'تصادفی':'Random')+'</label>'+
+        '<label style="display:flex;align-items:center;gap:4px;font-size:.92rem"><input type="radio" name="mac-type" value="unicast"> '+(f?'Unicast':'Unicast')+'</label>'+
+        '<label style="display:flex;align-items:center;gap:4px;font-size:.92rem"><input type="radio" name="mac-type" value="multicast"> '+(f?'Multicast':'Multicast')+'</label>'+
+        '<label style="display:flex;align-items:center;gap:4px;font-size:.92rem"><input type="radio" name="mac-type" value="local"> '+(f?'محلی':'Local')+'</label>'+
       '</div>'+
       '<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">'+
-        '<label style="font-size:.8125rem;display:flex;align-items:center;gap:4px">'+(f,'تعداد:','Count:')+' <select id="mac-count" style="padding:6px 8px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;outline:none">'+
+        '<label style="font-size:.92rem;display:flex;align-items:center;gap:4px">'+(f?'تعداد:':'Count:')+' <select id="mac-count" style="padding:6px 8px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;outline:none">'+
           [1,5,10,25,50].map(function(n){return '<option'+(n===5?' selected':'')+'>'+n+'</option>';}).join('')+'</select></label>'+
-        '<label style="font-size:.8125rem;display:flex;align-items:center;gap:4px">'+(f,'فرمت:','Format:')+' <select id="mac-format" style="padding:6px 8px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;outline:none">'+
+        '<label style="font-size:.92rem;display:flex;align-items:center;gap:4px">'+(f?'فرمت:':'Format:')+' <select id="mac-format" style="padding:6px 8px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;outline:none">'+
           '<option value="colon">AA:BB:CC:DD:EE:FF</option><option value="hyphen">AA-BB-CC-DD-EE-FF</option><option value="dot">AABB.CCDD.EEFF</option><option value="none">AABBCCDDEEFF</option><option value="cisco">aaaa.bbbb.cccc</option></select></label>'+
-        '<button id="mac-generate" class="primary">'+(f,'تولید','Generate')+'</button><button id="mac-copy-all">'+(f,'کپی همه','Copy All')+'</button>'+
+        '<button id="mac-generate" class="primary">'+(f?'تولید':'Generate')+'</button><button id="mac-copy-all">'+(f?'کپی همه':'Copy All')+'</button>'+
       '</div>'+
-      '<pre id="mac-output" style="margin:0;padding:14px;background:var(--muted);border-radius:var(--radius);font-family:monospace;font-size:.8125rem;line-height:1.7;min-height:80px;white-space:pre-wrap"></pre>'+
+      '<pre id="mac-output" style="margin:0;padding:14px;background:var(--muted);border-radius:var(--radius);font-family:monospace;font-size:.92rem;line-height:1.7;min-height:80px;white-space:pre-wrap"></pre>'+
     '</div>'+
     '<div class="mactab-content" data-mactab="lookup" style="display:none">'+
-      '<label style="font-size:.8125rem;font-weight:500;display:block;margin-bottom:4px">'+(f,'پیشوند MAC (۶ کاراکتر اول)','MAC Prefix (first 6 chars)')+'</label>'+
+      '<label style="font-size:.92rem;font-weight:500;display:block;margin-bottom:4px">'+(f?'پیشوند MAC (۶ کاراکتر اول)':'MAC Prefix (first 6 chars)')+'</label>'+
       '<div style="display:flex;gap:8px">'+
         '<input id="mac-oui" type="text" placeholder="00:1A:2B or 001A2B" maxlength="8" style="flex:1;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none;font-family:monospace;text-transform:uppercase">'+
-        '<button id="mac-lookup-btn" class="primary">'+(f,'جستجو','Lookup')+'</button>'+
+        '<button id="mac-lookup-btn" class="primary">'+(f?'جستجو':'Lookup')+'</button>'+
       '</div>'+
-      '<div id="mac-lookup-result" style="margin-top:12px;padding:14px;background:var(--muted);border-radius:var(--radius);font-size:.8125rem;line-height:1.6;min-height:40px"></div>'+
+      '<div id="mac-lookup-result" style="margin-top:12px;padding:14px;background:var(--muted);border-radius:var(--radius);font-size:.92rem;line-height:1.6;min-height:40px"></div>'+
     '</div>'+
   '</div>';
 }
@@ -83,8 +83,8 @@ export function init(lang) {
     var r=document.getElementById('mac-lookup-result');
     if(prefix.length<6){r.innerHTML='<span style="color:var(--warning)">'+(f?'لطفاً ۶ کاراکتر اول MAC را وارد کنید (مثلاً 001A2B یا 00:1A:2B)':'Please enter first 6 chars of MAC (e.g. 001A2B or 00:1A:2B)')+'</span>';return;}
     var vendor=vendors[prefix];
-    if(vendor) r.innerHTML='<span style="color:var(--success)">'+(f,'فروشنده:','Vendor:')+'</span> <strong>'+vendor+'</strong> &middot; <span style="color:var(--muted-foreground)"><a href="https://www.wireshark.org/tools/oui-lookup.html" target="_blank" rel="noopener" style="text-decoration:underline">'+(f,'جستجوی کامل OUI','Full OUI lookup')+'</a></span>';
-    else r.innerHTML='<span style="color:var(--warning)">'+(f,'پیشوند در دیتابیس محلی یافت نشد. دیتابیس شامل '+Object.keys(vendors).length+' فروشنده معروف است.','Prefix not found in local DB. DB has '+Object.keys(vendors).length+' well-known vendors.')+'</span>';
+    if(vendor) r.innerHTML='<span style="color:var(--success)">'+(f?'فروشنده:':'Vendor:')+'</span> <strong>'+vendor+'</strong> &middot; <span style="color:var(--muted-foreground)"><a href="https://www.wireshark.org/tools/oui-lookup.html" target="_blank" rel="noopener" style="text-decoration:underline">'+(f?'جستجوی کامل OUI':'Full OUI lookup')+'</a></span>';
+    else r.innerHTML='<span style="color:var(--warning)">'+(f?'پیشوند در دیتابیس محلی یافت نشد. دیتابیس شامل '+Object.keys(vendors).length+' فروشنده معروف است.':'Prefix not found in local DB. DB has '+Object.keys(vendors).length+' well-known vendors.')+'</span>';
   });
   document.getElementById('mac-generate').click();
 }

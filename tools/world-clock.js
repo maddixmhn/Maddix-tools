@@ -4,11 +4,11 @@ export default function(lang) {
     '<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">'+
       '<span style="font-size:2rem">🌍</span>'+
       '<div><h2 style="margin:0;font-size:1.25rem;font-weight:600">World Clock</h2>'+
-      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f,'زمان شهرهای مختلف جهان','Current time in cities around the world')+'</p></div>'+
+      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f?'زمان شهرهای مختلف جهان':'Current time in cities around the world')+'</p></div>'+
     '</div>'+
     '<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">'+
-      '<input id="wc-search" type="text" placeholder="'+(f,'جستجوی شهر...','Search city...')+'" style="flex:1;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none">'+
-      '<button id="wc-refresh" style="padding:8px 16px">'+(f,'بروزرسانی','Refresh')+'</button>'+
+      '<input id="wc-search" type="text" placeholder="'+(f?'جستجوی شهر...':'Search city...')+'" style="flex:1;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none">'+
+      '<button id="wc-refresh" style="padding:8px 16px">'+(f?'بروزرسانی':'Refresh')+'</button>'+
     '</div>'+
     '<div id="wc-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px"></div>'+
   '</div>';
@@ -43,13 +43,13 @@ export function init(lang) {
       html+='<div style="padding:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)">'+
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">'+
           '<div><span style="font-size:1.1rem">'+c.flag+'</span> <strong style="font-size:.9rem">'+c.name+'</strong></div>'+
-          '<span style="font-size:.6875rem;padding:2px 8px;background:var(--muted);border-radius:4px;color:var(--muted-foreground)">'+offset+'</span>'+
+          '<span style="font-size:.8rem;padding:2px 8px;background:var(--muted);border-radius:4px;color:var(--muted-foreground)">'+offset+'</span>'+
         '</div>'+
         '<div style="font-size:1.6rem;font-weight:700;font-family:monospace;letter-spacing:1px">'+time+'</div>'+
-        '<div style="font-size:.6875rem;color:var(--muted-foreground)">'+date+'</div>'+
+        '<div style="font-size:.8rem;color:var(--muted-foreground)">'+date+'</div>'+
       '</div>';
     });
-    grid.innerHTML=html||'<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--muted-foreground)">'+(f,'شهری یافت نشد','No cities found')+'</div>';
+    grid.innerHTML=html||'<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--muted-foreground)">'+(f?'شهری یافت نشد':'No cities found')+'</div>';
   }
   search.addEventListener('input',render);
   document.getElementById('wc-refresh').addEventListener('click',render);

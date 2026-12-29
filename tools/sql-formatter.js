@@ -12,7 +12,7 @@ export default function(lang) {
       '<button data-sqltab="keywords">'+(f?'کلمات کلیدی':'Keywords')+'</button>'+
     '</div>'+
     '<div class="sqltab-content" data-sqltab="format">'+
-      '<select id="sql-dialect" style="width:100%;padding:9px 12px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.8125rem;outline:none;margin-bottom:10px">'+
+      '<select id="sql-dialect" style="width:100%;padding:9px 12px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.92rem;outline:none;margin-bottom:10px">'+
         '<option value="sql">SQL '+(f?'عمومی':'Generic')+'</option>'+
         '<option value="mysql">MySQL</option>'+
         '<option value="postgresql">PostgreSQL</option>'+
@@ -20,23 +20,23 @@ export default function(lang) {
         '<option value="mssql">MS SQL Server</option>'+
         '<option value="oracle">Oracle</option>'+
       '</select>'+
-      '<textarea id="sql-input" rows="10" placeholder="SELECT * FROM users WHERE id = 1" style="width:100%;padding:10px 14px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.8125rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea>'+
+      '<textarea id="sql-input" rows="10" placeholder="SELECT * FROM users WHERE id = 1" style="width:100%;padding:10px 14px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.92rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea>'+
       '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">'+
-        '<button id="sql-format-btn" style="padding:9px 20px;border:none;border-radius:6px;background:var(--primary,#00c8ff);color:#000;cursor:pointer;font-size:.8125rem;font-weight:600">'+(f?'فرمت کردن':'Format SQL')+'</button>'+
-        '<button id="sql-copy-btn" style="padding:9px 20px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text,#ccc);cursor:pointer;font-size:.8125rem">'+(f?'کپی':'Copy')+'</button>'+
-        '<button id="sql-clear-btn" style="padding:9px 20px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text,#ccc);cursor:pointer;font-size:.8125rem">'+(f?'پاک کردن':'Clear')+'</button>'+
+        '<button id="sql-format-btn" style="padding:9px 20px;border:none;border-radius:6px;background:var(--primary,#00c8ff);color:var(--paper);cursor:pointer;font-size:.92rem;font-weight:600">'+(f?'فرمت کردن':'Format SQL')+'</button>'+
+        '<button id="sql-copy-btn" style="padding:9px 20px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text,#ccc);cursor:pointer;font-size:.92rem">'+(f?'کپی':'Copy')+'</button>'+
+        '<button id="sql-clear-btn" style="padding:9px 20px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text,#ccc);cursor:pointer;font-size:.92rem">'+(f?'پاک کردن':'Clear')+'</button>'+
       '</div>'+
     '</div>'+
     '<div class="sqltab-content" data-sqltab="minify" style="display:none">'+
-      '<textarea id="sql-min-input" rows="10" placeholder="SELECT * FROM users" style="width:100%;padding:10px 14px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.8125rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea>'+
+      '<textarea id="sql-min-input" rows="10" placeholder="SELECT * FROM users" style="width:100%;padding:10px 14px;border:1px solid var(--border,#444);border-radius:6px;background:var(--bg-card,#1a1a2e);color:var(--text,#eee);font-size:.92rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea>'+
       '<div style="display:flex;gap:8px;margin-top:8px">'+
-        '<button id="sql-minify-btn" style="padding:9px 20px;border:none;border-radius:6px;background:var(--primary,#00c8ff);color:#000;cursor:pointer;font-size:.8125rem;font-weight:600">'+(f?'فشرده کردن':'Minify')+'</button>'+
-        '<button id="sql-min-copy-btn" style="padding:9px 20px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text,#ccc);cursor:pointer;font-size:.8125rem">'+(f?'کپی':'Copy')+'</button>'+
+        '<button id="sql-minify-btn" style="padding:9px 20px;border:none;border-radius:6px;background:var(--primary,#00c8ff);color:var(--paper);cursor:pointer;font-size:.92rem;font-weight:600">'+(f?'فشرده کردن':'Minify')+'</button>'+
+        '<button id="sql-min-copy-btn" style="padding:9px 20px;border:1px solid var(--border,#444);border-radius:6px;background:transparent;color:var(--text,#ccc);cursor:pointer;font-size:.92rem">'+(f?'کپی':'Copy')+'</button>'+
       '</div>'+
     '</div>'+
     '<div class="sqltab-content" data-sqltab="keywords" style="display:none">'+
       '<div style="overflow-x:auto">'+
-        '<table style="width:100%;border-collapse:collapse;font-size:.8125rem">'+
+        '<table style="width:100%;border-collapse:collapse;font-size:.92rem">'+
           '<thead><tr>'+
             '<th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--border);color:var(--muted-foreground)">'+(f?'کلیدواژه':'Keyword')+'</th>'+
             '<th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--border);color:var(--muted-foreground)">'+(f?'نوع':'Type')+'</th>'+
@@ -44,14 +44,14 @@ export default function(lang) {
           '</tr></thead><tbody>'+
           sqlKeywords.map(function(k){ return '<tr>'+
             '<td style="padding:6px 10px;border-bottom:1px solid var(--border);font-weight:700;font-family:monospace;color:var(--primary,#00c8ff)">'+k[0]+'</td>'+
-            '<td style="padding:6px 10px;border-bottom:1px solid var(--border)"><span style="font-size:.6875rem;padding:2px 6px;border-radius:4px;background:'+k[3]+'22;color:'+k[3]+'">'+k[1]+'</span></td>'+
+            '<td style="padding:6px 10px;border-bottom:1px solid var(--border)"><span style="font-size:.8rem;padding:2px 6px;border-radius:4px;background:'+k[3]+'22;color:'+k[3]+'">'+k[1]+'</span></td>'+
             '<td style="padding:6px 10px;border-bottom:1px solid var(--border);color:var(--text-dim,#888)">'+(f?k[4]:k[2])+'</td>'+
           '</tr>'; }).join('')+
         '</tbody></table>'+
       '</div>'+
-      '<div style="margin-top:12px;padding:8px;background:var(--bg-card,#1a1a2e);border-radius:6px;font-size:.75rem;color:var(--text-dim,#888);text-align:center">'+(f?'تعداد: ':'Total: ')+sqlKeywords.length+' '+(f?'کلیدواژه':'keywords')+'</div>'+
+      '<div style="margin-top:12px;padding:8px;background:var(--bg-card,#1a1a2e);border-radius:6px;font-size:.86rem;color:var(--text-dim,#888);text-align:center">'+(f?'تعداد: ':'Total: ')+sqlKeywords.length+' '+(f?'کلیدواژه':'keywords')+'</div>'+
     '</div>'+
-    '<div id="sql-output" style="margin-top:12px;padding:14px;background:var(--bg-card,#1a1a2e);border:1px solid var(--border,#333);border-radius:8px;font-family:monospace;font-size:.8125rem;line-height:1.6;min-height:60px;white-space:pre-wrap;word-break:break-all;overflow-x:auto;display:none"></div>'+
+    '<div id="sql-output" style="margin-top:12px;padding:14px;background:var(--bg-card,#1a1a2e);border:1px solid var(--border,#333);border-radius:8px;font-family:monospace;font-size:.92rem;line-height:1.6;min-height:60px;white-space:pre-wrap;word-break:break-all;overflow-x:auto;display:none"></div>'+
   '</div>';
 }
 

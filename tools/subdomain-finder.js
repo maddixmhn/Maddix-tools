@@ -11,13 +11,13 @@ export default function(lang) {
       '</div>'+
       '<div style="display:flex;gap:8px;margin-bottom:16px">'+
         '<input id="sf-domain" type="text" placeholder="example.com" style="flex:1;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none;direction:ltr" dir="ltr">'+
-        '<button id="sf-scan-btn" class="btn btn-primary" style="padding:10px 20px;border:none;border-radius:var(--radius);background:var(--action);color:#fff;font-size:.875rem;font-weight:500;cursor:pointer;white-space:nowrap">'+(isFa?'اسکن':'Scan')+'</button>'+
+        '<button id="sf-scan-btn" class="btn btn-primary" style="padding:10px 20px;border:none;border-radius:var(--radius);background:var(--action);color:var(--paper);font-size:.875rem;font-weight:500;cursor:pointer;white-space:nowrap">'+(isFa?'اسکن':'Scan')+'</button>'+
       '</div>'+
-      '<div id="sf-status" style="margin-bottom:12px;font-size:.8125rem;color:var(--muted-foreground)"></div>'+
-      '<div id="sf-result" style="padding:12px;background:var(--muted);border-radius:var(--radius);min-height:100px;font-family:monospace;font-size:.8125rem;line-height:1.6;overflow-y:auto;max-height:400px;direction:ltr">'+
+      '<div id="sf-status" style="margin-bottom:12px;font-size:.92rem;color:var(--muted-foreground)"></div>'+
+      '<div id="sf-result" style="padding:12px;background:var(--muted);border-radius:var(--radius);min-height:100px;font-family:monospace;font-size:.92rem;line-height:1.6;overflow-y:auto;max-height:400px;direction:ltr">'+
         '<span style="color:var(--muted-foreground)">'+(isFa?'دامنه را وارد کنید و اسکن را بزنید':'Enter domain and click Scan')+'</span>'+
       '</div>'+
-      '<div style="margin-top:12px;padding:8px 12px;background:var(--muted);border-radius:var(--radius);font-size:.75rem;color:var(--muted-foreground)">'+
+      '<div style="margin-top:12px;padding:8px 12px;background:var(--muted);border-radius:var(--radius);font-size:.86rem;color:var(--muted-foreground)">'+
         (isFa?'از DNS brute force با ۱۰۰ ساب‌دامنه رایج استفاده می‌کند':'Uses DNS brute force with 100 common subdomains')+
       '</div>'+
     '</div>'
@@ -35,14 +35,14 @@ export function init(lang) {
     var domain = input.value.trim().toLowerCase();
     if (!domain) return;
     result.innerHTML = (isFa?'<span style="color:var(--muted-foreground)">در حال اسکن...</span>':'<span style="color:var(--muted-foreground)">Scanning...</span>');
-    status.textContent = (isFa?'اسکن ۱۰۰ ساب‌دامنه...':'Scanning 100 subdomains...');
+    status.textContent = (isFa?'اسکن '+common.length.toLocaleString('fa-IR')+' ساب‌دامنه...':'Scanning '+common.length+' subdomains...');
     var found = [];
-    var checked = 0;
+    var checked = 0, next = 0;
     var total = common.length;
     var active = 0;
     var MAX_CONCURRENT = 5;
     function checkNext() {
-      while (active < MAX_CONCURRENT && checked < total) {
+      while (active < MAX_CONCURRENT && next < total) {
         (function(idx) {
           var sub = common[idx]+'.'+domain;
           active++;
@@ -65,8 +65,8 @@ export function init(lang) {
                 if (found.length === 0) {
                   result.innerHTML = '<span style="color:var(--muted-foreground)">'+(isFa?'ساب‌دامنه‌ای پیدا نشد':'No subdomains found')+'</span>';
                 } else {
-                  result.innerHTML = found.map(function(f){
-                    return '<div style="padding:6px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;font-size:.8125rem"><span>'+f.sub+'</span><span style="color:var(--muted-foreground);font-size:.75rem">'+f.ips.join(', ')+'</span></div>';
+                  found.sort(function(a,b){return a.sub<b.sub?-1:1;}); result.innerHTML = found.map(function(f){
+                    return '<div style="padding:6px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;font-size:.92rem"><span>'+f.sub+'</span><span style="color:var(--muted-foreground);font-size:.86rem">'+f.ips.join(', ')+'</span></div>';
                   }).join('');
                 }
                 status.textContent = (isFa?'اسکن کامل شد. ':'Scan complete. ')+found.length+' '+(isFa?'ساب‌دامنه':'subdomains');
@@ -74,7 +74,7 @@ export function init(lang) {
               }
               checkNext();
             });
-        })(checked);
+        })(next++);
       }
     }
     checkNext();

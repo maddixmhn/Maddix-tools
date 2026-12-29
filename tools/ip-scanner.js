@@ -128,11 +128,11 @@ export default function render(lang) {
       <div class="stack">
         <div><label class="label"><input type="checkbox" id="src-cf" checked> ${t(lang, 'cfOfficial')}</label></div>
         <div><label class="label" style="font-size:.85rem">${t(lang, 'asn')}</label>
-          ${ASNS.map(a => `<label style="display:inline-flex;align-items:center;gap:4px;margin:2px 6px 2px 0;font-size:.82rem"><input type="checkbox" class="src-asn" value="${a}"> ${a}</label>`).join('')}
+          ${ASNS.map(a => `<label style="display:inline-flex;align-items:center;gap:4px;margin:2px 6px 2px 0;font-size:.92rem"><input type="checkbox" class="src-asn" value="${a}"> ${a}</label>`).join('')}
         </div>
         <div><label class="label"><input type="checkbox" id="src-cm"> ${t(lang, 'cmList')}</label></div>
         <div><label class="label" style="font-size:.85rem">${t(lang, 'operators')}</label>
-          ${Object.entries(IRAN_OPERATORS).map(([k,v]) => `<label style="display:inline-flex;align-items:center;gap:4px;margin:2px 6px 2px 0;font-size:.82rem"><input type="checkbox" class="src-op" value="${k}"> ${v.name}</label>`).join('')}
+          ${Object.entries(IRAN_OPERATORS).map(([k,v]) => `<label style="display:inline-flex;align-items:center;gap:4px;margin:2px 6px 2px 0;font-size:.92rem"><input type="checkbox" class="src-op" value="${k}"> ${v.name}</label>`).join('')}
         </div>
         <button class="secondary-btn" id="fetchSourcesBtn" style="margin-top:8px">🔄 ${t(lang, 'fetchSources')}</button>
       </div>
@@ -389,7 +389,7 @@ export function init(lang) {
       done++;
       const row = document.createElement('tr');
       const idx = done;
-      row.innerHTML = `<td>${idx}</td><td><code>${ip}</code></td><td>${port}</td><td>${ping ? Math.round(ping)+'ms' : '-'}</td><td>${statusHTML(ok)}</td><td><button class="secondary-btn" data-copy="${suffixIpPort(ip,port)}" style="font-size:.78rem;padding:4px 8px">${t(lang,'copy')}</button></td>`;
+      row.innerHTML = `<td>${idx}</td><td><code>${ip}</code></td><td>${port}</td><td>${ping ? Math.round(ping)+'ms' : '-'}</td><td>${statusHTML(ok)}</td><td><button class="secondary-btn" data-copy="${suffixIpPort(ip,port)}" style="font-size:.86rem;padding:4px 8px">${t(lang,'copy')}</button></td>`;
       tbody.appendChild(row);
       if (ok) results.push({ ip, port, ping });
 

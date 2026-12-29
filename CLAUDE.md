@@ -44,7 +44,8 @@ git push -u origin main
 ## ساختار
 - `index.html` - شل اصلی
 - `styles.css` - استایل کامل با تم تاریک/روشن
-- `app.js` - SPA روتینگ و منطق اصلی
+- `app.js` - قاب صفحه: فهرست، جست‌وجو، زبان، پوسته
+- `catalog.js` - فهرست ابزارها و نام‌ها در دو زبان
 - `tools/` - 23 ابزار مجزا
 - `_redirects` - کانفیگ SPA برای Cloudflare Pages
 - `server.js` - سرور لوکال (Node)

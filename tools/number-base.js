@@ -4,15 +4,15 @@ export default function(lang) {
     '<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">'+
       '<span style="font-size:2rem">🔢</span>'+
       '<div><h2 style="margin:0;font-size:1.25rem;font-weight:600">Number Base Converter</h2>'+
-      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f,'تبدیل بین مبناهای ۲, ۸, ۱۰, ۱۶','Convert between binary, octal, decimal, and hexadecimal')+'</p></div>'+
+      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f?'تبدیل بین مبناهای ۲, ۸, ۱۰, ۱۶':'Convert between binary, octal, decimal, and hexadecimal')+'</p></div>'+
     '</div>'+
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">'+
-      '<div><label style="font-size:.8125rem;font-weight:500;display:block;margin-bottom:4px">Bin (2)</label><input id="nb-bin" type="text" value="1100100" placeholder="0b1010" style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none;font-family:monospace;direction:ltr"></div>'+
-      '<div><label style="font-size:.8125rem;font-weight:500;display:block;margin-bottom:4px">Oct (8)</label><input id="nb-oct" type="text" value="144" placeholder="0o12" style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none;font-family:monospace;direction:ltr"></div>'+
-      '<div><label style="font-size:.8125rem;font-weight:500;display:block;margin-bottom:4px">Dec (10)</label><input id="nb-dec" type="text" value="100" placeholder="10" style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none;font-family:monospace;direction:ltr"></div>'+
-      '<div><label style="font-size:.8125rem;font-weight:500;display:block;margin-bottom:4px">Hex (16)</label><input id="nb-hex" type="text" value="64" placeholder="0xFF" style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none;font-family:monospace;text-transform:uppercase;direction:ltr"></div>'+
+      '<div><label style="font-size:.92rem;font-weight:500;display:block;margin-bottom:4px">Bin (2)</label><input id="nb-bin" type="text" value="1100100" placeholder="0b1010" style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none;font-family:monospace;direction:ltr"></div>'+
+      '<div><label style="font-size:.92rem;font-weight:500;display:block;margin-bottom:4px">Oct (8)</label><input id="nb-oct" type="text" value="144" placeholder="0o12" style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none;font-family:monospace;direction:ltr"></div>'+
+      '<div><label style="font-size:.92rem;font-weight:500;display:block;margin-bottom:4px">Dec (10)</label><input id="nb-dec" type="text" value="100" placeholder="10" style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none;font-family:monospace;direction:ltr"></div>'+
+      '<div><label style="font-size:.92rem;font-weight:500;display:block;margin-bottom:4px">Hex (16)</label><input id="nb-hex" type="text" value="64" placeholder="0xFF" style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none;font-family:monospace;text-transform:uppercase;direction:ltr"></div>'+
     '</div>'+
-    '<div style="padding:14px;background:var(--muted);border-radius:var(--radius);font-size:.8125rem;line-height:1.8" id="nb-details"></div>'+
+    '<div style="padding:14px;background:var(--muted);border-radius:var(--radius);font-size:.92rem;line-height:1.8" id="nb-details"></div>'+
   '</div>';
 }
 export function init(lang) {

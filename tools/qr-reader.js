@@ -16,7 +16,7 @@ export default function(lang) {
           '<span style="font-size:3rem">📁</span>'+
           '<span style="color:var(--muted-foreground);font-size:.875rem">'+(f?'کلیک کنید یا تصویر را بکشید':'Click or drag an image')+'</span>'+
           '<input id="qr-file-input" type="file" accept="image/*" style="display:none">'+
-          '<button id="qr-choose-btn" style="padding:8px 20px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text);cursor:pointer;font-size:.8125rem">'+(f?'انتخاب فایل':'Choose File')+'</button>'+
+          '<button id="qr-choose-btn" style="padding:8px 20px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text);cursor:pointer;font-size:.92rem">'+(f?'انتخاب فایل':'Choose File')+'</button>'+
         '</div>'+
         '<div id="qr-preview" style="display:none;max-width:400px">'+
           '<img id="qr-preview-img" style="width:100%;border-radius:8px;border:1px solid var(--border)">'+
@@ -27,21 +27,21 @@ export default function(lang) {
       '<div style="display:flex;flex-direction:column;align-items:center;gap:12px">'+
         '<video id="qr-video" style="width:100%;max-width:400px;border-radius:8px;border:1px solid var(--border);background:#000" playsinline autoplay></video>'+
         '<div style="display:flex;gap:8px">'+
-          '<button id="qr-cam-start" style="padding:8px 20px;border:none;border-radius:8px;background:var(--primary,#00c8ff);color:#000;cursor:pointer;font-size:.8125rem;font-weight:600">'+(f?'شروع دوربین':'Start Camera')+'</button>'+
-          '<button id="qr-cam-stop" style="padding:8px 20px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text);cursor:pointer;font-size:.8125rem">'+(f?'توقف':'Stop')+'</button>'+
-          '<button id="qr-capture" style="padding:8px 20px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text);cursor:pointer;font-size:.8125rem">'+(f?'عکس':'Capture')+'</button>'+
+          '<button id="qr-cam-start" style="padding:8px 20px;border:none;border-radius:8px;background:var(--primary,#00c8ff);color:var(--paper);cursor:pointer;font-size:.92rem;font-weight:600">'+(f?'شروع دوربین':'Start Camera')+'</button>'+
+          '<button id="qr-cam-stop" style="padding:8px 20px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text);cursor:pointer;font-size:.92rem">'+(f?'توقف':'Stop')+'</button>'+
+          '<button id="qr-capture" style="padding:8px 20px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text);cursor:pointer;font-size:.92rem">'+(f?'عکس':'Capture')+'</button>'+
         '</div>'+
       '</div>'+
     '</div>'+
     '<div id="qr-result" style="display:none;margin-top:16px;padding:16px;background:var(--bg-card,#1a1a2e);border:1px solid var(--primary,#00c8ff44);border-radius:8px">'+
-      '<div style="font-size:.8125rem;font-weight:600;color:var(--primary,#00c8ff);margin-bottom:8px">'+(f?'نتیجه:':'Result:')+'</div>'+
+      '<div style="font-size:.92rem;font-weight:600;color:var(--primary,#00c8ff);margin-bottom:8px">'+(f?'نتیجه:':'Result:')+'</div>'+
       '<div id="qr-result-text" style="font-size:.875rem;font-family:monospace;word-break:break-all;color:var(--text)"></div>'+
       '<div id="qr-actions" style="margin-top:10px;display:flex;gap:8px">'+
-        '<button id="qr-copy-result" style="padding:6px 14px;border:none;border-radius:6px;background:var(--primary,#00c8ff);color:#000;cursor:pointer;font-size:.75rem;font-weight:600">'+(f?'کپی':'Copy')+'</button>'+
-        '<a id="qr-open-result" target="_blank" rel="noopener" style="padding:6px 14px;border:1px solid var(--border);border-radius:6px;text-decoration:none;color:var(--text);font-size:.75rem;display:none">'+(f?'باز کردن':'Open')+'</a>'+
+        '<button id="qr-copy-result" style="padding:6px 14px;border:none;border-radius:6px;background:var(--primary,#00c8ff);color:var(--paper);cursor:pointer;font-size:.86rem;font-weight:600">'+(f?'کپی':'Copy')+'</button>'+
+        '<a id="qr-open-result" target="_blank" rel="noopener" style="padding:6px 14px;border:1px solid var(--border);border-radius:6px;text-decoration:none;color:var(--text);font-size:.86rem;display:none">'+(f?'باز کردن':'Open')+'</a>'+
       '</div>'+
     '</div>'+
-    '<div id="qr-error" style="display:none;margin-top:12px;padding:12px;background:rgba(255,68,68,.1);border:1px solid rgba(255,68,68,.3);border-radius:8px;color:var(--danger,#ff4444);font-size:.8125rem"></div>'+
+    '<div id="qr-error" style="display:none;margin-top:12px;padding:12px;background:rgba(255,68,68,.1);border:1px solid rgba(255,68,68,.3);border-radius:8px;color:var(--danger,#ff4444);font-size:.92rem"></div>'+
   '</div>';
 }
 export function init(lang) {

@@ -3,20 +3,20 @@ export default function(lang) {
   return '<div style="padding:16px">'+
     '<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">'+
       '<span style="font-size:2rem">😊</span>'+
-      '<div><h2 style="margin:0;font-size:1.25rem;font-weight:600">'+(f,'انتخاب ایموجی','Emoji Picker')+'</h2>'+
-      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f,'جستجو و کپی ایموجی','Search and copy emojis')+'</p></div>'+
+      '<div><h2 style="margin:0;font-size:1.25rem;font-weight:600">'+(f?'انتخاب ایموجی':'Emoji Picker')+'</h2>'+
+      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f?'جستجو و کپی ایموجی':'Search and copy emojis')+'</p></div>'+
     '</div>'+
     '<div style="margin-bottom:12px">'+
-      '<input id="emoji-search" type="text" placeholder="'+(f,'جستجوی ایموجی... (مثال: heart, smile, flag)','Search emoji...')+'" style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none">'+
+      '<input id="emoji-search" type="text" placeholder="'+(f?'جستجوی ایموجی... (مثال: heart, smile, flag)':'Search emoji...')+'" style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none">'+
     '</div>'+
     '<div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">'+
       '<button class="emoji-cat active" data-ecat="smileys">😀</button><button class="emoji-cat" data-ecat="people">🧑</button><button class="emoji-cat" data-ecat="animals">🐱</button><button class="emoji-cat" data-ecat="food">🍕</button><button class="emoji-cat" data-ecat="travel">✈️</button><button class="emoji-cat" data-ecat="activities">⚽</button><button class="emoji-cat" data-ecat="objects">💡</button><button class="emoji-cat" data-ecat="symbols">❤️</button><button class="emoji-cat" data-ecat="flags">🏁</button>'+
     '</div>'+
     '<div id="emoji-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;padding:8px;background:var(--muted);border-radius:var(--radius);max-height:400px;overflow-y:auto;min-height:100px"></div>'+
     '<div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">'+
-      '<div style="font-size:.75rem;color:var(--muted-foreground)"><span id="emoji-count">0</span> '+(f,'ایموجی','emojis')+'</div>'+
+      '<div style="font-size:.86rem;color:var(--muted-foreground)"><span id="emoji-count">0</span> '+(f?'ایموجی':'emojis')+'</div>'+
       '<div id="emoji-selected" style="padding:6px 12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);font-size:1.3rem;min-width:40px;text-align:center"></div>'+
-      '<button id="emoji-copy-btn" style="padding:4px 12px;font-size:.75rem">'+(f,'کپی','Copy')+'</button>'+
+      '<button id="emoji-copy-btn" style="padding:4px 12px;font-size:.86rem">'+(f?'کپی':'Copy')+'</button>'+
     '</div>'+
   '</div>';
 }
@@ -43,7 +43,7 @@ export function init(lang) {
   document.querySelectorAll('.emoji-cat').forEach(function(btn){
     btn.addEventListener('click',function(){
       document.querySelectorAll('.emoji-cat').forEach(function(b){b.classList.remove('active');b.style.background='';b.style.color='';});
-      btn.classList.add('active');btn.style.background='var(--action)';btn.style.color='#fff';
+      btn.classList.add('active');btn.style.background='var(--action)';btn.style.color='var(--paper)';
       currentCat=btn.dataset.ecat;
       renderGrid();
     });
@@ -55,7 +55,7 @@ export function init(lang) {
       return !q||e.toLowerCase().includes(q);
     });
     count.textContent=filtered.length;
-    if(filtered.length===0){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--muted-foreground);font-size:.875rem">'+(f,'ایموجی‌ای یافت نشد','No emojis found')+'</div>';return;}
+    if(filtered.length===0){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--muted-foreground);font-size:.875rem">'+(f?'ایموجی‌ای یافت نشد':'No emojis found')+'</div>';return;}
     grid.innerHTML=filtered.map(function(e){
       return '<div class="emoji-item" data-e="'+e+'" style="display:flex;align-items:center;justify-content:center;font-size:1.6rem;padding:6px;border-radius:6px;cursor:pointer;transition:background .1s" title="'+e+'">'+e+'</div>';
     }).join('');
@@ -67,7 +67,7 @@ export function init(lang) {
         el.style.background='var(--action)';
         setTimeout(function(){el.style.background='';},200);
       });
-      el.addEventListener('mouseenter',function(){el.style.background='var(--accent)';});
+      el.addEventListener('mouseenter',function(){el.style.background='var(--ink)';});
       el.addEventListener('mouseleave',function(){el.style.background='';});
     });
   }
@@ -77,6 +77,6 @@ export function init(lang) {
   search.addEventListener('input',renderGrid);
   // Style first cat button
   var firstCat=document.querySelector('.emoji-cat');
-  if(firstCat){firstCat.classList.add('active');firstCat.style.background='var(--action)';firstCat.style.color='#fff';}
+  if(firstCat){firstCat.classList.add('active');firstCat.style.background='var(--action)';firstCat.style.color='var(--paper)';}
   renderGrid();
 }

@@ -106,7 +106,7 @@ export default function render(lang) {
       <div>
         <label class="label">${t('اهداف', 'Targets')}</label>
         <div style="display:flex;flex-wrap:wrap;gap:6px">
-          ${TARGETS.map((tr, i) => `<label style="display:inline-flex;align-items:center;gap:4px;font-size:.82rem;padding:4px 8px;background:var(--bg-3);border-radius:6px;cursor:pointer"><input type="checkbox" class="mtr-target" value="${i}" ${i < 3 ? 'checked' : ''}> ${tr.label}</label>`).join('')}
+          ${TARGETS.map((tr, i) => `<label style="display:inline-flex;align-items:center;gap:4px;font-size:.92rem;padding:4px 8px;background:var(--bg-3);border-radius:6px;cursor:pointer"><input type="checkbox" class="mtr-target" value="${i}" ${i < 3 ? 'checked' : ''}> ${tr.label}</label>`).join('')}
         </div>
       </div>
       <div style="margin-top:8px">
@@ -217,7 +217,7 @@ export function init(lang) {
       if (pingStopped) break;
       const ok = msVal !== null;
       const elapsed = msVal !== null ? performance.now() - start : null;
-      line.innerHTML = `<span style="font-size:.82rem;color:var(--text-3)">${now()}</span> ${statusBadge(ok)} <code>${host}</code> ${msVal !== null ? `<span style="color:var(--accent)">${Math.round(msVal)}ms</span>` : '<span style="color:var(--danger)">timeout</span>'}`;
+      line.innerHTML = `<span style="font-size:.92rem;color:var(--text-3)">${now()}</span> ${statusBadge(ok)} <code>${host}</code> ${msVal !== null ? `<span style="color:var(--ink)">${Math.round(msVal)}ms</span>` : '<span style="color:var(--danger)">timeout</span>'}`;
       out.appendChild(line);
       out.scrollTop = out.scrollHeight;
       if (i < count - 1) await new Promise(r => setTimeout(r, 300));
@@ -238,7 +238,7 @@ export function init(lang) {
     const hops = [];
     const maxHops = 15;
     const header = document.createElement('div');
-    header.innerHTML = `<div class="grid three" style="font-weight:600;font-size:.82rem;padding:6px 0;border-bottom:1px solid var(--border);margin-bottom:6px">
+    header.innerHTML = `<div class="grid three" style="font-weight:600;font-size:.92rem;padding:6px 0;border-bottom:1px solid var(--border);margin-bottom:6px">
       <span>#</span><span>${t('آی‌پی', 'IP')}</span><span>${t('تاخیر', 'Latency')}</span>
     </div>`;
     out.appendChild(header);
@@ -250,14 +250,14 @@ export function init(lang) {
       const row = document.createElement('div');
       row.className = 'grid three';
       row.style.cssText = 'padding:4px 0;font-size:.85rem;border-bottom:1px solid var(--border);align-items:center';
-      row.innerHTML = `<span style="color:var(--text-3)">${hop}</span><span><code>${rtt !== null ? host : '(timeout)'}</code></span><span>${rtt !== null ? `<span style="color:var(--accent)">${elapsed}ms</span>` : '<span style="color:var(--danger)">*</span>'}</span>`;
+      row.innerHTML = `<span style="color:var(--text-3)">${hop}</span><span><code>${rtt !== null ? host : '(timeout)'}</code></span><span>${rtt !== null ? `<span style="color:var(--ink)">${elapsed}ms</span>` : '<span style="color:var(--danger)">*</span>'}</span>`;
       out.appendChild(row);
       out.scrollTop = out.scrollHeight;
       if (rtt === null) break;
       if (hop < maxHops) await new Promise(r => setTimeout(r, 200 + Math.random() * 300));
     }
     const footer = document.createElement('div');
-    footer.style.cssText = 'margin-top:8px;font-size:.78rem;color:var(--text-3);padding:6px;background:var(--bg-3);border-radius:6px';
+    footer.style.cssText = 'margin-top:8px;font-size:.86rem;color:var(--text-3);padding:6px;background:var(--bg-3);border-radius:6px';
     footer.textContent = t('توجه: traceroute در مرورگر محدود است و hops واقعی را نشان نمی‌دهد', 'Note: Browser traceroute is simulated and does not reflect actual network hops');
     out.appendChild(footer);
     btn.disabled = false;
@@ -285,7 +285,7 @@ export function init(lang) {
     out.innerHTML = '';
     const headerRow = document.createElement('div');
     headerRow.className = 'grid';
-    headerRow.style.cssText = 'grid-template-columns:auto repeat(' + checkedTargets.length + ',1fr);font-weight:600;font-size:.82rem;padding:6px 0;border-bottom:1px solid var(--border);margin-bottom:6px;gap:8px';
+    headerRow.style.cssText = 'grid-template-columns:auto repeat(' + checkedTargets.length + ',1fr);font-weight:600;font-size:.92rem;padding:6px 0;border-bottom:1px solid var(--border);margin-bottom:6px;gap:8px';
     headerRow.innerHTML = `<span>#</span>${checkedTargets.map(tr => `<span style="text-align:center">${tr.label}</span>`).join('')}`;
     out.appendChild(headerRow);
     for (let i = 0; i < count; i++) {
@@ -293,7 +293,7 @@ export function init(lang) {
       const row = document.createElement('div');
       row.className = 'grid';
       row.style.cssText = 'grid-template-columns:auto repeat(' + checkedTargets.length + ',1fr);padding:4px 0;border-bottom:1px solid var(--border);gap:8px;align-items:center';
-      row.innerHTML = `<span style="color:var(--text-3);font-size:.82rem">${i + 1}</span>`;
+      row.innerHTML = `<span style="color:var(--text-3);font-size:.92rem">${i + 1}</span>`;
       for (const tr of checkedTargets) {
         const start = performance.now();
         const rtt = await imagePing(`http://${tr.host}/favicon.ico`, 2000);
@@ -303,7 +303,7 @@ export function init(lang) {
         cell.style.textAlign = 'center';
         cell.style.fontSize = '.82rem';
         if (rtt !== null) {
-          cell.innerHTML = `<span style="color:var(--accent)">${Math.round(rtt)}ms</span>`;
+          cell.innerHTML = `<span style="color:var(--ink)">${Math.round(rtt)}ms</span>`;
         } else {
           cell.innerHTML = `<span style="color:var(--danger)">*</span>`;
         }
@@ -316,7 +316,7 @@ export function init(lang) {
     }
     const stats = document.createElement('div');
     stats.style.cssText = 'margin-top:10px;padding:8px;background:var(--bg-3);border-radius:8px';
-    let statsHtml = '<div class="grid" style="grid-template-columns:repeat(' + checkedTargets.length + ',1fr);gap:8px;font-size:.82rem">';
+    let statsHtml = '<div class="grid" style="grid-template-columns:repeat(' + checkedTargets.length + ',1fr);gap:8px;font-size:.92rem">';
     for (const tr of checkedTargets) {
       const vals = results[tr.host].filter(v => v !== null);
       const loss = ((results[tr.host].length - vals.length) / results[tr.host].length * 100).toFixed(0);
@@ -327,7 +327,7 @@ export function init(lang) {
         for (let k = 1; k < vals.length; k++) diffs.push(Math.abs(vals[k] - vals[k - 1]));
         jitter = diffs.reduce((a, b) => a + b, 0) / diffs.length;
       }
-      statsHtml += `<div style="text-align:center;padding:4px"><strong>${tr.label}</strong><br><span style="color:var(--accent)">${t('میانگین', 'Avg')}: ${Math.round(avg)}ms</span><br><span style="color:var(--text-3)">${t('جیتر', 'Jitter')}: ${Math.round(jitter)}ms</span><br>${t('اتلاف', 'Loss')}: <span style="color:${loss > 10 ? 'var(--danger)' : 'var(--good)'}">${loss}%</span></div>`;
+      statsHtml += `<div style="text-align:center;padding:4px"><strong>${tr.label}</strong><br><span style="color:var(--ink)">${t('میانگین', 'Avg')}: ${Math.round(avg)}ms</span><br><span style="color:var(--text-3)">${t('جیتر', 'Jitter')}: ${Math.round(jitter)}ms</span><br>${t('اتلاف', 'Loss')}: <span style="color:${loss > 10 ? 'var(--danger)' : 'var(--good)'}">${loss}%</span></div>`;
     }
     statsHtml += '</div>';
     stats.innerHTML = statsHtml;
@@ -351,11 +351,11 @@ export function init(lang) {
       const timing = performance.now() - start;
       let html = `<div class="table-card"><table><thead><tr><th>${t('کلید', 'Key')}</th><th>${t('مقدار', 'Value')}</th></tr></thead><tbody>`;
       html += `<tr><td><strong>Status</strong></td><td><span class="status ${resp.ok ? 'good' : 'bad'}">${resp.status} ${resp.statusText}</span></td></tr>`;
-      html += `<tr><td><strong>${t('زمان پاسخ', 'Response Time')}</strong></td><td style="color:var(--accent)">${Math.round(timing)}ms</td></tr>`;
+      html += `<tr><td><strong>${t('زمان پاسخ', 'Response Time')}</strong></td><td style="color:var(--ink)">${Math.round(timing)}ms</td></tr>`;
       resp.headers.forEach((v, k) => {
         const col = k.toLowerCase();
         if (['set-cookie', 'authorization', 'x-api-key'].includes(col)) return;
-        html += `<tr><td style="white-space:nowrap"><code>${k}</code></td><td style="word-break:break-all;font-size:.82rem">${v}</td></tr>`;
+        html += `<tr><td style="white-space:nowrap"><code>${k}</code></td><td style="word-break:break-all;font-size:.92rem">${v}</td></tr>`;
       });
       html += '</tbody></table></div>';
       out.innerHTML = html;
@@ -420,7 +420,7 @@ export function init(lang) {
     out.innerHTML = '';
     const header = document.createElement('div');
     header.className = 'grid three';
-    header.style.cssText = 'font-weight:600;font-size:.82rem;padding:6px 0;border-bottom:1px solid var(--border);margin-bottom:6px';
+    header.style.cssText = 'font-weight:600;font-size:.92rem;padding:6px 0;border-bottom:1px solid var(--border);margin-bottom:6px';
     header.innerHTML = `<span>#</span><span>${t('تاخیر', 'Latency')}</span><span>${t('وضعیت', 'Status')}</span>`;
     out.appendChild(header);
     const latencies = [];
@@ -434,7 +434,7 @@ export function init(lang) {
       const elapsed = performance.now() - start;
       latencies.push(rtt);
       if (rtt !== null) {
-        row.innerHTML += `<span style="color:var(--accent)">${Math.round(rtt)}ms</span>`;
+        row.innerHTML += `<span style="color:var(--ink)">${Math.round(rtt)}ms</span>`;
         row.innerHTML += `<span class="status good">OK</span>`;
       } else {
         row.innerHTML += `<span style="color:var(--text-3)">-</span>`;
@@ -458,8 +458,8 @@ export function init(lang) {
     const lossOk = parseFloat(lossPct) < 5;
     stats.innerHTML = `<div class="grid two" style="font-size:.85rem">
       <div><strong>${t('Packet Loss', 'Packet Loss')}:</strong> <span style="color:${lossOk ? 'var(--good)' : 'var(--danger)'};font-weight:600">${lossPct}%</span></div>
-      <div><strong>${t('میانگین تاخیر', 'Avg Latency')}:</strong> <span style="color:var(--accent)">${Math.round(avgLat)}ms</span></div>
-      <div><strong>${t('جیتر', 'Jitter')}:</strong> <span style="color:var(--accent)">${Math.round(jitter)}ms</span></div>
+      <div><strong>${t('میانگین تاخیر', 'Avg Latency')}:</strong> <span style="color:var(--ink)">${Math.round(avgLat)}ms</span></div>
+      <div><strong>${t('جیتر', 'Jitter')}:</strong> <span style="color:var(--ink)">${Math.round(jitter)}ms</span></div>
       <div><strong>${t('موفق', 'Success')}:</strong> <span style="color:var(--good)">${success.length}/${count}</span></div>
     </div>`;
     out.appendChild(stats);

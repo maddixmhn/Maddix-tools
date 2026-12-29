@@ -7,12 +7,12 @@ export default function(lang) {
       '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f?'پروکسی شخصی ضدسانسور روی Cloudflare Workers (۲,۱۷۲ ⭐)':'Personal censorship-resistant proxy on Cloudflare Workers (2,172 ⭐)')+'</p></div>'+
     '</div>'+
     '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">'+
-      '<span style="padding:4px 12px;border-radius:20px;background:var(--primary,#00c8ff22);color:var(--primary,#00c8ff);font-size:.75rem;font-weight:600">VLESS</span>'+
-      '<span style="padding:4px 12px;border-radius:20px;background:var(--success,#22c55e22);color:var(--success,#22c55e);font-size:.75rem;font-weight:600">Trojan</span>'+
-      '<span style="padding:4px 12px;border-radius:20px;background:var(--warning,#f59e0b22);color:var(--warning,#f59e0b);font-size:.75rem;font-weight:600">Shadowsocks</span>'+
-      '<span style="padding:4px 12px;border-radius:20px;background:var(--primary,#3b82f622);color:var(--primary,#3b82f6);font-size:.75rem;font-weight:600">gRPC</span>'+
-      '<span style="padding:4px 12px;border-radius:20px;background:var(--primary,#3b82f622);color:var(--primary,#3b82f6);font-size:.75rem;font-weight:600">WARP</span>'+
-      '<span style="padding:4px 12px;border-radius:20px;background:var(--danger,#ef444422);color:var(--danger,#ef4444);font-size:.75rem;font-weight:600">ECH</span>'+
+      '<span style="padding:4px 12px;border-radius:20px;background:var(--p2);color:var(--ink);font-size:.86rem;font-weight:600">VLESS</span>'+
+      '<span style="padding:4px 12px;border-radius:20px;background:var(--p2);color:var(--ink);font-size:.86rem;font-weight:600">Trojan</span>'+
+      '<span style="padding:4px 12px;border-radius:20px;background:var(--p2);color:var(--ink);font-size:.86rem;font-weight:600">Shadowsocks</span>'+
+      '<span style="padding:4px 12px;border-radius:20px;background:var(--p2);color:var(--ink);font-size:.86rem;font-weight:600">gRPC</span>'+
+      '<span style="padding:4px 12px;border-radius:20px;background:var(--p2);color:var(--ink);font-size:.86rem;font-weight:600">WARP</span>'+
+      '<span style="padding:4px 12px;border-radius:20px;background:var(--p2);color:var(--ink);font-size:.86rem;font-weight:600">ECH</span>'+
     '</div>'+
     '<div class="tab-bar" id="npw-tabs" style="margin-bottom:16px">'+
       '<button class="active" data-npwtab="overview">'+(f?'معرفی':'Overview')+'</button>'+
@@ -29,18 +29,18 @@ export default function(lang) {
         '</p>'+
       '</div>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:12px">'+
-        ['★ '+(f?'بدون زیرساخت':'Zero infrastructure')+' — '+(f?'نیاز به VPS ندارد':'no VPS needed'),'🌍 '+(f?'IP تمیز به تفکیک ISP':'Per-ISP clean-IP'),'👥 '+(f?'چند کاربره':'Multi-user'),'🤖 '+(f?'ربات تلگرام':'Telegram bot'),'🔗 '+(f?'زنجیره پروکسی':'Proxy chaining'),'🛡️ '+(f?'رمزنگاری پیشرفته':'Advanced evasion'),'🧩 '+(f?'حالت Backend':'Backend mode'),'📊 '+(f?'داشبورد مدیریت':'Admin dashboard')].map(function(s){ return '<div style="padding:10px;background:var(--bg-card,#1a1a2e);border:1px solid var(--border,#333);border-radius:8px;font-size:.8125rem;color:var(--text,#ccc)">'+s+'</div>'; }).join('')+
+        ['★ '+(f?'بدون زیرساخت':'Zero infrastructure')+' — '+(f?'نیاز به VPS ندارد':'no VPS needed'),'🌍 '+(f?'IP تمیز به تفکیک ISP':'Per-ISP clean-IP'),'👥 '+(f?'چند کاربره':'Multi-user'),'🤖 '+(f?'ربات تلگرام':'Telegram bot'),'🔗 '+(f?'زنجیره پروکسی':'Proxy chaining'),'🛡️ '+(f?'رمزنگاری پیشرفته':'Advanced evasion'),'🧩 '+(f?'حالت Backend':'Backend mode'),'📊 '+(f?'داشبورد مدیریت':'Admin dashboard')].map(function(s){ return '<div style="padding:10px;background:var(--bg-card,#1a1a2e);border:1px solid var(--border,#333);border-radius:8px;font-size:.92rem;color:var(--text,#ccc)">'+s+'</div>'; }).join('')+
       '</div>'+
       '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">'+
-        '<a href="https://github.com/IRNova/Nova-Proxy" target="_blank" rel="noopener" style="padding:10px 20px;border:none;border-radius:8px;background:#333;color:#fff;text-decoration:none;font-size:.8125rem;display:inline-flex;align-items:center;gap:6px"><span style="font-size:1.1rem">🐙</span> GitHub</a>'+
-        '<a href="https://novaproxy.online" target="_blank" rel="noopener" style="padding:10px 20px;border:none;border-radius:8px;background:var(--primary,#00c8ff);color:#000;text-decoration:none;font-size:.8125rem;font-weight:600;display:inline-flex;align-items:center;gap:6px"><span style="font-size:1.1rem">🌐</span> '+(f?'وبسایت':'Website')+'</a>'+
-        '<a href="https://t.me/irnova_proxy" target="_blank" rel="noopener" style="padding:10px 20px;border:none;border-radius:8px;background:#0088cc;color:#fff;text-decoration:none;font-size:.8125rem;display:inline-flex;align-items:center;gap:6px"><span style="font-size:1.1rem">✈️</span> Telegram</a>'+
-        '<a href="https://www.youtube.com/@novaproxyir" target="_blank" rel="noopener" style="padding:10px 20px;border:none;border-radius:8px;background:#ff0000;color:#fff;text-decoration:none;font-size:.8125rem;display:inline-flex;align-items:center;gap:6px"><span style="font-size:1.1rem">▶️</span> YouTube</a>'+
+        '<a href="https://github.com/IRNova/Nova-Proxy" target="_blank" rel="noopener" style="padding:10px 20px;border:none;border-radius:8px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:.92rem;display:inline-flex;align-items:center;gap:6px"><span style="font-size:1.1rem">🐙</span> GitHub</a>'+
+        '<a href="https://novaproxy.online" target="_blank" rel="noopener" style="padding:10px 20px;border:none;border-radius:8px;background:var(--primary,#00c8ff);color:var(--paper);text-decoration:none;font-size:.92rem;font-weight:600;display:inline-flex;align-items:center;gap:6px"><span style="font-size:1.1rem">🌐</span> '+(f?'وبسایت':'Website')+'</a>'+
+        '<a href="https://t.me/irnova_proxy" target="_blank" rel="noopener" style="padding:10px 20px;border:none;border-radius:8px;background:#0088cc;color:var(--paper);text-decoration:none;font-size:.92rem;display:inline-flex;align-items:center;gap:6px"><span style="font-size:1.1rem">✈️</span> Telegram</a>'+
+        '<a href="https://www.youtube.com/@novaproxyir" target="_blank" rel="noopener" style="padding:10px 20px;border:none;border-radius:8px;background:#ff0000;color:var(--paper);text-decoration:none;font-size:.92rem;display:inline-flex;align-items:center;gap:6px"><span style="font-size:1.1rem">▶️</span> YouTube</a>'+
       '</div>'+
     '</div>'+
     '<div class="npwtab-content" data-npwtab="features" style="display:none">'+
       '<div style="overflow-x:auto">'+
-        '<table style="width:100%;border-collapse:collapse;font-size:.8125rem">'+
+        '<table style="width:100%;border-collapse:collapse;font-size:.92rem">'+
           '<thead><tr style="background:var(--bg-card,#1a1a2e)">'+
             '<th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--border);color:var(--muted-foreground)">'+(f?'ویژگی':'Feature')+'</th>'+
             '<th style="padding:8px 10px;text-align:center;border-bottom:2px solid var(--border);color:var(--muted-foreground);width:60px">v1</th>'+
@@ -95,7 +95,7 @@ export default function(lang) {
           '</tr>'; }).join('')+
         '</tbody></table>'+
       '</div>'+
-      '<div style="margin-top:12px;padding:8px;background:var(--bg-card,#1a1a2e);border-radius:6px;font-size:.75rem;color:var(--text-dim,#888);text-align:center">'+(f?'۳۸ ویژگی در نسخه‌های مختلف':'38 features across versions')+'</div>'+
+      '<div style="margin-top:12px;padding:8px;background:var(--bg-card,#1a1a2e);border-radius:6px;font-size:.86rem;color:var(--text-dim,#888);text-align:center">'+(f?'۳۸ ویژگی در نسخه‌های مختلف':'38 features across versions')+'</div>'+
     '</div>'+
     '<div class="npwtab-content" data-npwtab="deploy" style="display:none">'+
       '<div style="background:var(--bg-card,#1a1a2e);border:1px solid var(--border,#333);border-radius:8px;padding:16px;margin-bottom:12px">'+
@@ -109,28 +109,28 @@ export default function(lang) {
       '<div style="background:var(--bg-card,#1a1a2e);border:1px solid var(--border,#333);border-radius:8px;padding:16px;margin-bottom:12px">'+
         '<h3 style="margin:0 0 8px;font-size:1rem;color:var(--text,#eee)">'+(f?'روش‌های نصب':'Installation Methods')+'</h3>'+
         '<div style="display:flex;flex-direction:column;gap:10px">'+
-          '<div style="padding:12px;background:rgba(0,200,255,.05);border:1px solid var(--primary,#00c8ff44);border-radius:8px">'+
+          '<div style="padding:12px;background:var(--p2);border:1px solid var(--primary,#00c8ff44);border-radius:8px">'+
             '<div style="font-weight:600;font-size:.875rem;color:var(--primary,#00c8ff);margin-bottom:4px">🖥️ '+(f?'نصب ویزارد دسکتاپ':'Nova Wizard (Desktop)')+'</div>'+
-            '<div style="font-size:.8125rem;color:var(--text-dim,#888)">'+(f?'نرم‌افزار دسکتاپ با رابط گرافیکی — بدون نیاز به دانش فنی. دانلود از':'The official desktop installer with a graphical interface. Download from')+' <a href="https://github.com/IRNova/Nova-Wizard" target="_blank" rel="noopener" style="color:var(--primary,#00c8ff)">GitHub</a></div>'+
+            '<div style="font-size:.92rem;color:var(--text-dim,#888)">'+(f?'نرم‌افزار دسکتاپ با رابط گرافیکی — بدون نیاز به دانش فنی. دانلود از':'The official desktop installer with a graphical interface. Download from')+' <a href="https://github.com/IRNova/Nova-Wizard" target="_blank" rel="noopener" style="color:var(--primary,#00c8ff)">GitHub</a></div>'+
           '</div>'+
-          '<div style="padding:12px;background:rgba(0,200,255,.05);border:1px solid var(--primary,#00c8ff44);border-radius:8px">'+
+          '<div style="padding:12px;background:var(--p2);border:1px solid var(--primary,#00c8ff44);border-radius:8px">'+
             '<div style="font-weight:600;font-size:.875rem;color:var(--primary,#00c8ff);margin-bottom:4px">🌐 '+(f?'نصب تحت وب':'Web Installer')+'</div>'+
-            '<div style="font-size:.8125rem;color:var(--text-dim,#888)">'+(f?'از وبسایت رسمی مراجعه کنید:':'Visit the official website:')+' <a href="https://novaproxy.online/install" target="_blank" rel="noopener" style="color:var(--primary,#00c8ff)">novaproxy.online/install</a></div>'+
+            '<div style="font-size:.92rem;color:var(--text-dim,#888)">'+(f?'از وبسایت رسمی مراجعه کنید:':'Visit the official website:')+' <a href="https://novaproxy.online/install" target="_blank" rel="noopener" style="color:var(--primary,#00c8ff)">novaproxy.online/install</a></div>'+
           '</div>'+
-          '<div style="padding:12px;background:rgba(0,200,255,.05);border:1px solid var(--primary,#00c8ff44);border-radius:8px">'+
+          '<div style="padding:12px;background:var(--p2);border:1px solid var(--primary,#00c8ff44);border-radius:8px">'+
             '<div style="font-weight:600;font-size:.875rem;color:var(--primary,#00c8ff);margin-bottom:4px">🐙 '+(f?'یک کلیک روی GitHub':'One-click Deploy to Cloudflare')+'</div>'+
-            '<div style="font-size:.8125rem;color:var(--text-dim,#888)">'+(f?'از صفحه GitHub پروژه دکمه Deploy را بزنید:':'Click the Deploy button on the GitHub page:')+' <a href="https://github.com/IRNova/Nova-Proxy" target="_blank" rel="noopener" style="color:var(--primary,#00c8ff)">github.com/IRNova/Nova-Proxy</a></div>'+
+            '<div style="font-size:.92rem;color:var(--text-dim,#888)">'+(f?'از صفحه GitHub پروژه دکمه Deploy را بزنید:':'Click the Deploy button on the GitHub page:')+' <a href="https://github.com/IRNova/Nova-Proxy" target="_blank" rel="noopener" style="color:var(--primary,#00c8ff)">github.com/IRNova/Nova-Proxy</a></div>'+
           '</div>'+
-          '<div style="padding:12px;background:rgba(0,200,255,.05);border:1px solid var(--primary,#00c8ff44);border-radius:8px">'+
+          '<div style="padding:12px;background:var(--p2);border:1px solid var(--primary,#00c8ff44);border-radius:8px">'+
             '<div style="font-weight:600;font-size:.875rem;color:var(--primary,#00c8ff);margin-bottom:4px">📱 '+(f?'اندروید (به زودی)':'Android (Coming Soon)')+'</div>'+
-            '<div style="font-size:.8125rem;color:var(--text-dim,#888)">'+(f?'اپلیکیشن اندروید با ویزارد داخلی برای نصب یک کلیکی':'Android app with built-in wizard for one-click installation')+'</div>'+
+            '<div style="font-size:.92rem;color:var(--text-dim,#888)">'+(f?'اپلیکیشن اندروید با ویزارد داخلی برای نصب یک کلیکی':'Android app with built-in wizard for one-click installation')+'</div>'+
           '</div>'+
         '</div>'+
       '</div>'+
       '<div style="background:var(--bg-card,#1a1a2e);border:1px solid var(--border,#333);border-radius:8px;padding:16px">'+
         '<h3 style="margin:0 0 8px;font-size:1rem;color:var(--text,#eee)">'+(f?'حالت Backend (VLESS + UDP)':'Backend Mode (VLESS + UDP)')+'</h3>'+
-        '<p style="font-size:.8125rem;color:var(--text-dim,#888);margin-bottom:8px">'+(f?'برای تماس صوتی/تصویری و UDP به یک VPS نیاز دارید. با دستور زیر نصب کنید:':'For voice/video calls and UDP, you need a VPS. Install with:')+'</p>'+
-        '<div style="background:rgba(0,0,0,.3);border-radius:6px;padding:10px;font-family:monospace;font-size:.8125rem;color:var(--primary,#00c8ff);word-break:break-all">bash <(curl -fsSL https://raw.githubusercontent.com/IRNova/Tools/main/nova-backend.sh)</div>'+
+        '<p style="font-size:.92rem;color:var(--text-dim,#888);margin-bottom:8px">'+(f?'برای تماس صوتی/تصویری و UDP به یک VPS نیاز دارید. با دستور زیر نصب کنید:':'For voice/video calls and UDP, you need a VPS. Install with:')+'</p>'+
+        '<div style="background:rgba(0,0,0,.3);border-radius:6px;padding:10px;font-family:monospace;font-size:.92rem;color:var(--primary,#00c8ff);word-break:break-all">bash <(curl -fsSL https://raw.githubusercontent.com/IRNova/Tools/main/nova-backend.sh)</div>'+
       '</div>'+
     '</div>'+
     '<div class="npwtab-content" data-npwtab="quick" style="display:none">'+
@@ -151,10 +151,10 @@ export default function(lang) {
 }
 
 function step(f, num, text, link) {
-  var n = '<span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--primary,#00c8ff);color:#000;font-size:.75rem;font-weight:700;margin-right:8px;flex-shrink:0">'+num+'</span>';
+  var n = '<span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--primary,#00c8ff);color:var(--paper);font-size:.86rem;font-weight:700;margin-right:8px;flex-shrink:0">'+num+'</span>';
   var t = '<span style="font-size:.875rem;color:var(--text,#ccc)">'+text+'</span>';
-  if (link) t += ' <a href="'+link+'" target="_blank" rel="noopener" style="color:var(--primary,#00c8ff);font-size:.75rem;text-decoration:none">↗</a>';
-  return '<div style="display:flex;align-items:center;gap:4px;margin-bottom:10px;padding:8px 12px;background:rgba(0,200,255,.03);border-radius:6px">'+n+t+'</div>';
+  if (link) t += ' <a href="'+link+'" target="_blank" rel="noopener" style="color:var(--primary,#00c8ff);font-size:.86rem;text-decoration:none">↗</a>';
+  return '<div style="display:flex;align-items:center;gap:4px;margin-bottom:10px;padding:8px 12px;background:var(--p2);border-radius:6px">'+n+t+'</div>';
 }
 
 export function init(lang) {

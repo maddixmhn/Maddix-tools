@@ -37,8 +37,8 @@ export function init() {
     loading.style.display = 'block';
     result.style.display = 'none';
     tbody.innerHTML = '';
-    const rows = [];
-    for (const svc of services) {
+    // all at once: one blocked site must not hold the others
+    const rows = await Promise.all(services.map(async (svc) => {
       const start = performance.now();
       let status = 'offline';
       let lat = '-';
@@ -50,8 +50,8 @@ export function init() {
         lat = ((performance.now() - start) | 0) + 'ms';
         status = 'online';
       } catch(e) { status = 'offline'; }
-      rows.push({ name: svc.name, status, lat });
-    }
+      return { name: svc.name, status, lat };
+    }));
     tbody.innerHTML = rows.map(r =>
       '<tr><td>' + r.name + '</td><td><span class="status ' + (r.status === 'online' ? 'good' : 'bad') + '">' + (r.status === 'online' ? '\u2713 online' : '\u2717 offline') + '</span></td><td>' + r.lat + '</td></tr>'
     ).join('');

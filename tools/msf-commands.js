@@ -269,7 +269,7 @@ export default function render(lang) {
 .msf-tabs { display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px }
 .msf-tab { padding:8px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-2);color:var(--text);cursor:pointer;font-size:12px;font-family:inherit;transition:all .15s;white-space:nowrap }
 .msf-tab:hover { border-color:var(--primary,#1976d2);color:var(--primary,#1976d2) }
-.msf-tab.active { background:var(--primary,#1976d2);color:#fff;border-color:var(--primary,#1976d2) }
+.msf-tab.active { background:var(--primary,#1976d2);color:var(--paper);border-color:var(--primary,#1976d2) }
 .msf-card { border:1px solid var(--border);border-radius:var(--radius-md);margin-bottom:8px;overflow:hidden;background:var(--bg-1) }
 .msf-card-header { display:flex;align-items:flex-start;gap:8px;padding:12px;cursor:pointer;user-select:none }
 .msf-card-header:hover { background:var(--bg-2) }
@@ -280,7 +280,7 @@ export default function render(lang) {
 .msf-card-example.open { display:block }
 .msf-card-example code { display:block;font-family:'Consolas','Courier New',monospace;font-size:12px;color:#2e7d32;padding:6px 8px;background:var(--bg-1);border-radius:var(--radius-sm);margin-top:4px }
 .msf-copy-btn { padding:5px 10px;font-size:11px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-2);color:var(--text);cursor:pointer;font-family:inherit;flex-shrink:0;transition:all .15s }
-.msf-copy-btn:hover { background:var(--primary,#1976d2);color:#fff;border-color:var(--primary,#1976d2) }
+.msf-copy-btn:hover { background:var(--primary,#1976d2);color:var(--paper);border-color:var(--primary,#1976d2) }
 .msf-sec-title { font-size:16px;font-weight:700;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--primary,#1976d2) }
 .msf-gen-section { border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;margin-bottom:16px;background:var(--bg-1) }
 .msf-gen-section h4 { margin:0 0 12px;font-size:14px }
@@ -290,13 +290,13 @@ export default function render(lang) {
 .msf-field:focus { border-color:var(--primary,#1976d2) }
 .msf-field::placeholder { color:var(--text-sec);opacity:.6 }
 .msf-label { display:block;font-size:11px;font-weight:600;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-sec) }
-.msf-btn { padding:10px 20px;border:none;border-radius:var(--radius-sm);background:var(--primary,#1976d2);color:#fff;font-size:13px;font-family:inherit;cursor:pointer;transition:opacity .15s;font-weight:600 }
+.msf-btn { padding:10px 20px;border:none;border-radius:var(--radius-sm);background:var(--primary,#1976d2);color:var(--paper);font-size:13px;font-family:inherit;cursor:pointer;transition:opacity .15s;font-weight:600 }
 .msf-btn:hover { opacity:.85 }
 .msf-btn:active { opacity:.7 }
 .msf-out { background:var(--bg-2);padding:12px;border-radius:var(--radius-sm);border-left:4px solid var(--primary,#1976d2);font-family:'Consolas','Courier New',monospace;font-size:13px;margin:10px 0 5px;overflow-x:auto;white-space:pre-wrap;word-break:break-all;line-height:1.5 }
 .msf-gen-result { display:none;margin-top:12px }
 .msf-gen-result.show { display:block }
-.msf-pill { display:inline-block;background:var(--primary,#1976d2);color:#fff;font-size:10px;padding:2px 8px;border-radius:99px;margin-left:6px;font-weight:700 }
+.msf-pill { display:inline-block;background:var(--primary,#1976d2);color:var(--paper);font-size:10px;padding:2px 8px;border-radius:99px;margin-left:6px;font-weight:700 }
 .msf-empty { text-align:center;padding:30px;color:var(--text-sec);font-size:14px }
 @media(max-width:600px){.msf-grid2,.msf-grid3{grid-template-columns:1fr}}</style>`;
 

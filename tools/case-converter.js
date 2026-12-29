@@ -3,11 +3,11 @@ export default function(lang) {
   return '<div style="padding:16px">'+
     '<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">'+
       '<span style="font-size:2rem">🔤</span>'+
-      '<div><h2 style="margin:0;font-size:1.25rem;font-weight:600">'+(f,'تبدیل حروف','Case Converter')+'</h2>'+
-      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f,'تبدیل بین انواع casing مختلف','Convert between different text casing styles')+'</p></div>'+
+      '<div><h2 style="margin:0;font-size:1.25rem;font-weight:600">'+(f?'تبدیل حروف':'Case Converter')+'</h2>'+
+      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f?'تبدیل بین انواع casing مختلف':'Convert between different text casing styles')+'</p></div>'+
     '</div>'+
     '<div style="margin-bottom:12px">'+
-      '<textarea id="cc-input" rows="4" placeholder="'+(f,'متن را وارد کنید...','Enter your text...')+'" style="width:100%;padding:12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;outline:none;resize:vertical;font-family:monospace;direction:ltr">the quick brown fox jumps over the lazy dog</textarea>'+
+      '<textarea id="cc-input" rows="4" placeholder="'+(f?'متن را وارد کنید...':'Enter your text...')+'" style="width:100%;padding:12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;outline:none;resize:vertical;font-family:monospace;direction:ltr">the quick brown fox jumps over the lazy dog</textarea>'+
     '</div>'+
     '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">'+
       '<button data-case="upper" class="primary" style="padding:6px 14px">UPPER CASE</button>'+
@@ -22,12 +22,12 @@ export default function(lang) {
       '<button data-case="invert" style="padding:6px 14px">Invert</button>'+
     '</div>'+
     '<div style="margin-bottom:12px">'+
-      '<label style="font-size:.8125rem;font-weight:500;display:block;margin-bottom:4px">'+(f,'نتیجه','Result')+'</label>'+
-      '<textarea id="cc-output" rows="3" readonly style="width:100%;padding:12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--muted);color:var(--foreground);font-size:.8125rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea>'+
+      '<label style="font-size:.92rem;font-weight:500;display:block;margin-bottom:4px">'+(f?'نتیجه':'Result')+'</label>'+
+      '<textarea id="cc-output" rows="3" readonly style="width:100%;padding:12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--muted);color:var(--foreground);font-size:.92rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea>'+
     '</div>'+
     '<div style="display:flex;gap:8px">'+
-      '<button id="cc-copy" style="padding:6px 14px">'+(f,'کپی','Copy')+'</button>'+
-      '<span id="cc-stats" style="font-size:.75rem;color:var(--muted-foreground);align-self:center"></span>'+
+      '<button id="cc-copy" style="padding:6px 14px">'+(f?'کپی':'Copy')+'</button>'+
+      '<span id="cc-stats" style="font-size:.86rem;color:var(--muted-foreground);align-self:center"></span>'+
     '</div>'+
   '</div>';
 }
@@ -55,12 +55,12 @@ export function init(lang) {
     output.value=result;
     var chars=result.length;
     var words=result.trim()?result.trim().split(/\s+/).length:0;
-    stats.textContent=chars+' '+(f,'کاراکتر','chars')+' · '+words+' '+(f,'کلمه','words');
+    stats.textContent=chars+' '+(f?'کاراکتر':'chars')+' · '+words+' '+(f?'کلمه':'words');
   }
   document.querySelectorAll('[data-case]').forEach(function(btn){
     btn.addEventListener('click',function(){
       document.querySelectorAll('[data-case]').forEach(function(b){b.style.background='';b.style.color='';});
-      btn.style.background='var(--action)';btn.style.color='#fff';
+      btn.style.background='var(--action)';btn.style.color='var(--paper)';
       convert(btn.dataset.case);
     });
   });

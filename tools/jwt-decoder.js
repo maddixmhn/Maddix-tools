@@ -7,18 +7,18 @@ export default function(lang) {
       '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f?'دیکد توکن JWT بدون ارسال به سرور':'Decode JWT tokens client-side')+'</p></div>'+
     '</div>'+
     '<div style="margin-bottom:16px">'+
-      '<label style="font-size:.8125rem;font-weight:500;display:block;margin-bottom:4px">'+(f?'توکن JWT':'JWT Token')+'</label>'+
-      '<textarea id="jwt-input" rows="3" placeholder="eyJhbGciOiJIUzI1NiIs..." style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea>'+
+      '<label style="font-size:.92rem;font-weight:500;display:block;margin-bottom:4px">'+(f?'توکن JWT':'JWT Token')+'</label>'+
+      '<textarea id="jwt-input" rows="3" placeholder="eyJhbGciOiJIUzI1NiIs..." style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea>'+
     '</div>'+
     '<div id="jwt-header" style="margin-bottom:12px;display:none">'+
-      '<div style="font-size:.8125rem;font-weight:500;margin-bottom:6px">'+(f?'هدر':'Header')+'</div>'+
-      '<pre id="jwt-header-pre" style="margin:0;padding:12px;background:var(--muted);border-radius:var(--radius);font-family:monospace;font-size:.75rem;line-height:1.5;overflow-x:auto;white-space:pre-wrap;word-break:break-all"></pre>'+
+      '<div style="font-size:.92rem;font-weight:500;margin-bottom:6px">'+(f?'هدر':'Header')+'</div>'+
+      '<pre id="jwt-header-pre" style="margin:0;padding:12px;background:var(--muted);border-radius:var(--radius);font-family:monospace;font-size:.86rem;line-height:1.5;overflow-x:auto;white-space:pre-wrap;word-break:break-all"></pre>'+
     '</div>'+
     '<div id="jwt-payload" style="margin-bottom:12px;display:none">'+
-      '<div style="font-size:.8125rem;font-weight:500;margin-bottom:6px">'+(f?'بدنه':'Payload')+'</div>'+
-      '<pre id="jwt-payload-pre" style="margin:0;padding:12px;background:var(--muted);border-radius:var(--radius);font-family:monospace;font-size:.75rem;line-height:1.5;overflow-x:auto;white-space:pre-wrap;word-break:break-all"></pre>'+
+      '<div style="font-size:.92rem;font-weight:500;margin-bottom:6px">'+(f?'بدنه':'Payload')+'</div>'+
+      '<pre id="jwt-payload-pre" style="margin:0;padding:12px;background:var(--muted);border-radius:var(--radius);font-family:monospace;font-size:.86rem;line-height:1.5;overflow-x:auto;white-space:pre-wrap;word-break:break-all"></pre>'+
     '</div>'+
-    '<div id="jwt-info" style="font-size:.8125rem;color:var(--muted-foreground);padding:8px;display:none"></div>'+
+    '<div id="jwt-info" style="font-size:.92rem;color:var(--muted-foreground);padding:8px;display:none"></div>'+
   '</div>';
 }
 export function init(lang) {
@@ -45,7 +45,7 @@ export function init(lang) {
       info.innerHTML = '<span style="color:var(--success)">'+(lang==='fa'?'🔓 دیکد شد (امضا بررسی نشد)':'🔓 Decoded (signature not verified)')+'</span> &middot; '+
         (lang==='fa'?'الگوریتم: ':'Algorithm: ')+'<strong>'+(header.alg||'unknown')+'</strong> &middot; '+
         (lang==='fa'?'نوع: ':'Type: ')+'<strong>'+(header.typ||'JWT')+'</strong> &middot; '+
-        (lang==='fa'?'امضا: ':'Signature: ')+'<span style="font-family:monospace;font-size:.6875rem">'+sig+'</span>';
+        (lang==='fa'?'امضا: ':'Signature: ')+'<span style="font-family:monospace;font-size:.8rem">'+sig+'</span>';
     } catch(e) {
       info.style.display='block'; info.textContent=(lang==='fa'?'خطا در دیکد: ':'Decode error: ')+e.message;
       h.style.display='none'; p.style.display='none';

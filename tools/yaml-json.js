@@ -4,21 +4,21 @@ export default function(lang) {
     '<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">'+
       '<span style="font-size:2rem">🔄</span>'+
       '<div><h2 style="margin:0;font-size:1.25rem;font-weight:600">YAML ↔ JSON</h2>'+
-      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f,'تبدیل بین فرمت‌های YAML و JSON','Convert between YAML and JSON formats')+'</p></div>'+
+      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f?'تبدیل بین فرمت‌های YAML و JSON':'Convert between YAML and JSON formats')+'</p></div>'+
     '</div>'+
     '<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">'+
       '<button id="yj-json2yaml" class="primary" style="padding:8px 20px">JSON → YAML</button>'+
       '<button id="yj-yaml2json" style="padding:8px 20px">YAML → JSON</button>'+
-      '<button id="yj-clear" style="padding:8px 20px;background:transparent;color:var(--muted-foreground)">'+(f,'پاک کردن','Clear')+'</button>'+
+      '<button id="yj-clear" style="padding:8px 20px;background:transparent;color:var(--muted-foreground)">'+(f?'پاک کردن':'Clear')+'</button>'+
     '</div>'+
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'+
-      '<div><label style="font-size:.8125rem;font-weight:500;display:block;margin-bottom:4px">'+(f,'ورودی','Input')+'</label>'+
-        '<textarea id="yj-input" rows="12" style="width:100%;padding:12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;outline:none;resize:vertical;font-family:monospace;direction:ltr">{"name":"Maddix","version":1,"features":["tools","security","web"]}</textarea></div>'+
-      '<div><label style="font-size:.8125rem;font-weight:500;display:block;margin-bottom:4px">'+(f,'خروجی','Output')+'</label>'+
-        '<textarea id="yj-output" rows="12" readonly style="width:100%;padding:12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--muted);color:var(--foreground);font-size:.8125rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea></div>'+
+      '<div><label style="font-size:.92rem;font-weight:500;display:block;margin-bottom:4px">'+(f?'ورودی':'Input')+'</label>'+
+        '<textarea id="yj-input" rows="12" style="width:100%;padding:12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;outline:none;resize:vertical;font-family:monospace;direction:ltr">{"name":"Maddix","version":1,"features":["tools","security","web"]}</textarea></div>'+
+      '<div><label style="font-size:.92rem;font-weight:500;display:block;margin-bottom:4px">'+(f?'خروجی':'Output')+'</label>'+
+        '<textarea id="yj-output" rows="12" readonly style="width:100%;padding:12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--muted);color:var(--foreground);font-size:.92rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea></div>'+
     '</div>'+
-    '<div style="margin-top:8px;padding:8px;background:var(--muted);border-radius:var(--radius);font-size:.75rem;color:var(--muted-foreground);text-align:center">'+
-      (f,'JSON به YAML: کلیدهای غیررشته‌ای باید داخل "" باشند. YAML به JSON: فقط ساختارهای ساده پشتیبانی می‌شود.','JSON→YAML: Non-string keys need quotes. YAML→JSON: Simple structures only.')+
+    '<div style="margin-top:8px;padding:8px;background:var(--muted);border-radius:var(--radius);font-size:.86rem;color:var(--muted-foreground);text-align:center">'+
+      (f?'JSON به YAML: کلیدهای غیررشته‌ای باید داخل "" باشند. YAML به JSON: فقط ساختارهای ساده پشتیبانی می‌شود.':'JSON→YAML: Non-string keys need quotes. YAML→JSON: Simple structures only.')+
     '</div>'+
   '</div>';
 }
@@ -70,14 +70,14 @@ export function init(lang) {
       var obj=JSON.parse(input.value);
       var yaml=objToYaml(obj).trim();
       output.value=yaml||'{}';
-    }catch(e){output.value=(f,'خطا:','Error: ')+e.message;}
+    }catch(e){output.value=(f?'خطا:':'Error: ')+e.message;}
   }
   function yamlToJson(){
     try{
       var yaml=input.value;
       var obj=parseYaml(yaml);
       output.value=JSON.stringify(obj,null,2);
-    }catch(e){output.value=(f,'خطا:','Error: ')+e.message;}
+    }catch(e){output.value=(f?'خطا:':'Error: ')+e.message;}
   }
   function parseYaml(yaml){
     var lines=yaml.split('\n');

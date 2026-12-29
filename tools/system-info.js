@@ -4,9 +4,9 @@ export default function(lang) {
     '<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">'+
       '<span style="font-size:2rem">💻</span>'+
       '<div><h2 style="margin:0;font-size:1.25rem;font-weight:600">System Info</h2>'+
-      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f,'مشاهده اطلاعات مرورگر، صفحه و سیستم','View browser, screen, and system information')+'</p></div>'+
+      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f?'مشاهده اطلاعات مرورگر، صفحه و سیستم':'View browser, screen, and system information')+'</p></div>'+
     '</div>'+
-    '<div id="si-results" style="padding:16px;background:var(--muted);border-radius:var(--radius);font-family:monospace;font-size:.8125rem;line-height:1.8"></div>'+
+    '<div id="si-results" style="padding:16px;background:var(--muted);border-radius:var(--radius);font-family:monospace;font-size:.92rem;line-height:1.8"></div>'+
   '</div>';
 }
 export function init(lang) {
@@ -73,7 +73,7 @@ export function init(lang) {
     if(nav.deviceMemory)return nav.hardwareConcurrency+' cores, '+nav.deviceMemory+'GB RAM';
     return nav.hardwareConcurrency+' cores';
   }
-  var html='<table style="width:100%;border-collapse:collapse;font-size:.75rem">';
+  var html='<table style="width:100%;border-collapse:collapse;font-size:.86rem">';
   var keys=Object.keys(info);
   keys.forEach(function(key,i){
     html+='<tr'+(i%2===0?' style="background:rgba(128,128,128,.05)"':'')+'>'+

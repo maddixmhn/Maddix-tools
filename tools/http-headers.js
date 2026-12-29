@@ -28,13 +28,13 @@ export default function(lang) {
     '</div>'+
     '<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">'+
       '<input id="http-h-search" type="text" placeholder="'+(f?'جستجوی هدرها...':'Search headers...')+'" style="flex:1;min-width:180px;padding:8px 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none">'+
-      '<select id="http-h-cat-filter" style="padding:8px 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;outline:none;cursor:pointer">'+
+      '<select id="http-h-cat-filter" style="padding:8px 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;outline:none;cursor:pointer">'+
         '<option value="">'+(f?'همه دسته‌ها':'All categories')+'</option>'+
         cats.map(function(c){ return '<option value="'+c+'">'+catNames[c]+'</option>'; }).join('')+
       '</select>'+
     '</div>'+
     '<div style="overflow-x:auto;border-radius:8px;border:1px solid var(--border,#333)">'+
-      '<table style="width:100%;border-collapse:collapse;font-size:.8125rem">'+
+      '<table style="width:100%;border-collapse:collapse;font-size:.92rem">'+
         '<thead><tr style="background:var(--bg-card,#1a1a2e)">'+
           '<th style="padding:10px 12px;text-align:left;border-bottom:2px solid var(--border);color:var(--muted-foreground);white-space:nowrap">'+(f?'هدر':'Header')+'</th>'+
           '<th style="padding:10px 12px;text-align:left;border-bottom:2px solid var(--border);color:var(--muted-foreground)">'+(f?'توضیح':'Description')+'</th>'+
@@ -43,17 +43,17 @@ export default function(lang) {
         '</tr></thead><tbody id="http-h-tbody">'+
         allHeaders.map(function(h){
           return '<tr data-hname="'+h[0].toLowerCase()+'" data-hcat="'+h[3]+'" data-hdesc="'+(h[1]+' '+h[2]).toLowerCase()+'">'+
-            '<td style="padding:8px 12px;border-bottom:1px solid var(--border,#2a2a3e)"><code style="font-family:monospace;font-size:.8rem;color:var(--primary,#00c8ff);background:rgba(0,200,255,.1);padding:2px 6px;border-radius:4px">'+h[0]+'</code>'+
-            (h[4] ? ' <span style="font-size:.6875rem;color:var(--text-dim,#666)">→ '+h[4]+'</span>' : '')+
+            '<td style="padding:8px 12px;border-bottom:1px solid var(--border,#2a2a3e)"><code style="font-family:monospace;font-size:.92rem;color:var(--primary,#00c8ff);background:var(--p2);padding:2px 6px;border-radius:4px">'+h[0]+'</code>'+
+            (h[4] ? ' <span style="font-size:.8rem;color:var(--text-dim,#666)">→ '+h[4]+'</span>' : '')+
             '</td>'+
             '<td style="padding:8px 12px;border-bottom:1px solid var(--border,#2a2a3e);color:var(--text,#ccc)">'+(f?h[2]:h[1])+'</td>'+
-            '<td style="padding:8px 12px;border-bottom:1px solid var(--border,#2a2a3e)"><span style="font-size:.6875rem;padding:2px 8px;border-radius:4px;background:'+catColors[h[3]]+'22;color:'+catColors[h[3]]+'">'+h[4].toUpperCase()+'</span></td>'+
-            '<td style="padding:8px 12px;border-bottom:1px solid var(--border,#2a2a3e);color:var(--text-dim,#888);font-size:.6875rem">'+catNames[h[3]]+'</td>'+
+            '<td style="padding:8px 12px;border-bottom:1px solid var(--border,#2a2a3e)"><span style="font-size:.8rem;padding:2px 8px;border-radius:4px;background:'+catColors[h[3]]+'22;color:'+catColors[h[3]]+'">'+h[4].toUpperCase()+'</span></td>'+
+            '<td style="padding:8px 12px;border-bottom:1px solid var(--border,#2a2a3e);color:var(--text-dim,#888);font-size:.8rem">'+catNames[h[3]]+'</td>'+
           '</tr>';
         }).join('')+
         '</tbody></table>'+
     '</div>'+
-    '<div style="margin-top:12px;padding:8px;background:var(--bg-card,#1a1a2e);border-radius:6px;font-size:.75rem;color:var(--text-dim,#888);text-align:center">'+(f?'تعداد: ':'Total: ')+allHeaders.length+' '+(f?'هدر':'headers')+'</div>'+
+    '<div style="margin-top:12px;padding:8px;background:var(--bg-card,#1a1a2e);border-radius:6px;font-size:.86rem;color:var(--text-dim,#888);text-align:center">'+(f?'تعداد: ':'Total: ')+allHeaders.length+' '+(f?'هدر':'headers')+'</div>'+
   '</div>';
 }
 

@@ -7,12 +7,12 @@ export default function(lang) {
       '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f?'ابزار پروکسی محلی قدرتمند با GSA، Domain Fronting، TLS fragment، MITM (۷۸۹ ⭐)':'Powerful local proxy tool with GSA, Domain Fronting, TLS fragment, MITM (789 ⭐)')+'</p></div>'+
     '</div>'+
     '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">'+
-      '<span style="padding:4px 12px;border-radius:20px;background:var(--primary,#00c8ff22);color:var(--primary,#00c8ff);font-size:.75rem;font-weight:600">GSA</span>'+
-      '<span style="padding:4px 12px;border-radius:20px;background:var(--success,#22c55e22);color:var(--success,#22c55e);font-size:.75rem;font-weight:600">Domain Fronting</span>'+
-      '<span style="padding:4px 12px;border-radius:20px;background:var(--warning,#f59e0b22);color:var(--warning,#f59e0b);font-size:.75rem;font-weight:600">TLS Fragment</span>'+
-      '<span style="padding:4px 12px;border-radius:20px;background:var(--danger,#ef444422);color:var(--danger,#ef4444);font-size:.75rem;font-weight:600">ECH</span>'+
-      '<span style="padding:4px 12px;border-radius:20px;background:var(--warning,#f59e0b22);color:var(--warning,#f59e0b);font-size:.75rem;font-weight:600">QUIC</span>'+
-      '<span style="padding:4px 12px;border-radius:20px;background:var(--danger,#ef444422);color:var(--danger,#ef4444);font-size:.75rem;font-weight:600">MITM</span>'+
+      '<span style="padding:4px 12px;border-radius:20px;background:var(--p2);color:var(--ink);font-size:.86rem;font-weight:600">GSA</span>'+
+      '<span style="padding:4px 12px;border-radius:20px;background:var(--p2);color:var(--ink);font-size:.86rem;font-weight:600">Domain Fronting</span>'+
+      '<span style="padding:4px 12px;border-radius:20px;background:var(--p2);color:var(--ink);font-size:.86rem;font-weight:600">TLS Fragment</span>'+
+      '<span style="padding:4px 12px;border-radius:20px;background:var(--p2);color:var(--ink);font-size:.86rem;font-weight:600">ECH</span>'+
+      '<span style="padding:4px 12px;border-radius:20px;background:var(--p2);color:var(--ink);font-size:.86rem;font-weight:600">QUIC</span>'+
+      '<span style="padding:4px 12px;border-radius:20px;background:var(--p2);color:var(--ink);font-size:.86rem;font-weight:600">MITM</span>'+
     '</div>'+
     '<div class="tab-bar" id="npa-tabs" style="margin-bottom:16px">'+
       '<button class="active" data-npatab="overview">'+(f?'معرفی':'Overview')+'</button>'+
@@ -27,16 +27,16 @@ export default function(lang) {
         '</p>'+
       '</div>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:12px">'+
-        ['🔒 '+(f?'GSA Domain Fronting':'GSA Domain Fronting'),'🧩 '+(f?'TLS Fragment':'TLS Fragment'),'🛡️ '+(f?'ECH تزریق':'ECH Injection'),'⚡ '+(f?'QUIC بازپخش':'QUIC Replay'),'🔍 '+(f?'MITM':'MITM'),'🌐 '+(f?'مسیریابی هوشمند':'Smart Routing'),'📡 '+(f?'پروکسی محلی':'Local Proxy'),'🎯 '+(f?'عبور از فیلترینگ سنگین':'Bypass heavy censorship')].map(function(s){ return '<div style="padding:10px;background:var(--bg-card,#1a1a2e);border:1px solid var(--border,#333);border-radius:8px;font-size:.8125rem;color:var(--text,#ccc)">'+s+'</div>'; }).join('')+
+        ['🔒 '+(f?'GSA Domain Fronting':'GSA Domain Fronting'),'🧩 '+(f?'TLS Fragment':'TLS Fragment'),'🛡️ '+(f?'ECH تزریق':'ECH Injection'),'⚡ '+(f?'QUIC بازپخش':'QUIC Replay'),'🔍 '+(f?'MITM':'MITM'),'🌐 '+(f?'مسیریابی هوشمند':'Smart Routing'),'📡 '+(f?'پروکسی محلی':'Local Proxy'),'🎯 '+(f?'عبور از فیلترینگ سنگین':'Bypass heavy censorship')].map(function(s){ return '<div style="padding:10px;background:var(--bg-card,#1a1a2e);border:1px solid var(--border,#333);border-radius:8px;font-size:.92rem;color:var(--text,#ccc)">'+s+'</div>'; }).join('')+
       '</div>'+
       '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
-        '<a href="https://github.com/IRNova/Nova-Proxy-App" target="_blank" rel="noopener" style="padding:10px 20px;border:none;border-radius:8px;background:#333;color:#fff;text-decoration:none;font-size:.8125rem;display:inline-flex;align-items:center;gap:6px"><span style="font-size:1.1rem">🐙</span> GitHub</a>'+
+        '<a href="https://github.com/IRNova/Nova-Proxy-App" target="_blank" rel="noopener" style="padding:10px 20px;border:none;border-radius:8px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:.92rem;display:inline-flex;align-items:center;gap:6px"><span style="font-size:1.1rem">🐙</span> GitHub</a>'+
       '</div>'+
     '</div>'+
     '<div class="npatab-content" data-npatab="features" style="display:none">'+
       '<div style="background:var(--bg-card,#1a1a2e);border:1px solid var(--border,#333);border-radius:8px;padding:16px;margin-bottom:12px">'+
         '<h3 style="margin:0 0 12px;font-size:1rem;color:var(--text,#eee)">'+(f?'قابلیت‌های کلیدی':'Key Features')+'</h3>'+
-        '<table style="width:100%;border-collapse:collapse;font-size:.8125rem">'+
+        '<table style="width:100%;border-collapse:collapse;font-size:.92rem">'+
           '<thead><tr style="background:var(--bg-card,#1a1a2e)">'+
             '<th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--border);color:var(--muted-foreground)">'+(f?'قابلیت':'Feature')+'</th>'+
             '<th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--border);color:var(--muted-foreground)">'+(f?'توضیح':'Description')+'</th>'+
@@ -61,17 +61,17 @@ export default function(lang) {
       '<div style="background:var(--bg-card,#1a1a2e);border:1px solid var(--border,#333);border-radius:8px;padding:16px">'+
         '<h3 style="margin:0 0 12px;font-size:1rem;color:var(--text,#eee)">'+(f?'نصب Nova-Proxy App':'Install Nova-Proxy App')+'</h3>'+
         '<div style="background:rgba(0,0,0,.3);border-radius:6px;padding:12px;margin-bottom:12px">'+
-          '<div style="font-weight:600;font-size:.8125rem;color:var(--primary,#00c8ff);margin-bottom:6px">Go '+(f?'نصب با':'Install with')+'</div>'+
-          '<div style="background:rgba(0,0,0,.3);border-radius:6px;padding:10px;font-family:monospace;font-size:.8125rem;color:var(--primary,#00c8ff);word-break:break-all">go install github.com/IRNova/Nova-Proxy-App@latest</div>'+
+          '<div style="font-weight:600;font-size:.92rem;color:var(--primary,#00c8ff);margin-bottom:6px">Go '+(f?'نصب با':'Install with')+'</div>'+
+          '<div style="background:rgba(0,0,0,.3);border-radius:6px;padding:10px;font-family:monospace;font-size:.92rem;color:var(--primary,#00c8ff);word-break:break-all">go install github.com/IRNova/Nova-Proxy-App@latest</div>'+
         '</div>'+
         '<div style="background:rgba(0,0,0,.3);border-radius:6px;padding:12px;margin-bottom:12px">'+
-          '<div style="font-weight:600;font-size:.8125rem;color:var(--primary,#00c8ff);margin-bottom:6px">'+(f?'دانلود باینری':'Download Binary')+'</div>'+
-          '<div style="font-size:.8125rem;color:var(--text,#ccc)">'+(f?'از صفحه GitHub پروژه آخرین نسخه را دانلود کنید:':'Download the latest release from GitHub:')+'</div>'+
-          '<a href="https://github.com/IRNova/Nova-Proxy-App/releases" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;padding:8px 16px;border:none;border-radius:6px;background:var(--primary,#00c8ff);color:#000;text-decoration:none;font-size:.8125rem;font-weight:600">⬇ '+(f?'دانلود':'Download')+'</a>'+
+          '<div style="font-weight:600;font-size:.92rem;color:var(--primary,#00c8ff);margin-bottom:6px">'+(f?'دانلود باینری':'Download Binary')+'</div>'+
+          '<div style="font-size:.92rem;color:var(--text,#ccc)">'+(f?'از صفحه GitHub پروژه آخرین نسخه را دانلود کنید:':'Download the latest release from GitHub:')+'</div>'+
+          '<a href="https://github.com/IRNova/Nova-Proxy-App/releases" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;padding:8px 16px;border:none;border-radius:6px;background:var(--primary,#00c8ff);color:var(--paper);text-decoration:none;font-size:.92rem;font-weight:600">⬇ '+(f?'دانلود':'Download')+'</a>'+
         '</div>'+
         '<div style="background:rgba(0,0,0,.3);border-radius:6px;padding:12px">'+
-          '<div style="font-weight:600;font-size:.8125rem;color:var(--primary,#00c8ff);margin-bottom:6px">'+(f?'اجرا با Docker':'Run with Docker')+'</div>'+
-          '<div style="background:rgba(0,0,0,.3);border-radius:6px;padding:10px;font-family:monospace;font-size:.8125rem;color:var(--primary,#00c8ff);word-break:break-all">docker pull irnova/nova-proxy-app<br>docker run -p 8080:8080 irnova/nova-proxy-app</div>'+
+          '<div style="font-weight:600;font-size:.92rem;color:var(--primary,#00c8ff);margin-bottom:6px">'+(f?'اجرا با Docker':'Run with Docker')+'</div>'+
+          '<div style="background:rgba(0,0,0,.3);border-radius:6px;padding:10px;font-family:monospace;font-size:.92rem;color:var(--primary,#00c8ff);word-break:break-all">docker pull irnova/nova-proxy-app<br>docker run -p 8080:8080 irnova/nova-proxy-app</div>'+
         '</div>'+
       '</div>'+
     '</div>'+

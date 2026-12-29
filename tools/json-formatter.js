@@ -1,3 +1,4 @@
+import { colourJson as syntaxHighlight } from '../lib/json-colour.js';
 export default function(lang) {
   var f = lang === 'fa';
   return '<div style="padding:16px">'+
@@ -12,7 +13,7 @@ export default function(lang) {
       '<button data-jsontab="diff">'+(f?'مقایسه':'Diff')+'</button>'+
     '</div>'+
     '<div class="jsontab-content" data-jsontab="format">'+
-      '<textarea id="json-input" rows="8" placeholder=\'{"name":"Maddix","version":1}\' style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea>'+
+      '<textarea id="json-input" rows="8" placeholder=\'{"name":"Maddix","version":1}\' style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea>'+
       '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">'+
         '<button id="json-format-btn" class="primary">'+(f?'فرمت کردن':'Format')+'</button>'+
         '<button id="json-validate-btn">'+(f?'اعتبارسنجی':'Validate')+'</button>'+
@@ -20,7 +21,7 @@ export default function(lang) {
       '</div>'+
     '</div>'+
     '<div class="jsontab-content" data-jsontab="minify" style="display:none">'+
-      '<textarea id="json-min-input" rows="8" placeholder=\'{"name":"Maddix","version":1}\' style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea>'+
+      '<textarea id="json-min-input" rows="8" placeholder=\'{"name":"Maddix","version":1}\' style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea>'+
       '<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">'+
         '<button id="json-minify-btn" class="primary">'+(f?'مینی‌فای':'Minify')+'</button>'+
         '<button id="json-min-copy-btn">'+(f?'کپی':'Copy')+'</button>'+
@@ -28,14 +29,14 @@ export default function(lang) {
     '</div>'+
     '<div class="jsontab-content" data-jsontab="diff" style="display:none">'+
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
-        '<div><div style="font-size:.75rem;font-weight:500;margin-bottom:4px;color:var(--muted-foreground)">'+(f?'JSON اول':'First JSON')+'</div>'+
-        '<textarea id="json-diff-a" rows="6" style="width:100%;padding:8px 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.75rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea></div>'+
-        '<div><div style="font-size:.75rem;font-weight:500;margin-bottom:4px;color:var(--muted-foreground)">'+(f?'JSON دوم':'Second JSON')+'</div>'+
-        '<textarea id="json-diff-b" rows="6" style="width:100%;padding:8px 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.75rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea></div>'+
+        '<div><div style="font-size:.86rem;font-weight:500;margin-bottom:4px;color:var(--muted-foreground)">'+(f?'JSON اول':'First JSON')+'</div>'+
+        '<textarea id="json-diff-a" rows="6" style="width:100%;padding:8px 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.86rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea></div>'+
+        '<div><div style="font-size:.86rem;font-weight:500;margin-bottom:4px;color:var(--muted-foreground)">'+(f?'JSON دوم':'Second JSON')+'</div>'+
+        '<textarea id="json-diff-b" rows="6" style="width:100%;padding:8px 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.86rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea></div>'+
       '</div>'+
       '<button id="json-diff-btn" class="primary" style="margin-top:8px">'+(f?'مقایسه':'Compare')+'</button>'+
     '</div>'+
-    '<div id="json-output" style="margin-top:12px;padding:14px;background:var(--muted);border-radius:var(--radius);font-family:monospace;font-size:.8rem;line-height:1.5;min-height:60px;white-space:pre-wrap;word-break:break-all"></div>'+
+    '<div id="json-output" style="margin-top:12px;padding:14px;background:var(--muted);border-radius:var(--radius);font-family:monospace;font-size:.92rem;line-height:1.5;min-height:60px;white-space:pre-wrap;word-break:break-all"></div>'+
   '</div>';
 }
 export function init(lang) {
@@ -78,12 +79,6 @@ export function init(lang) {
       out.innerHTML = diff.length ? diff.join('<br>') : (lang==='fa'?'✅ یکسان هستند':'✅ Identical');
     } catch(e) { out.textContent='Error: '+e.message; }
   });
-  function syntaxHighlight(json) {
-    return json.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/("(?:[^"\\]|\\.)*")(\s*:)?/g, function(m,k,v){
-      if (v) return '<span style="color:#569cd6">'+k+'</span>:';
-      return /true|false/.test(k)?'<span style="color:#569cd6">'+k+'</span>':/<digit>/.test(k)?'<span style="color:#b5cea8">'+k+'</span>':'<span style="color:#ce9178">'+k+'</span>';
-    }).replace(/\b(true|false|null)\b/g,'<span style="color:#569cd6">$1</span>').replace(/\b(\d+\.?\d*)\b/g,'<span style="color:#b5cea8">$1</span>');
-  }
   function deepDiff(a, b, path) {
     path = path || '';
     var diffs = [];
@@ -94,7 +89,7 @@ export function init(lang) {
       if (a.length !== b.length) diffs.push('<span style="color:var(--info)">'+path+': length '+a.length+' → '+b.length+'</span>');
       for (var i = 0; i < Math.max(a.length, b.length); i++) {
         if (i >= a.length) diffs.push('<span style="color:var(--success)">'+path+'['+i+']: <span style="color:var(--success)">+ added</span>');
-        else if (i >= b.length) diffs.push('<span style="color:#ff4444">'+path+'['+i+']: removed');
+        else if (i >= b.length) diffs.push('<span style="color:var(--no)">'+path+'['+i+']: removed');
         else diffs = diffs.concat(deepDiff(a[i], b[i], path+'['+i+']'));
       }
       return diffs;
@@ -102,7 +97,7 @@ export function init(lang) {
     if (typeof a === 'object') {
       var keys = Object.keys(a).concat(Object.keys(b).filter(function(k){ return !(k in a); }));
       keys.forEach(function(k){
-        if (!(k in b)) diffs.push('<span style="color:#ff4444">'+path+'.'+k+': removed');
+        if (!(k in b)) diffs.push('<span style="color:var(--no)">'+path+'.'+k+': removed');
         else if (!(k in a)) diffs.push('<span style="color:var(--success)">'+path+'.'+k+': <span style="color:var(--success)">+ added</span>');
         else diffs = diffs.concat(deepDiff(a[k], b[k], path+'.'+k));
       });

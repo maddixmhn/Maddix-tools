@@ -9,26 +9,26 @@ export default function render(lang) {
       #real-terminal-root .rt-toolbar { display:flex;align-items:center;gap:8px;padding:6px 12px;background:#1a1b26;border:1px solid #2a2b3e;border-radius:8px 8px 0 0;flex-wrap:wrap }
       #real-terminal-root .rt-status { display:flex;align-items:center;gap:6px;font-size:12px;font-family:monospace }
       #real-terminal-root .rt-dot { width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0 }
-      #real-terminal-root .rt-dot.online { background:#00ff41;box-shadow:0 0 6px #00ff4180 }
+      #real-terminal-root .rt-dot.online { background:var(--ok);box-shadow:0 0 6px #00ff4180 }
       #real-terminal-root .rt-dot.offline { background:#ff3333;box-shadow:0 0 6px #ff333380 }
       #real-terminal-root .rt-dot.reconnecting { background:#ffd700;box-shadow:0 0 6px #ffd70080;animation:rt-pulse 1.5s infinite }
       @keyframes rt-pulse { 0%,to{opacity:1} 50%{opacity:.4} }
-      #real-terminal-root .rt-toolbar select { background:#0f0f1a;color:#c0caf5;border:1px solid #2a2b3e;padding:4px 8px;border-radius:4px;font-family:monospace;font-size:12px;cursor:pointer;outline:none }
+      #real-terminal-root .rt-toolbar select { background:#0f0f1a;color:var(--ink);border:1px solid #2a2b3e;padding:4px 8px;border-radius:4px;font-family:monospace;font-size:12px;cursor:pointer;outline:none }
       #real-terminal-root .rt-toolbar select:focus { border-color:#7aa2f7 }
-      #real-terminal-root .rt-toolbar button { background:#0f0f1a;color:#c0caf5;border:1px solid #2a2b3e;padding:4px 10px;border-radius:4px;cursor:pointer;font-family:monospace;font-size:12px;transition:all .15s;white-space:nowrap }
+      #real-terminal-root .rt-toolbar button { background:#0f0f1a;color:var(--ink);border:1px solid #2a2b3e;padding:4px 10px;border-radius:4px;cursor:pointer;font-family:monospace;font-size:12px;transition:all .15s;white-space:nowrap }
       #real-terminal-root .rt-toolbar button:hover { background:#2a2b3e;border-color:#3a3b4e }
       #real-terminal-root .rt-toolbar button.danger:hover { border-color:#ff3333;color:#ff3333 }
       #real-terminal-root .rt-container { border:1px solid #2a2b3e;border-top:none;border-radius:0 0 8px 8px;overflow:hidden;background:#0a0a0f;position:relative }
       #real-terminal-root #xterm-container { height:400px;padding:4px }
       #real-terminal-root #xterm-container .xterm { height:100% }
       #real-terminal-root #xterm-container .xterm-viewport { scrollbar-width:thin;scrollbar-color:#2a2b3e transparent }
-      #real-terminal-root .rt-fallback { display:none;height:400px;background:#0a0a0f;padding:12px;font-family:'Courier New',Courier,monospace;font-size:13px;line-height:1.5;overflow-y:auto;white-space:pre-wrap;word-break:break-all;color:#00ff41 }
-      #real-terminal-root .rt-fallback textarea { width:100%;min-height:60px;background:#111;color:#00ff41;border:1px solid #1a3a1a;border-radius:4px;padding:8px;font-family:monospace;font-size:13px;outline:none;resize:vertical }
-      #real-terminal-root .rt-fallback textarea:focus { border-color:#00ff41 }
+      #real-terminal-root .rt-fallback { display:none;height:400px;background:#0a0a0f;padding:12px;font-family:'Courier New',Courier,monospace;font-size:13px;line-height:1.5;overflow-y:auto;white-space:pre-wrap;word-break:break-all;color:var(--ok) }
+      #real-terminal-root .rt-fallback textarea { width:100%;min-height:60px;background:#111;color:var(--ok);border:1px solid #1a3a1a;border-radius:4px;padding:8px;font-family:monospace;font-size:13px;outline:none;resize:vertical }
+      #real-terminal-root .rt-fallback textarea:focus { border-color:var(--ok) }
       #real-terminal-root .rt-fallback-input-row { display:flex;gap:8px;margin-top:8px }
-      #real-terminal-root .rt-fallback-input-row input { flex:1;background:#111;color:#00ff41;border:1px solid #1a3a1a;border-radius:4px;padding:6px 8px;font-family:monospace;font-size:13px;outline:none }
-      #real-terminal-root .rt-fallback-input-row input:focus { border-color:#00ff41 }
-      #real-terminal-root .rt-fallback-input-row button { background:#1a3a1a;color:#00ff41;border:1px solid #00ff41;border-radius:4px;padding:6px 12px;cursor:pointer;font-family:monospace;font-size:12px }
+      #real-terminal-root .rt-fallback-input-row input { flex:1;background:#111;color:var(--ok);border:1px solid #1a3a1a;border-radius:4px;padding:6px 8px;font-family:monospace;font-size:13px;outline:none }
+      #real-terminal-root .rt-fallback-input-row input:focus { border-color:var(--ok) }
+      #real-terminal-root .rt-fallback-input-row button { background:#1a3a1a;color:var(--ok);border:1px solid var(--ok);border-radius:4px;padding:6px 12px;cursor:pointer;font-family:monospace;font-size:12px }
       #real-terminal-root .rt-banner { display:none;padding:8px 12px;background:#1a1b26;border:1px solid #2a2b3e;border-top:none;font-size:11px;font-family:monospace;color:#ffd700 }
       #real-terminal-root .rt-fullscreen { position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:99999;background:#0a0a0f;border:none;border-radius:0 }
       #real-terminal-root .rt-fullscreen .rt-toolbar { border-radius:0 }
@@ -39,7 +39,7 @@ export default function render(lang) {
     <div class="rt-toolbar">
       <div class="rt-status">
         <span class="rt-dot offline" id="rt-statusDot"></span>
-        <span id="rt-statusText" style="color:#c0caf5">${t('قطع', 'Disconnected')}</span>
+        <span id="rt-statusText" style="color:var(--ink)">${t('قطع', 'Disconnected')}</span>
       </div>
       <select id="rt-shellSelector" title="${t('نوع شل', 'Shell type')}">
         <option value="auto">${t('تشخیص خودکار', 'Auto detect')}</option>
@@ -65,7 +65,7 @@ export default function render(lang) {
       <div class="rt-fallback" id="rt-fallback">
         <div id="rt-fallback-output" style="height:300px;overflow-y:auto;padding:4px 0"></div>
         <div class="rt-fallback-input-row">
-          <span style="color:#00ff41;font-family:monospace;font-size:13px;user-select:none;line-height:32px">$</span>
+          <span style="color:var(--ok);font-family:monospace;font-size:13px;user-select:none;line-height:32px">$</span>
           <input id="rt-fallback-input" type="text" spellcheck="false" autocomplete="off" dir="ltr" placeholder="${t('دستور را تایپ کنید...', 'Type a command...')}" />
           <button id="rt-fallback-send">${t('ارسال', 'Send')}</button>
         </div>
@@ -218,7 +218,7 @@ export function init(lang) {
           if (terminal && !useFallback) {
             terminal.writeln('\x1b[33m[Process exited with code ' + msg.code + ']\x1b[0m');
           } else if (useFallback) {
-            logToFallback('[Process exited with code ' + msg.code + ']', '#ffd700');
+            logToFallback('[Process exited with code ' + msg.code + ']', 'var(--warn)');
           }
           break;
         case 'shell':
@@ -279,7 +279,7 @@ export function init(lang) {
       terminal = null;
       fitAddon = null;
     }
-    logToFallback(t('⚠️ حالت متنی - xterm.js در دسترس نیست', '⚠️ Text mode - xterm.js unavailable'), '#ffd700');
+    logToFallback(t('⚠️ حالت متنی - xterm.js در دسترس نیست', '⚠️ Text mode - xterm.js unavailable'), 'var(--warn)');
     logToFallback(t('دستورات به صورت خط به خط ارسال می‌شوند.', 'Commands are sent line by line.'), '#888');
   }
 
@@ -363,7 +363,7 @@ export function init(lang) {
   function loadXtermCDN(callback) {
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = 'https://cdn.jsdelivr.net/npm/xterm/css/xterm.min.css';
+    css.href = 'https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.min.css';
     document.head.appendChild(css);
 
     let loaded = 0;
@@ -387,19 +387,19 @@ export function init(lang) {
     }
 
     const script1 = document.createElement('script');
-    script1.src = 'https://cdn.jsdelivr.net/npm/xterm/lib/xterm.min.js';
+    script1.src = 'https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.min.js';
     script1.onload = onLoad;
     script1.onerror = onError;
     document.head.appendChild(script1);
 
     const script2 = document.createElement('script');
-    script2.src = 'https://cdn.jsdelivr.net/npm/xterm-addon-fit/lib/xterm-addon-fit.min.js';
+    script2.src = 'https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.min.js';
     script2.onload = onLoad;
     script2.onerror = onError;
     document.head.appendChild(script2);
 
     const script3 = document.createElement('script');
-    script3.src = 'https://cdn.jsdelivr.net/npm/xterm-addon-web-links/lib/xterm-addon-web-links.min.js';
+    script3.src = 'https://cdn.jsdelivr.net/npm/xterm-addon-web-links@0.9.0/lib/xterm-addon-web-links.min.js';
     script3.onload = onLoad;
     script3.onerror = onError;
     document.head.appendChild(script3);

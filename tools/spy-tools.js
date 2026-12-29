@@ -13,8 +13,8 @@ export default function(lang) {
         '<span style="font-size:1.5rem;flex-shrink:0">'+emojis[i]+'</span>'+
         '<div>'+
           '<h3 style="margin:0;font-size:.9375rem;font-weight:600">'+names[i]+'</h3>'+
-          '<p style="margin:4px 0 8px;font-size:.8125rem;color:var(--muted-foreground)">'+descs[i]+'</p>'+
-          '<code class="jn-click-copy" style="display:block;padding:6px 10px;background:var(--muted);border-radius:6px;font-size:.75rem;cursor:pointer">'+cmds[i]+' <span style="font-size:.7rem;opacity:.6">'+'📋'+'</span></code>'+
+          '<p style="margin:4px 0 8px;font-size:.92rem;color:var(--muted-foreground)">'+descs[i]+'</p>'+
+          '<code class="jn-click-copy" style="display:block;padding:6px 10px;background:var(--muted);border-radius:6px;font-size:.86rem;cursor:pointer">'+cmds[i]+' <span style="font-size:.86rem;opacity:.6">'+'📋'+'</span></code>'+
         '</div>'+
       '</div>'+
     '</div>';
@@ -31,7 +31,7 @@ export default function(lang) {
       '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">'+cards+'</div>'+
       '<div style="margin-top:24px;padding:16px;background:var(--muted);border-radius:var(--radius)">'+
         '<h3 style="margin:0 0 8px;font-size:1rem">'+(isFa?'نكته قانوني':'Legal Notice')+'</h3>'+
-        '<p style="margin:0;font-size:.8125rem;color:var(--muted-foreground);line-height:1.6">'+
+        '<p style="margin:0;font-size:.92rem;color:var(--muted-foreground);line-height:1.6">'+
           (isFa?'اين ابزارها فقط براي تست نفوذ مجاز و آموزش امنيت سايبري قابل استفاده هستند.':'These tools are for authorized penetration testing and cybersecurity education only.')+
         '</p>'+
       '</div>'+

@@ -13,15 +13,15 @@ export default function(lang) {
       '<button data-cipher="vigenere">Vigenère</button>'+
     '</div>'+
     '<div style="margin-bottom:12px">'+
-      '<label style="font-size:.8125rem;font-weight:500;display:block;margin-bottom:4px">'+(f?'متن':'Text')+'</label>'+
+      '<label style="font-size:.92rem;font-weight:500;display:block;margin-bottom:4px">'+(f?'متن':'Text')+'</label>'+
       '<textarea id="cipher-input" rows="4" placeholder="'+(f?'متن را وارد کنید...':'Enter text...')+'" style="width:100%;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none;resize:vertical;font-family:monospace;direction:ltr">Hello World</textarea>'+
     '</div>'+
     '<div id="cipher-key-group" style="margin-bottom:12px;display:none">'+
-      '<label style="font-size:.8125rem;font-weight:500;display:block;margin-bottom:4px">'+(f?'کلید':'Key')+'</label>'+
+      '<label style="font-size:.92rem;font-weight:500;display:block;margin-bottom:4px">'+(f?'کلید':'Key')+'</label>'+
       '<input id="cipher-key" type="text" placeholder="KEY" value="KEY" style="width:200px;padding:8px 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none;font-family:monospace;direction:ltr">'+
     '</div>'+
     '<div style="margin-bottom:12px">'+
-      '<label style="font-size:.8125rem;font-weight:500;display:block;margin-bottom:4px">'+(f?'Shift (Caesar)':'Shift (Caesar)')+'</label>'+
+      '<label style="font-size:.92rem;font-weight:500;display:block;margin-bottom:4px">'+(f?'Shift (Caesar)':'Shift (Caesar)')+'</label>'+
       '<input id="cipher-shift" type="range" min="1" max="25" value="3" style="width:200px"> <span id="cipher-shift-val" style="font-size:.875rem;font-weight:600">3</span>'+
     '</div>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">'+
@@ -29,7 +29,7 @@ export default function(lang) {
       '<button id="cipher-decode">'+(f?'رمزگشایی':'Decrypt')+'</button>'+
       '<button id="cipher-clear" style="background:transparent;color:var(--muted-foreground)">'+(f?'پاک کردن':'Clear')+'</button>'+
     '</div>'+
-    '<div style="margin-bottom:8px;font-size:.8125rem;font-weight:500">'+(f?'نتیجه':'Result')+'</div>'+
+    '<div style="margin-bottom:8px;font-size:.92rem;font-weight:500">'+(f?'نتیجه':'Result')+'</div>'+
     '<div id="cipher-output" style="padding:14px;background:var(--muted);border-radius:var(--radius);font-family:monospace;font-size:.875rem;line-height:1.5;word-break:break-all;min-height:40px"></div>'+
   '</div>';
 }

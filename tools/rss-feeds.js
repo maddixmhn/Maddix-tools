@@ -123,40 +123,40 @@ export function init(lang) {
           const m = item.title.match(/^([a-zA-Z]+)/);
           if (m) {
             const tc = getTagColor(m[1]);
-            tagsHtml += `<span style="display:inline-block;padding:1px 8px;border-radius:4px;background:${tc}22;color:${tc};font-size:.75rem;font-weight:600;margin-right:4px">${m[1]}</span>`;
+            tagsHtml += `<span style="display:inline-block;padding:1px 8px;border-radius:4px;background:${tc}22;color:${tc};font-size:.86rem;font-weight:600;margin-right:4px">${m[1]}</span>`;
           }
         }
         if (source === 'cisco' && item.content) {
           const sm = item.content.match(/(\s{2,})([a-zA-Z]+)/);
           if (sm) {
             const sc = getSeverityColor(sm[2].trim());
-            tagsHtml += `<span style="display:inline-block;padding:1px 8px;border-radius:4px;background:${sc}22;color:${sc};font-size:.75rem;font-weight:600;margin-right:4px">${sm[2].trim()}</span>`;
+            tagsHtml += `<span style="display:inline-block;padding:1px 8px;border-radius:4px;background:${sc}22;color:${sc};font-size:.86rem;font-weight:600;margin-right:4px">${sm[2].trim()}</span>`;
           }
           const cm = item.content.match(/CVE-(\d{4})-(\d{4,5})/);
           if (cm) {
-            tagsHtml += `<span style="display:inline-block;padding:1px 8px;border-radius:4px;background:#2f54eb22;color:#2f54eb;font-size:.75rem;margin-right:4px">${cm[0]}</span>`;
+            tagsHtml += `<span style="display:inline-block;padding:1px 8px;border-radius:4px;background:#2f54eb22;color:#2f54eb;font-size:.86rem;margin-right:4px">${cm[0]}</span>`;
           }
         }
         if ((source === 'cxbugs' || source === 'cxexploit') && item.content) {
           const rm = item.content.match(/Risk:\s*(\w+)/);
           if (rm) {
             const sc = getSeverityColor(rm[1]);
-            tagsHtml += `<span style="display:inline-block;padding:1px 8px;border-radius:4px;background:${sc}22;color:${sc};font-size:.75rem;font-weight:600;margin-right:4px">${rm[1]}</span>`;
+            tagsHtml += `<span style="display:inline-block;padding:1px 8px;border-radius:4px;background:${sc}22;color:${sc};font-size:.86rem;font-weight:600;margin-right:4px">${rm[1]}</span>`;
           }
         }
         if (item.author && source !== 'exploitdb' && source !== 'cisco') {
-          tagsHtml += `<span style="display:inline-block;padding:1px 8px;border-radius:4px;background:#2f54eb22;color:#2f54eb;font-size:.75rem;margin-right:4px">${escapeHtml(item.author)}</span>`;
+          tagsHtml += `<span style="display:inline-block;padding:1px 8px;border-radius:4px;background:#2f54eb22;color:#2f54eb;font-size:.86rem;margin-right:4px">${escapeHtml(item.author)}</span>`;
         }
         if (item.pubDate) {
           const d = item.pubDate.slice(item.pubDate.indexOf('20'), item.pubDate.lastIndexOf('0') - 8);
           if (d && d.length > 6) {
-            tagsHtml += `<span style="display:inline-block;padding:1px 8px;border-radius:4px;background:#6661;color:var(--muted-foreground);font-size:.75rem;margin-right:4px">${escapeHtml(d)}</span>`;
+            tagsHtml += `<span style="display:inline-block;padding:1px 8px;border-radius:4px;background:#6661;color:var(--muted-foreground);font-size:.86rem;margin-right:4px">${escapeHtml(d)}</span>`;
           }
         }
-        const desc = item.description || item.title || '';
+        const desc = new DOMParser().parseFromString(item.description || item.title || '', 'text/html').body.textContent;
         const link = item.link || '#';
         html += `<div style="padding:10px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;gap:8px">
-          <a href="${link}" target="_blank" rel="noopener" style="flex:1;min-width:200px;color:var(--foreground);text-decoration:none">${escapeHtml(desc)}</a>
+          <a href="${/^https?:/i.test(link) ? escapeHtml(link) : '#'}" target="_blank" rel="noopener" style="flex:1;min-width:200px;color:var(--foreground);text-decoration:none">${escapeHtml(desc)}</a>
           <div style="display:flex;gap:4px;flex-wrap:wrap">${tagsHtml}</div>
         </div>`;
       });
@@ -216,7 +216,7 @@ export function init(lang) {
           <strong style="font-size:.875rem">${isFa ? 'منابع' : 'References'}</strong>
           <ul style="margin:8px 0 0;padding-left:20px">`;
         data.references.forEach(ref => {
-          html += `<li style="font-size:.8125rem;margin-bottom:4px"><a href="${escapeHtml(ref)}" target="_blank" rel="noopener">${escapeHtml(ref)}</a></li>`;
+          html += `<li style="font-size:.92rem;margin-bottom:4px"><a href="${escapeHtml(ref)}" target="_blank" rel="noopener">${escapeHtml(ref)}</a></li>`;
         });
         html += '</ul></div>';
       }

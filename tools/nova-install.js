@@ -88,8 +88,8 @@ export default function render(lang) {
     <div class="panel">
       <h3 class="section-title">${t('راهنمای اتصال', 'Connection Guide')}</h3>
       <div class="stack">
-        <div class="panel" style="background:var(--bg-3)"><strong>VLESS</strong><pre id="ni-vless-config" class="out" style="margin-top:8px;font-size:.82rem;user-select:all;cursor:pointer">-</pre></div>
-        <div class="panel" style="background:var(--bg-3)"><strong>Trojan</strong><pre id="ni-trojan-config" class="out" style="margin-top:8px;font-size:.82rem;user-select:all;cursor:pointer">-</pre></div>
+        <div class="panel" style="background:var(--bg-3)"><strong>VLESS</strong><pre id="ni-vless-config" class="out" style="margin-top:8px;font-size:.92rem;user-select:all;cursor:pointer">-</pre></div>
+        <div class="panel" style="background:var(--bg-3)"><strong>Trojan</strong><pre id="ni-trojan-config" class="out" style="margin-top:8px;font-size:.92rem;user-select:all;cursor:pointer">-</pre></div>
         <p class="subtle">${t('از کانفیگ در v2rayNG, Nekoray, V2RayBox استفاده کنید', 'Use in v2rayNG, Nekoray, V2RayBox')}</p>
       </div>
       <div style="margin-top:16px;text-align:center">

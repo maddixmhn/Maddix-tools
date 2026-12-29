@@ -3,13 +3,13 @@ export default function(lang) {
   return '<div style="padding:16px">'+
     '<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">'+
       '<span style="font-size:2rem">🌐</span>'+
-      '<div><h2 style="margin:0;font-size:1.25rem;font-weight:600">'+(f,'ماشین حساب Subnet','Subnet Calculator')+'</h2>'+
-      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f,'محاسبه CIDR، ماسک، رنج آی‌پی، برادکست و تعداد میزبان','Calculate CIDR, netmask, IP range, broadcast, and host count')+'</p></div>'+
+      '<div><h2 style="margin:0;font-size:1.25rem;font-weight:600">'+(f?'ماشین حساب Subnet':'Subnet Calculator')+'</h2>'+
+      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f?'محاسبه CIDR، ماسک، رنج آی‌پی، برادکست و تعداد میزبان':'Calculate CIDR, netmask, IP range, broadcast, and host count')+'</p></div>'+
     '</div>'+
     '<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">'+
       '<input id="subnet-input" type="text" value="192.168.1.0/24" placeholder="192.168.1.0/24" style="flex:1;min-width:200px;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none;font-family:monospace">'+
-      '<select id="subnet-quick" style="padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;outline:none;cursor:pointer">'+
-        '<option value="">'+(f,'انتخاب سریع','Quick select')+'</option>'+
+      '<select id="subnet-quick" style="padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;outline:none;cursor:pointer">'+
+        '<option value="">'+(f?'انتخاب سریع':'Quick select')+'</option>'+
         '<option value="10.0.0.0/8">10.0.0.0/8 (Class A)</option>'+
         '<option value="172.16.0.0/12">172.16.0.0/12 (Class B)</option>'+
         '<option value="192.168.0.0/16">192.168.0.0/16 (Class C)</option>'+
@@ -18,8 +18,8 @@ export default function(lang) {
         '<option value="192.168.1.0/30">192.168.1.0/30</option>'+
       '</select>'+
     '</div>'+
-    '<div id="subnet-results" style="padding:16px;background:var(--muted);border-radius:var(--radius);font-size:.8125rem;line-height:1.8"></div>'+
-    '<div style="margin-top:12px;display:grid;grid-template-columns:repeat(9,1fr);gap:2px;border-radius:6px;overflow:hidden" id="subnet-bits"></div>'+
+    '<div id="subnet-results" style="padding:16px;background:var(--muted);border-radius:var(--radius);font-size:.92rem;line-height:1.8"></div>'+
+    '<div style="margin-top:12px;display:grid;grid-template-columns:repeat(8,1fr);gap:2px;border-radius:6px;overflow:hidden" id="subnet-bits"></div>'+
   '</div>';
 }
 export function init(lang) {
@@ -65,23 +65,23 @@ export function init(lang) {
     var networkFormatted=networkBits.slice(0,8)+'.'+networkBits.slice(8,16)+'.'+networkBits.slice(16,24)+'.'+networkBits.slice(24,32);
     results.innerHTML=''+
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
-        '<div><span style="color:var(--muted-foreground)">'+(f,'شبکه','Network')+':</span> <strong>'+netIp+'/'+cidr+'</strong></div>'+
-        '<div><span style="color:var(--muted-foreground)">'+(f,'کلاس','Class')+':</span> <strong>'+classType+'</strong></div>'+
-        '<div><span style="color:var(--muted-foreground)">'+(f,'ماسک','Netmask')+':</span> <strong>'+maskIp+'</strong></div>'+
-        '<div><span style="color:var(--muted-foreground)">'+(f,'وایلدکارد','Wildcard')+':</span> <strong>'+wildcardIp+'</strong></div>'+
-        '<div><span style="color:var(--muted-foreground)">'+(f,'برادکست','Broadcast')+':</span> <strong>'+broadcastIp+'</strong></div>'+
-        '<div><span style="color:var(--muted-foreground)">'+(f,'خصوصی؟','Private?')+':</span> <strong>'+((isPrivate?(f,'بله','Yes'):(f,'خیر','No')))+'</strong></div>'+
-        '<div><span style="color:var(--muted-foreground)">'+(f,'اولین میزبان','First Host')+':</span> <strong>'+firstIp+'</strong></div>'+
-        '<div><span style="color:var(--muted-foreground)">'+(f,'آخرین میزبان','Last Host')+':</span> <strong>'+lastIp+'</strong></div>'+
-        '<div><span style="color:var(--muted-foreground)">'+(f,'تعداد میزبان','Total Hosts')+':</span> <strong style="color:var(--success)">'+hosts.toLocaleString()+'</strong></div>'+
-        '<div><span style="color:var(--muted-foreground)">'+(f,'آی‌پی باینری','IP Binary')+':</span> <span style="font-family:monospace;font-size:.6875rem">'+binFormatted+'</span></div>'+
+        '<div><span style="color:var(--muted-foreground)">'+(f?'شبکه':'Network')+':</span> <strong>'+netIp+'/'+cidr+'</strong></div>'+
+        '<div><span style="color:var(--muted-foreground)">'+(f?'کلاس':'Class')+':</span> <strong>'+classType+'</strong></div>'+
+        '<div><span style="color:var(--muted-foreground)">'+(f?'ماسک':'Netmask')+':</span> <strong>'+maskIp+'</strong></div>'+
+        '<div><span style="color:var(--muted-foreground)">'+(f?'وایلدکارد':'Wildcard')+':</span> <strong>'+wildcardIp+'</strong></div>'+
+        '<div><span style="color:var(--muted-foreground)">'+(f?'برادکست':'Broadcast')+':</span> <strong>'+broadcastIp+'</strong></div>'+
+        '<div><span style="color:var(--muted-foreground)">'+(f?'خصوصی؟':'Private?')+':</span> <strong>'+((isPrivate?(f?'بله':'Yes'):(f?'خیر':'No')))+'</strong></div>'+
+        '<div><span style="color:var(--muted-foreground)">'+(f?'اولین میزبان':'First Host')+':</span> <strong>'+firstIp+'</strong></div>'+
+        '<div><span style="color:var(--muted-foreground)">'+(f?'آخرین میزبان':'Last Host')+':</span> <strong>'+lastIp+'</strong></div>'+
+        '<div><span style="color:var(--muted-foreground)">'+(f?'تعداد میزبان':'Total Hosts')+':</span> <strong style="color:var(--success)">'+hosts.toLocaleString()+'</strong></div>'+
+        '<div><span style="color:var(--muted-foreground)">'+(f?'آی‌پی باینری':'IP Binary')+':</span> <span style="font-family:monospace;font-size:.8rem">'+binFormatted+'</span></div>'+
       '</div>';
     // Binary visualization
     var bHtml='';
     for(var i=0;i<32;i++){
       var isNet=i<cidr;
       var bit=networkBits[i];
-      bHtml+='<div style="text-align:center;padding:6px 2px;font-family:monospace;font-size:.6875rem;background:'+(isNet?'var(--action)':'var(--muted)')+';color:'+(isNet?'#fff':'var(--foreground)')+';'+(i%8===7?'':'')+'">'+bit+'<div style="font-size:.5625rem;opacity:.6;margin-top:2px">'+(32-i)+'</div></div>';
+      bHtml+='<div style="text-align:center;padding:6px 2px;font-family:monospace;font-size:.8rem;background:'+(isNet?'var(--action)':'var(--muted)')+';color:'+(isNet?'#fff':'var(--foreground)')+';'+(i%8===7?'':'')+'">'+bit+'<div style="font-size:.5625rem;opacity:.6;margin-top:2px">'+(32-i)+'</div></div>';
     }
     bits.innerHTML=bHtml;
   }

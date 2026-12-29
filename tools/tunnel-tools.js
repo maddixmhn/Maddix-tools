@@ -457,49 +457,49 @@ export default function render(lang) {
 <style>
 #tt-root { font-family: system-ui,-apple-system,sans-serif; }
 .tt-table-wrap { overflow-x:auto; margin-bottom:24px; border-radius:12px; border:1px solid var(--line,#e2e8f0); background:var(--card,#fff); }
-.tt-table { width:100%; border-collapse:collapse; font-size:.8125rem; white-space:nowrap; }
+.tt-table { width:100%; border-collapse:collapse; font-size:.92rem; white-space:nowrap; }
 .tt-table th { background:var(--muted,#f1f5f9); padding:10px 12px; text-align:start; font-weight:600; border-bottom:2px solid var(--line,#e2e8f0); }
 .tt-table td { padding:8px 12px; border-bottom:1px solid var(--line,#e2e8f0); }
 .tt-table tr:last-child td { border-bottom:none; }
 .tt-table tr:hover td { background:var(--accent-bg,#eef2ff); }
-.tt-tool-link { cursor:pointer; color:var(--accent,#6366f1); font-weight:600; text-decoration:none; }
+.tt-tool-link { cursor:pointer; color:var(--ink); font-weight:600; text-decoration:none; }
 .tt-tool-link:hover { text-decoration:underline; }
 .tt-controls { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:20px; align-items:center; }
 .tt-search { flex:1; min-width:200px; padding:10px 14px; border-radius:8px; border:1px solid var(--input,#d1d5db); background:var(--card,#fff); color:inherit; font-size:.9rem; outline:none; }
 .tt-search:focus { border-color:var(--accent,#6366f1); }
 .tt-tabs { display:flex; flex-wrap:wrap; gap:6px; }
-.tt-tab { padding:6px 14px; border-radius:6px; border:1px solid var(--line,#e2e8f0); background:var(--card,#fff); cursor:pointer; font-size:.8125rem; transition:all .15s; }
+.tt-tab { padding:6px 14px; border-radius:6px; border:1px solid var(--line,#e2e8f0); background:var(--card,#fff); cursor:pointer; font-size:.92rem; transition:all .15s; }
 .tt-tab:hover { border-color:var(--accent,#6366f1); }
-.tt-tab.active { background:var(--accent,#6366f1); color:#fff; border-color:var(--accent,#6366f1); }
+.tt-tab.active { background:var(--accent,#6366f1); color:var(--paper); border-color:var(--accent,#6366f1); }
 .tt-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(380px,1fr)); gap:16px; margin-bottom:20px; }
 .tt-card { border:1px solid var(--line,#e2e8f0); border-radius:12px; background:var(--card,#fff); overflow:hidden; transition:box-shadow .2s; }
 .tt-card:hover { box-shadow:0 4px 16px rgba(0,0,0,.08); }
 .tt-card-header { padding:14px 16px 8px; }
 .tt-card-title-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px; }
 .tt-card-name { font-weight:700; font-size:1rem; }
-.tt-badge { font-size:.7rem; padding:2px 8px; border-radius:999px; font-weight:600; }
+.tt-badge { font-size:.86rem; padding:2px 8px; border-radius:999px; font-weight:600; }
 .tt-badge.freemium { background:#fef9c3; color:#854d0e; }
 .tt-badge.free { background:#dcfce7; color:#166534; }
 .tt-badge.opensource { background:#e0f2fe; color:#075985; }
 .tt-badge.freepremium { background:#f3e8ff; color:#6b21a8; }
-.tt-card-desc { font-size:.8125rem; color:var(--muted-foreground,#64748b); margin:0; line-height:1.4; }
+.tt-card-desc { font-size:.92rem; color:var(--muted-foreground,#64748b); margin:0; line-height:1.4; }
 .tt-card-section { padding:6px 16px; }
-.tt-section-label { font-size:.7rem; text-transform:uppercase; font-weight:600; letter-spacing:.04em; color:var(--muted-foreground,#94a3b8); margin-bottom:4px; }
+.tt-section-label { font-size:.86rem; text-transform:uppercase; font-weight:600; letter-spacing:.04em; color:var(--muted-foreground,#94a3b8); margin-bottom:4px; }
 .tt-cmd-row { display:flex; align-items:center; gap:6px; margin-bottom:4px; }
-.tt-cmd { flex:1; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.775rem; padding:4px 8px; background:var(--muted,#f1f5f9); border-radius:4px; overflow-x:auto; white-space:nowrap; cursor:pointer; user-select:all; border:1px solid transparent; }
+.tt-cmd { flex:1; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.86rem; padding:4px 8px; background:var(--muted,#f1f5f9); border-radius:4px; overflow-x:auto; white-space:nowrap; cursor:pointer; user-select:all; border:1px solid transparent; }
 .tt-cmd:hover { border-color:var(--accent,#6366f1); }
-.tt-copy-btn { font-size:.7rem; padding:2px 8px; border-radius:4px; border:1px solid var(--line,#e2e8f0); background:var(--card,#fff); cursor:pointer; white-space:nowrap; flex-shrink:0; }
-.tt-copy-btn:hover { background:var(--accent,#6366f1); color:#fff; }
+.tt-copy-btn { font-size:.86rem; padding:2px 8px; border-radius:4px; border:1px solid var(--line,#e2e8f0); background:var(--card,#fff); cursor:pointer; white-space:nowrap; flex-shrink:0; }
+.tt-copy-btn:hover { background:var(--accent,#6366f1); color:var(--paper); }
 .tt-options-row { display:flex; gap:6px; align-items:flex-start; padding-bottom:12px; flex-wrap:wrap; }
-.tt-options-text { font-size:.775rem; color:var(--muted-foreground,#64748b); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.tt-options-text { font-size:.86rem; color:var(--muted-foreground,#64748b); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
 .tt-use-case-box { border:1px solid var(--line,#e2e8f0); border-radius:12px; padding:16px; margin-bottom:20px; background:var(--card,#fff); display:none; }
 .tt-use-case-box.active { display:block; }
 .tt-use-case-box p { margin:0 0 12px; font-size:.875rem; }
 .tt-use-case-tools { display:flex; flex-wrap:wrap; gap:6px; }
-.tt-use-case-tag { padding:4px 12px; border-radius:6px; background:var(--muted,#f1f5f9); font-size:.8rem; cursor:pointer; border:1px solid transparent; }
+.tt-use-case-tag { padding:4px 12px; border-radius:6px; background:var(--muted,#f1f5f9); font-size:.92rem; cursor:pointer; border:1px solid transparent; }
 .tt-use-case-tag:hover { border-color:var(--accent,#6366f1); }
 .tt-hidden { display:none !important; }
-.tt-footer { font-size:.75rem; color:var(--muted-foreground,#94a3b8); text-align:center; padding:16px 0 0; }
+.tt-footer { font-size:.86rem; color:var(--muted-foreground,#94a3b8); text-align:center; padding:16px 0 0; }
 </style>
 
 <div class="tt-table-wrap">

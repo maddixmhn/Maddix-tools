@@ -97,13 +97,13 @@ export default function(lang) {
     '</div>'+
     '<div style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap">'+
       '<input id="port-filter" type="text" placeholder="'+(f?'جستجوی پورت یا نام...':'Search port or name...')+'" style="flex:1;min-width:200px;padding:8px 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none">'+
-      '<select id="port-cat-filter" style="padding:8px 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;outline:none">'+
+      '<select id="port-cat-filter" style="padding:8px 12px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;outline:none">'+
         '<option value="">'+(f?'همه دسته‌ها':'All categories')+'</option>'+
         catKeys.map(function(c){ return '<option value="'+c+'">'+c+'</option>'; }).join('')+
       '</select>'+
     '</div>'+
     '<div id="port-table" style="width:100%;overflow-x:auto">'+
-      '<table style="width:100%;border-collapse:collapse;font-size:.8125rem">'+
+      '<table style="width:100%;border-collapse:collapse;font-size:.92rem">'+
         '<thead><tr>'+
           '<th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--border);color:var(--muted-foreground)">'+(f?'پورت':'Port')+'</th>'+
           '<th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--border);color:var(--muted-foreground)">'+(f?'نام':'Name')+'</th>'+
@@ -113,12 +113,12 @@ export default function(lang) {
           ports.map(function(p){ return '<tr data-port="'+p.p+'" data-cat="'+p.cat+'">'+
             '<td style="padding:6px 10px;border-bottom:1px solid var(--border);font-weight:600;font-family:monospace">'+p.p+'</td>'+
             '<td style="padding:6px 10px;border-bottom:1px solid var(--border)">'+p.n+'</td>'+
-            '<td style="padding:6px 10px;border-bottom:1px solid var(--border)"><span style="padding:1px 8px;border-radius:4px;font-size:.6875rem;background:var(--muted);color:var(--muted-foreground)">'+p.proto+'</span></td>'+
+            '<td style="padding:6px 10px;border-bottom:1px solid var(--border)"><span style="padding:1px 8px;border-radius:4px;font-size:.8rem;background:var(--muted);color:var(--muted-foreground)">'+p.proto+'</span></td>'+
             '<td style="padding:6px 10px;border-bottom:1px solid var(--border);color:var(--muted-foreground)">'+p.cat+'</td>'+
           '</tr>'; }).join('')+
         '</tbody></table>'+
     '</div>'+
-    '<div style="margin-top:12px;padding:8px;background:var(--muted);border-radius:var(--radius);font-size:.75rem;color:var(--muted-foreground);text-align:center">'+(f?'تعداد پورت‌ها: ':'Total ports: ')+ports.length+'</div>'+
+    '<div style="margin-top:12px;padding:8px;background:var(--muted);border-radius:var(--radius);font-size:.86rem;color:var(--muted-foreground);text-align:center">'+(f?'تعداد پورت‌ها: ':'Total ports: ')+ports.length+'</div>'+
   '</div>';
 }
 export function init(lang) {

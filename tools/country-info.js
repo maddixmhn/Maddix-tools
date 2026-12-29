@@ -3,13 +3,13 @@ export default function(lang) {
   return '<div style="padding:16px">'+
     '<div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">'+
       '<span style="font-size:2rem">🌏</span>'+
-      '<div><h2 style="margin:0;font-size:1.25rem;font-weight:600">'+(f,'اطلاعات کشورها','Country Info')+'</h2>'+
-      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f,'اطلاعات کشورها: پایتخت، کد تلفن، واحد پول، زبان، پرچم','Country info: capital, dial code, currency, language, flag')+'</p></div>'+
+      '<div><h2 style="margin:0;font-size:1.25rem;font-weight:600">'+(f?'اطلاعات کشورها':'Country Info')+'</h2>'+
+      '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f?'اطلاعات کشورها: پایتخت، کد تلفن، واحد پول، زبان، پرچم':'Country info: capital, dial code, currency, language, flag')+'</p></div>'+
     '</div>'+
     '<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">'+
-      '<input id="ci-search" type="text" placeholder="'+(f,'جستجوی کشور...','Search country...')+'" style="flex:1;min-width:180px;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none">'+
-      '<select id="ci-continent" style="padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;outline:none;cursor:pointer">'+
-        '<option value="">'+(f,'همه قاره‌ها','All continents')+'</option>'+
+      '<input id="ci-search" type="text" placeholder="'+(f?'جستجوی کشور...':'Search country...')+'" style="flex:1;min-width:180px;padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none">'+
+      '<select id="ci-continent" style="padding:10px 14px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;outline:none;cursor:pointer">'+
+        '<option value="">'+(f?'همه قاره‌ها':'All continents')+'</option>'+
         '<option value="Asia">Asia</option><option value="Africa">Africa</option><option value="Europe">Europe</option>'+
         '<option value="North America">N. America</option><option value="South America">S. America</option><option value="Oceania">Oceania</option>'+
       '</select>'+
@@ -68,17 +68,17 @@ export function init(lang) {
       if(c&&co.cont!==c)return;
       html+='<div style="padding:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)">'+
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">'+
-          '<div><span style="font-size:1.5rem">'+co.flag+'</span> <strong style="font-size:.95rem">'+co.name+'</strong> <span style="font-size:.6875rem;color:var(--muted-foreground)">('+co.code+')</span></div>'+
+          '<div><span style="font-size:1.5rem">'+co.flag+'</span> <strong style="font-size:.95rem">'+co.name+'</strong> <span style="font-size:.8rem;color:var(--muted-foreground)">('+co.code+')</span></div>'+
         '</div>'+
-        '<div style="font-size:.75rem;line-height:1.7">'+
-          '<div><span style="color:var(--muted-foreground)">'+(f,'پایتخت','Capital')+':</span> '+co.capital+'</div>'+
-          '<div><span style="color:var(--muted-foreground)">'+(f,'کد تلفن','Dial')+':</span> '+co.dial+'</div>'+
-          '<div><span style="color:var(--muted-foreground)">'+(f,'واحد پول','Currency')+':</span> '+co.currency+'</div>'+
-          '<div><span style="color:var(--muted-foreground)">'+(f,'زبان','Language')+':</span> '+co.lang+'</div>'+
-          '<div><span style="color:var(--muted-foreground)">'+(f,'قاره','Continent')+':</span> '+co.cont+'</div>'+
+        '<div style="font-size:.86rem;line-height:1.7">'+
+          '<div><span style="color:var(--muted-foreground)">'+(f?'پایتخت':'Capital')+':</span> '+co.capital+'</div>'+
+          '<div><span style="color:var(--muted-foreground)">'+(f?'کد تلفن':'Dial')+':</span> '+co.dial+'</div>'+
+          '<div><span style="color:var(--muted-foreground)">'+(f?'واحد پول':'Currency')+':</span> '+co.currency+'</div>'+
+          '<div><span style="color:var(--muted-foreground)">'+(f?'زبان':'Language')+':</span> '+co.lang+'</div>'+
+          '<div><span style="color:var(--muted-foreground)">'+(f?'قاره':'Continent')+':</span> '+co.cont+'</div>'+
         '</div></div>';
     });
-    grid.innerHTML=html||'<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--muted-foreground)">'+(f,'کشوری یافت نشد','No countries found')+'</div>';
+    grid.innerHTML=html||'<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--muted-foreground)">'+(f?'کشوری یافت نشد':'No countries found')+'</div>';
   }
   search.addEventListener('input',render);
   cont.addEventListener('change',render);

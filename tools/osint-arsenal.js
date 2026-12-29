@@ -107,30 +107,30 @@ export default function(lang) {
   '</div>';
 
   html += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:20px">' +
-    '<div class="jn-card" style="padding:12px;text-align:center"><div style="font-size:1.4rem">🛠️</div><div style="font-size:1.15rem;font-weight:700">753+</div><div style="font-size:.75rem;color:var(--muted-foreground)">' + (f ? 'ابزار' : 'Tools') + '</div></div>' +
-    '<div class="jn-card" style="padding:12px;text-align:center"><div style="font-size:1.4rem">📂</div><div style="font-size:1.15rem;font-weight:700">50</div><div style="font-size:.75rem;color:var(--muted-foreground)">' + (f ? 'دستهبندی' : 'Categories') + '</div></div>' +
-    '<div class="jn-card" style="padding:12px;text-align:center"><div style="font-size:1.4rem">💻</div><div style="font-size:1.15rem;font-weight:700">167+</div><div style="font-size:.75rem;color:var(--muted-foreground)">' + (f ? 'ابزار CLI' : 'CLI tools') + '</div></div>' +
-    '<div class="jn-card" style="padding:12px;text-align:center"><div style="font-size:1.4rem">🤖</div><div style="font-size:1.15rem;font-weight:700">25+</div><div style="font-size:.75rem;color:var(--muted-foreground)">' + (f ? 'ابزار AI' : 'AI tools') + '</div></div>' +
-    '<div class="jn-card" style="padding:12px;text-align:center"><div style="font-size:1.4rem">🌐</div><div style="font-size:1.15rem;font-weight:700">461+</div><div style="font-size:.75rem;color:var(--muted-foreground)">' + (f ? 'پلتفرم آنلاین' : 'Online platforms') + '</div></div>' +
+    '<div class="jn-card" style="padding:12px;text-align:center"><div style="font-size:1.4rem">🛠️</div><div style="font-size:1.15rem;font-weight:700">753+</div><div style="font-size:.86rem;color:var(--muted-foreground)">' + (f ? 'ابزار' : 'Tools') + '</div></div>' +
+    '<div class="jn-card" style="padding:12px;text-align:center"><div style="font-size:1.4rem">📂</div><div style="font-size:1.15rem;font-weight:700">50</div><div style="font-size:.86rem;color:var(--muted-foreground)">' + (f ? 'دستهبندی' : 'Categories') + '</div></div>' +
+    '<div class="jn-card" style="padding:12px;text-align:center"><div style="font-size:1.4rem">💻</div><div style="font-size:1.15rem;font-weight:700">167+</div><div style="font-size:.86rem;color:var(--muted-foreground)">' + (f ? 'ابزار CLI' : 'CLI tools') + '</div></div>' +
+    '<div class="jn-card" style="padding:12px;text-align:center"><div style="font-size:1.4rem">🤖</div><div style="font-size:1.15rem;font-weight:700">25+</div><div style="font-size:.86rem;color:var(--muted-foreground)">' + (f ? 'ابزار AI' : 'AI tools') + '</div></div>' +
+    '<div class="jn-card" style="padding:12px;text-align:center"><div style="font-size:1.4rem">🌐</div><div style="font-size:1.15rem;font-weight:700">461+</div><div style="font-size:.86rem;color:var(--muted-foreground)">' + (f ? 'پلتفرم آنلاین' : 'Online platforms') + '</div></div>' +
   '</div>';
 
   html += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">' + repoLink + '</div>';
 
   html += '<h3 style="font-size:1rem;font-weight:600;margin:0 0 12px">' + (f ? '⚙️ نصب سریع' : '⚙️ Quick install') + '</h3>';
   html += '<div style="margin-bottom:8px;padding:12px;background:var(--muted);border-radius:var(--radius)">' +
-    '<div style="font-size:.8125rem;font-weight:600;margin-bottom:8px">' + (f ? 'همه ابزارها در یک فرمان' : 'Everything in one command') + '</div>' +
-    '<code class="jn-click-copy" style="display:block;padding:8px 12px;background:var(--card);border-radius:6px;font-size:.78rem;cursor:pointer;white-space:pre-wrap">git clone ' + REPO + ' && cd awesome-osint-arsenal && sudo bash install.sh</code>' +
+    '<div style="font-size:.92rem;font-weight:600;margin-bottom:8px">' + (f ? 'همه ابزارها در یک فرمان' : 'Everything in one command') + '</div>' +
+    '<code class="jn-click-copy" style="display:block;padding:8px 12px;background:var(--card);border-radius:6px;font-size:.86rem;cursor:pointer;white-space:pre-wrap">git clone ' + REPO + ' && cd awesome-osint-arsenal && sudo bash install.sh</code>' +
   '</div>';
   html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-bottom:8px">';
   installScripts.forEach(s => {
     html += '<div class="jn-card" style="padding:12px">' +
-      '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span>' + s.icon + '</span><code style="font-weight:600;font-size:.8125rem">' + s.file + '</code></div>' +
-      '<div style="font-size:.75rem;color:var(--muted-foreground);margin-bottom:8px;line-height:1.5">' + (f ? s.useFa : s.use) + '</div>' +
-      '<code class="jn-click-copy" style="display:block;padding:6px 10px;background:var(--muted);border-radius:6px;font-size:.72rem;cursor:pointer">sudo bash ' + s.file + '</code>' +
+      '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span>' + s.icon + '</span><code style="font-weight:600;font-size:.92rem">' + s.file + '</code></div>' +
+      '<div style="font-size:.86rem;color:var(--muted-foreground);margin-bottom:8px;line-height:1.5">' + (f ? s.useFa : s.use) + '</div>' +
+      '<code class="jn-click-copy" style="display:block;padding:6px 10px;background:var(--muted);border-radius:6px;font-size:.86rem;cursor:pointer">sudo bash ' + s.file + '</code>' +
     '</div>';
   });
   html += '</div>';
-  html += '<div style="margin-bottom:20px;padding:10px 12px;background:var(--muted);border-radius:var(--radius);font-size:.75rem;color:var(--muted-foreground)">' +
+  html += '<div style="margin-bottom:20px;padding:10px 12px;background:var(--muted);border-radius:var(--radius);font-size:.86rem;color:var(--muted-foreground)">' +
     (f ? 'بازه نصب: بهترین روی Kali / Debian / Ubuntu / Parrot / Mint / Pop!_OS — پشتیبانی جزئی روی Arch / Fedora — زیرمجموعه روی Termux (بدون sudo).' : 'Primary: Kali / Debian / Ubuntu / Parrot / Mint / Pop!_OS — partial on Arch / Fedora — Termux subset (no sudo).') +
   '</div>';
 
@@ -138,8 +138,8 @@ export default function(lang) {
   html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-bottom:20px">';
   categoryGroups.forEach(g => {
     html += '<div class="jn-card" style="padding:14px">' +
-      '<div style="font-size:.8125rem;font-weight:600;margin-bottom:8px;color:var(--action)">' + (f ? g.groupFa : g.group) + '</div>' +
-      g.cats.map(c => '<div style="font-size:.78rem;padding:3px 0;color:var(--muted-foreground)">• ' + esc(c) + '</div>').join('') +
+      '<div style="font-size:.92rem;font-weight:600;margin-bottom:8px;color:var(--action)">' + (f ? g.groupFa : g.group) + '</div>' +
+      g.cats.map(c => '<div style="font-size:.86rem;padding:3px 0;color:var(--muted-foreground)">• ' + esc(c) + '</div>').join('') +
     '</div>';
   });
   html += '</div>';
@@ -152,9 +152,9 @@ export default function(lang) {
     t.items.forEach(it => {
       const link = /^(https?:\/\/|pip install|go install|apt install|git clone|gem install|npm install)/.test(it.c) ? it.c : 'https://' + it.c;
       html += '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
-        '<span style="font-weight:600;font-size:.8rem;min-width:130px">' + it.n + '</span>' +
-        '<span style="flex:1;font-size:.75rem;color:var(--muted-foreground);min-width:160px">' + (f ? it.dFa : it.d) + '</span>' +
-        '<a href="' + link + '" target="_blank" rel="noopener" style="font-size:.72rem;color:var(--action);text-decoration:none;border:1px solid var(--border);border-radius:6px;padding:3px 8px;white-space:nowrap">' + (f ? 'باز کردن' : 'Open') + '</a>' +
+        '<span style="font-weight:600;font-size:.92rem;min-width:130px">' + it.n + '</span>' +
+        '<span style="flex:1;font-size:.86rem;color:var(--muted-foreground);min-width:160px">' + (f ? it.dFa : it.d) + '</span>' +
+        '<a href="' + link + '" target="_blank" rel="noopener" style="font-size:.86rem;color:var(--action);text-decoration:none;border:1px solid var(--border);border-radius:6px;padding:3px 8px;white-space:nowrap">' + (f ? 'باز کردن' : 'Open') + '</a>' +
       '</div>';
     });
     html += '</div></div>';
@@ -162,7 +162,7 @@ export default function(lang) {
 
   html += '<div style="margin-top:8px;padding:14px;background:var(--muted);border-radius:var(--radius)">' +
     '<h4 style="margin:0 0 8px;font-size:.9375rem">' + (f ? '⚠️ نکته قانونی' : '⚠️ Legal notice') + '</h4>' +
-    '<p style="margin:0;font-size:.78rem;color:var(--muted-foreground);line-height:1.6">' +
+    '<p style="margin:0;font-size:.86rem;color:var(--muted-foreground);line-height:1.6">' +
       (f ? 'این مخزن فقط برای تحقیقات امنیتی آموزشی و مجاز است. قبل از تست هر سیستمی که مال شما نیست، اجازه کتبی بگیرید.' : 'This repository is for educational and authorized security research only. Always obtain written permission before testing systems you do not own.') +
     '</p>' +
   '</div>';

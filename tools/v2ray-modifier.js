@@ -84,7 +84,7 @@ export function init(lang) {
     el.textContent = text;
     el.style.display = 'block';
     el.style.background = type === 'success' ? 'var(--success)' : type === 'error' ? 'var(--danger)' : 'var(--warning)';
-    el.style.color = '#fff';
+    el.style.color = 'var(--paper)';
     setTimeout(() => { el.style.display = 'none'; }, 4000);
   }
 

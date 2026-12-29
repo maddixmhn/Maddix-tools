@@ -7,22 +7,22 @@ export default function(lang) {
       '<p style="margin:4px 0 0;color:var(--muted-foreground);font-size:.875rem">'+(f?'دستکاری و تبدیل متن':'Manipulate & convert text')+'</p></div>'+
     '</div>'+
     '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">'+
-      '<button class="ta" data-a="upper" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.75rem">UPPER</button>'+
-      '<button class="ta" data-a="lower" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.75rem">lower</button>'+
-      '<button class="ta" data-a="cap" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.75rem">Capitalize</button>'+
-      '<button class="ta" data-a="camel" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.75rem">camelCase</button>'+
-      '<button class="ta" data-a="snake" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.75rem">snake_case</button>'+
-      '<button class="ta" data-a="kebab" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.75rem">kebab-case</button>'+
-      '<button class="ta" data-a="rev" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.75rem">Reverse</button>'+
-      '<button class="ta" data-a="stats" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.75rem">📊 Stats</button>'+
-      '<button class="ta" data-a="sort" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.75rem">↕ Sort</button>'+
-      '<button class="ta" data-a="dedup" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.75rem">⊘ Dedup</button>'+
-      '<button class="ta" data-a="trim" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.75rem">✂ Trim</button>'+
+      '<button class="ta" data-a="upper" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.86rem">UPPER</button>'+
+      '<button class="ta" data-a="lower" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.86rem">lower</button>'+
+      '<button class="ta" data-a="cap" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.86rem">Capitalize</button>'+
+      '<button class="ta" data-a="camel" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.86rem">camelCase</button>'+
+      '<button class="ta" data-a="snake" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.86rem">snake_case</button>'+
+      '<button class="ta" data-a="kebab" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.86rem">kebab-case</button>'+
+      '<button class="ta" data-a="rev" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.86rem">Reverse</button>'+
+      '<button class="ta" data-a="stats" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.86rem">📊 Stats</button>'+
+      '<button class="ta" data-a="sort" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.86rem">↕ Sort</button>'+
+      '<button class="ta" data-a="dedup" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.86rem">⊘ Dedup</button>'+
+      '<button class="ta" data-a="trim" style="padding:5px 10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);cursor:pointer;font-size:.86rem">✂ Trim</button>'+
     '</div>'+
     '<textarea id="ti" rows="6" placeholder="'+(f?'متن را وارد کنید':'Enter text')+'" style="width:100%;padding:10px;border:1px solid var(--input);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.875rem;outline:none;resize:vertical;font-family:monospace;margin-bottom:12px;direction:ltr"></textarea>'+
     '<div style="display:flex;gap:8px;margin-bottom:12px">'+
-      '<button id="tcopy" style="padding:8px 16px;border:none;border-radius:var(--radius);background:var(--action);color:#fff;font-size:.8125rem;cursor:pointer">📋 '+(f?'کپی':'Copy')+'</button>'+
-      '<button id="tclear" style="padding:8px 16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.8125rem;cursor:pointer">🗑 '+(f?'پاک':'Clear')+'</button>'+
+      '<button id="tcopy" style="padding:8px 16px;border:none;border-radius:var(--radius);background:var(--action);color:var(--paper);font-size:.92rem;cursor:pointer">📋 '+(f?'کپی':'Copy')+'</button>'+
+      '<button id="tclear" style="padding:8px 16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--foreground);font-size:.92rem;cursor:pointer">🗑 '+(f?'پاک':'Clear')+'</button>'+
     '</div>'+
     '<textarea id="to" rows="6" placeholder="'+(f?'خروجی':'Output')+'" readonly style="width:100%;padding:10px;border:1px solid var(--input);border-radius:var(--radius);background:var(--muted);color:var(--foreground);font-size:.875rem;outline:none;resize:vertical;font-family:monospace;direction:ltr"></textarea>'+
   '</div>';
@@ -50,8 +50,8 @@ export function init(lang) {
           var c = t.length;
           var w = t.trim() ? t.trim().split(/\s+/).length : 0;
           var ne = l.filter(function(x){return x.trim();}).length;
-          var b = new TextEncoder().encode(t).length;
-          out.value = 'Chars: '+c+'\nWords: '+w+'\nLines: '+l.length+'\nNon-empty: '+ne+'\nBytes: '+b;
+          var bytes = new TextEncoder().encode(t).length;
+          out.value = 'Chars: '+c+'\nWords: '+w+'\nLines: '+l.length+'\nNon-empty: '+ne+'\nBytes: '+bytes;
           break;
         }
         case 'sort': out.value = t.split('\n').sort(function(a,b){return a.localeCompare(b);}).join('\n'); break;

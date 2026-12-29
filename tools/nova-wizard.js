@@ -19,32 +19,32 @@ export default function(lang) {
         '</p>'+
       '</div>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:12px">'+
-        ['🔑 '+(f?'احراز هویت OAuth':'OAuth authentication'),'☁️ '+(f?'استقرار خودکار روی Worker':'Auto-deploy to Workers'),'🔌 '+(f?'بدون نیاز به API Token':'No API token needed'),'🖥️ '+(f?'رابط گرافیکی دسکتاپ':'Desktop GUI'),'⚡ '+(f?'یک کلیک':'One-click deploy'),'🔒 '+(f?'امن و خصوصی':'Secure & private')].map(function(s){ return '<div style="padding:12px;background:var(--bg-card,#1a1a2e);border:1px solid var(--border,#333);border-radius:8px;font-size:.8125rem;color:var(--text,#ccc)">'+s+'</div>'; }).join('')+
+        ['🔑 '+(f?'احراز هویت OAuth':'OAuth authentication'),'☁️ '+(f?'استقرار خودکار روی Worker':'Auto-deploy to Workers'),'🔌 '+(f?'بدون نیاز به API Token':'No API token needed'),'🖥️ '+(f?'رابط گرافیکی دسکتاپ':'Desktop GUI'),'⚡ '+(f?'یک کلیک':'One-click deploy'),'🔒 '+(f?'امن و خصوصی':'Secure & private')].map(function(s){ return '<div style="padding:12px;background:var(--bg-card,#1a1a2e);border:1px solid var(--border,#333);border-radius:8px;font-size:.92rem;color:var(--text,#ccc)">'+s+'</div>'; }).join('')+
       '</div>'+
       '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
-        '<a href="https://github.com/IRNova/Nova-Wizard" target="_blank" rel="noopener" style="padding:10px 20px;border:none;border-radius:8px;background:#333;color:#fff;text-decoration:none;font-size:.8125rem;display:inline-flex;align-items:center;gap:6px"><span style="font-size:1.1rem">🐙</span> GitHub</a>'+
-        '<a href="https://github.com/IRNova/Nova-Wizard/releases" target="_blank" rel="noopener" style="padding:10px 20px;border:none;border-radius:8px;background:var(--primary,#00c8ff);color:#000;text-decoration:none;font-size:.8125rem;font-weight:600;display:inline-flex;align-items:center;gap:6px">⬇ '+(f?'دانلود':'Download')+'</a>'+
+        '<a href="https://github.com/IRNova/Nova-Wizard" target="_blank" rel="noopener" style="padding:10px 20px;border:none;border-radius:8px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:.92rem;display:inline-flex;align-items:center;gap:6px"><span style="font-size:1.1rem">🐙</span> GitHub</a>'+
+        '<a href="https://github.com/IRNova/Nova-Wizard/releases" target="_blank" rel="noopener" style="padding:10px 20px;border:none;border-radius:8px;background:var(--primary,#00c8ff);color:var(--paper);text-decoration:none;font-size:.92rem;font-weight:600;display:inline-flex;align-items:center;gap:6px">⬇ '+(f?'دانلود':'Download')+'</a>'+
       '</div>'+
     '</div>'+
     '<div class="nwtab-content" data-nwtab="install" style="display:none">'+
       '<div style="background:var(--bg-card,#1a1a2e);border:1px solid var(--border,#333);border-radius:8px;padding:16px;margin-bottom:12px">'+
         '<h3 style="margin:0 0 12px;font-size:1rem;color:var(--text,#eee)">'+(f?'نصب و راه‌اندازی':'Installation & Setup')+'</h3>'+
         '<div style="background:rgba(0,0,0,.3);border-radius:6px;padding:12px;margin-bottom:12px">'+
-          '<div style="font-weight:600;font-size:.8125rem;color:var(--primary,#00c8ff);margin-bottom:6px">'+(f?'پیش‌نیازها':'Prerequisites')+'</div>'+
-          '<ul style="margin:0;padding-left:16px;line-height:1.8;font-size:.8125rem;color:var(--text-dim,#aaa)">'+
+          '<div style="font-weight:600;font-size:.92rem;color:var(--primary,#00c8ff);margin-bottom:6px">'+(f?'پیش‌نیازها':'Prerequisites')+'</div>'+
+          '<ul style="margin:0;padding-left:16px;line-height:1.8;font-size:.92rem;color:var(--text-dim,#aaa)">'+
             '<li>'+(f?'حساب Cloudflare (رایگان)':'Cloudflare account (free)')+'</li>'+
             '<li>'+(f?'ویندوز ۱۰/۱۱ یا لینوکس (Ubuntu/Debian)':'Windows 10/11 or Linux (Ubuntu/Debian)')+'</li>'+
             '<li>'+(f?'.NET Runtime 8.0 (نصب خودکار در صورت نیاز)':'.NET Runtime 8.0 (auto-installed if needed)')+'</li>'+
           '</ul>'+
         '</div>'+
         '<div style="background:rgba(0,0,0,.3);border-radius:6px;padding:12px;margin-bottom:12px">'+
-          '<div style="font-weight:600;font-size:.8125rem;color:var(--primary,#00c8ff);margin-bottom:6px">Windows</div>'+
-          '<div style="font-size:.8125rem;color:var(--text,#ccc);margin-bottom:6px">'+(f?'آخرین نسخه را از بخش Releases دانلود کنید:':'Download the latest version from Releases:')+'</div>'+
-          '<a href="https://github.com/IRNova/Nova-Wizard/releases" target="_blank" rel="noopener" style="padding:8px 16px;border:none;border-radius:6px;background:var(--primary,#00c8ff);color:#000;text-decoration:none;font-size:.8125rem;font-weight:600;display:inline-block">⬇ Nova-Wizard.exe</a>'+
+          '<div style="font-weight:600;font-size:.92rem;color:var(--primary,#00c8ff);margin-bottom:6px">Windows</div>'+
+          '<div style="font-size:.92rem;color:var(--text,#ccc);margin-bottom:6px">'+(f?'آخرین نسخه را از بخش Releases دانلود کنید:':'Download the latest version from Releases:')+'</div>'+
+          '<a href="https://github.com/IRNova/Nova-Wizard/releases" target="_blank" rel="noopener" style="padding:8px 16px;border:none;border-radius:6px;background:var(--primary,#00c8ff);color:var(--paper);text-decoration:none;font-size:.92rem;font-weight:600;display:inline-block">⬇ Nova-Wizard.exe</a>'+
         '</div>'+
         '<div style="background:rgba(0,0,0,.3);border-radius:6px;padding:12px">'+
-          '<div style="font-weight:600;font-size:.8125rem;color:var(--primary,#00c8ff);margin-bottom:6px">Linux</div>'+
-          '<div style="background:rgba(0,0,0,.3);border-radius:6px;padding:10px;font-family:monospace;font-size:.8125rem;color:var(--primary,#00c8ff);word-break:break-all">wget https://github.com/IRNova/Nova-Wizard/releases/latest/download/Nova-Wizard-linux-x64.tar.gz<br>tar -xzf Nova-Wizard-linux-x64.tar.gz<br>./Nova-Wizard</div>'+
+          '<div style="font-weight:600;font-size:.92rem;color:var(--primary,#00c8ff);margin-bottom:6px">Linux</div>'+
+          '<div style="background:rgba(0,0,0,.3);border-radius:6px;padding:10px;font-family:monospace;font-size:.92rem;color:var(--primary,#00c8ff);word-break:break-all">wget https://github.com/IRNova/Nova-Wizard/releases/latest/download/Nova-Wizard-linux-x64.tar.gz<br>tar -xzf Nova-Wizard-linux-x64.tar.gz<br>./Nova-Wizard</div>'+
         '</div>'+
       '</div>'+
     '</div>'+
@@ -68,8 +68,8 @@ export default function(lang) {
               'Copy the link and add it to your client (v2rayNG, Sing-box, ...)',
               'Your proxy is live! Enjoy the free internet 🎉',
             ];
-            var n = '<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--primary,#00c8ff);color:#000;font-size:.8125rem;font-weight:700;margin-right:10px;flex-shrink:0">'+(i+1)+'</span>';
-            return '<div style="display:flex;align-items:center;gap:4px;margin-bottom:10px;padding:10px 14px;background:rgba(0,200,255,.03);border-radius:6px">'+n+'<span style="font-size:.875rem;color:var(--text,#ccc)">'+steps[i]+'</span></div>';
+            var n = '<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--primary,#00c8ff);color:var(--paper);font-size:.92rem;font-weight:700;margin-right:10px;flex-shrink:0">'+(i+1)+'</span>';
+            return '<div style="display:flex;align-items:center;gap:4px;margin-bottom:10px;padding:10px 14px;background:var(--p2);border-radius:6px">'+n+'<span style="font-size:.875rem;color:var(--text,#ccc)">'+steps[i]+'</span></div>';
           }).join('')+
         '</div>'+
       '</div>'+

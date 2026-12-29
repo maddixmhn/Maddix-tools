@@ -36,7 +36,7 @@ export default function render(lang) {
   </div>
   <hr style="border:none;border-top:1px solid var(--line);margin:8px 0">
   <label class="label">${t.history}</label>
-  <div class="out" id="uuidHistory" style="font-size:.82rem"><span class="faded">${t.empty}</span></div>
+  <div class="out" id="uuidHistory" style="font-size:.92rem"><span class="faded">${t.empty}</span></div>
 </div>`;
 }
 
