@@ -38,6 +38,7 @@ export const GROUPS = {
   ]
 };
 export const TOOLS = [
+  { id: 'maddix-suite', cat: 'system', en: ["Maddix Suite","Check and maintain your Linux or Windows computer locally"], fa: ["مجموعهٔ مدیکس","بررسی و نگهداری رایانهٔ لینوکسی یا ویندوزی روی خود دستگاه"] },
   { id: 'arsenal', cat: 'arsenal', en: ["Arsenal","The world's open security tools, with GitHub links, live stars and clone commands"], fa: ["زرادخانه","ابزارهای امنیتی متن‌باز دنیا، با لینک گیت‌هاب، ستاره و دستور کلون"] },
   { id: 'tool-builder', cat: 'arsenal', en: ["Tool Builder","Write a new security tool from the browser and watch it run"], fa: ["ابزارساز","یک ابزار امنیتی تازه را در مرورگر بنویس و اجرایش را ببین"] },
   { id: 'reverse-shell', cat: 'red-team', en: ["Reverse Shell","One-liner reverse shell payloads for multiple languages"], fa: ["شل معکوس","پیلودهای یک خطی شل معکوس"] },
