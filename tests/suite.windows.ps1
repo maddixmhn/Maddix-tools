@@ -6,7 +6,7 @@ $scriptFile = Join-Path $dir 'check.ps1'
 try {
     $source = [IO.File]::ReadAllText((Join-Path $PSScriptRoot '../suite/maddix.ps1'))
     # Replace registry roots even if a mock is accidentally removed.
-    $source = $source.Replace('HKLM:', 'MockOnly:').Replace('exit 0','return').Replace('exit 1','return')
+    $source = $source.Replace('HKLM:', 'MockOnly:').Replace('exit 0',"throw 'stopped'").Replace('exit 1',"throw 'stopped'")
     [IO.File]::WriteAllText($scriptFile,$source,[Text.UTF8Encoding]::new($true))
     $data = @{}
     $rules = @{}
@@ -27,10 +27,12 @@ try {
     function Get-NetTCPConnection { @() }
     function New-NetFirewallRule($Name,$DisplayName,$Direction,$Protocol,$LocalPort,$Action) { $rules[$Name]=$Action }
     function Remove-NetFirewallRule($Name) { $rules.Remove($Name) }
+    # Leaving from inside a function must end the whole script, here as in real use.
+    function Stops([scriptblock]$run) { try { & $run } catch { if ("$_" -ne 'stopped') { throw }; return }; throw 'Went on after refusal or preview' }
     $answer='no'
-    & $scriptFile harden
+    Stops { & $scriptFile harden }
     $answer='yes'
-    & $scriptFile '--dry-run' harden
+    Stops { & $scriptFile '--dry-run' harden }
     if ($data.Count) { throw 'Preview or refusal wrote state' }
     foreach ($before in @($null,91)) {
         if ($null -ne $before) { $data.NoDriveTypeAutoRun=$before }
