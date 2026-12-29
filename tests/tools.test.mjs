@@ -43,6 +43,11 @@ test('geo asks the second service when the first is over its limit', async () =>
   assert.deepEqual(await geo('1.1.1.1'), { ip: '1.1.1.1', country: 'Australia', countryCode: 'AU', city: null, isp: 'CLOUDFLARENET', asn: 'AS13335', coords: '-33.4, 143.2', timezone: 'Australia/Sydney' });
 });
 
+test('geo leaves out a position the second service does not know', async () => {
+  globalThis.fetch = async (url) => (String(url).includes('ipwho.is') ? new Response('', { status: 429 }) : Response.json({ ip: '1.1.1.1', asn: 13335, latitude: 'nil', longitude: 'nil' }));
+  assert.equal((await geo('1.1.1.1')).coords, null);
+});
+
 test('whois accepts a pasted link and explains missing registries', async () => {
   answer({ ldhName: 'EXAMPLE.COM', status: ['active'], events: [{ eventAction: 'registration', eventDate: '1995-08-14' }], entities: [{ roles: ['registrar'], vcardArray: ['vcard', [['fn', {}, 'text', 'IANA']]] }], nameservers: [{ ldhName: 'A.NS' }] });
   const text = await whois(' https://www.Example.com/page ');
