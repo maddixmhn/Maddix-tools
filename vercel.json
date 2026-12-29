@@ -1,9 +1,4 @@
 {
   "version": 2,
-  "projects": [
-    {
-      "src": "maddix-tools-web",
-      "use": "@vercel/next"
-    }
-  ]
+  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
 }
