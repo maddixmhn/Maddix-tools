@@ -1,3 +1,4 @@
+import { cdnRanges } from '../lib/net.js';
 const PROVIDER_RANGES = {
   akamai: ['23.0.0.0/12','23.32.0.0/11','23.40.0.0/14','23.48.0.0/14','23.52.0.0/14','23.56.0.0/13','23.64.0.0/14','23.72.0.0/13','23.80.0.0/12','23.192.0.0/11','23.224.0.0/13','23.248.0.0/14','23.252.0.0/14','23.192.0.0/11'],
   google: ['8.8.8.0/24','8.8.4.0/24','8.34.0.0/15','8.35.0.0/16','23.236.0.0/14','23.251.0.0/16','34.0.0.0/15','34.2.0.0/15','34.3.0.0/16','34.4.0.0/14','34.8.0.0/13','34.16.0.0/12','34.32.0.0/11','34.64.0.0/10','34.128.0.0/10','35.128.0.0/12','35.184.0.0/13','35.192.0.0/14','35.196.0.0/15','35.200.0.0/13','35.208.0.0/12','35.224.0.0/12','35.240.0.0/13'],
@@ -31,12 +32,6 @@ function generateIPsFromCIDRs(cidrs, count) {
   return [...ips];
 }
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
-
-const FETCH_SOURCES = {
-  cloudflare: 'https://www.cloudflare.com/ips-v4/',
-  gcore: 'https://raw.githubusercontent.com/seramo/cdn-ip-ranges/main/gcore.json',
-  fastly: 'https://raw.githubusercontent.com/seramo/cdn-ip-ranges/main/fastly.json'
-};
 
 const PROVIDERS = [
   { id: 'cloudflare', label: 'Cloudflare', remote: true },
@@ -148,21 +143,6 @@ export function init(lang) {
     return `<span class="status ${ok?'good':'bad'}">${ok ? t('فعال','Online') : t('غیرفعال','Offline')}</span>`;
   }
 
-  async function fetchRemoteCIDRs(providerId) {
-    const url = FETCH_SOURCES[providerId];
-    if (!url) return [];
-    try {
-      const r = await fetch(url);
-      if (!r.ok) return [];
-      if (providerId === 'cloudflare') {
-        const txt = await r.text();
-        return txt.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
-      }
-      const d = await r.json();
-      return d.ipv4 || d.prefixes || [];
-    } catch { return []; }
-  }
-
   async function getCIDRs() {
     const sel = document.querySelector('input[name="cf-provider"]:checked');
     if (!sel) return [];
@@ -171,7 +151,7 @@ export function init(lang) {
       return document.getElementById('cf-custom-cidrs').value.trim().split('\n').map(l => l.trim()).filter(l => /^(\d{1,3}\.){3}\d{1,3}\/\d{1,2}$/.test(l));
     }
     if (id === 'cloudflare' || id === 'gcore' || id === 'fastly') {
-      return await fetchRemoteCIDRs(id);
+      return cdnRanges(id).catch(() => []);
     }
     return PROVIDER_RANGES[id] || [];
   }

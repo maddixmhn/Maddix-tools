@@ -13,6 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
+      - run: npm test
       - name: Install, build and test
         env: { NEXT_TELEMETRY_DISABLED: "1" }
         run: |

@@ -1,3 +1,4 @@
+import { asnRanges, cdnRanges } from '../lib/net.js';
 const LABELS = {
   fa: {
     title: 'اسکنر جامع آی‌پی', subtitle: 'اسکنر ترکیبی با قابلیت‌های پیشرفته - پشتیبانی از سورس‌های متعدد، آپلود فایل، و خروجی کانفیگ',
@@ -49,20 +50,9 @@ const IRAN_OPERATORS = {
 
 const COMMON_PORTS = [80, 443, 8080, 8443, 2053, 2083, 2087, 2096, 853, 2052, 2082, 2086, 2095];
 
-const CDN_SOURCES = {
-  cloudflare: 'https://www.cloudflare.com/ips-v4/',
-  gcore: 'https://raw.githubusercontent.com/seramo/cdn-ip-ranges/main/gcore.json',
-  fastly: 'https://raw.githubusercontent.com/seramo/cdn-ip-ranges/main/fastly.json',
-};
-
 const CF_CIDRS = ['173.245.48.0/20','103.21.244.0/22','103.22.200.0/22','103.31.4.0/22','141.101.64.0/18','108.162.192.0/18','190.93.240.0/20','188.114.96.0/20','197.234.240.0/22','198.41.128.0/17','162.158.0.0/15','104.16.0.0/13','104.24.0.0/14','172.64.0.0/13','131.0.72.0/22'];
 
-const ASN_URLS = {
-  'AS13335': 'https://ipverse.net/asn-ip/13335/ipv4-aggregated.txt',
-  'AS209242': 'https://ipverse.net/asn-ip/209242/ipv4-aggregated.txt',
-  'AS24429': 'https://ipverse.net/asn-ip/24429/ipv4-aggregated.txt',
-  'AS199524': 'https://ipverse.net/asn-ip/199524/ipv4-aggregated.txt',
-};
+const ASNS = ['AS13335', 'AS209242', 'AS24429', 'AS199524'];
 
 function t(lang, key) {
   const k = key.split('.');
@@ -96,21 +86,9 @@ function numToIP(n) {
   return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');
 }
 
-async function fetchCFRanges() {
-  try {
-    const r = await fetch('https://www.cloudflare.com/ips-v4/');
-    const txt = await r.text();
-    return txt.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
-  } catch { return CF_CIDRS; }
-}
+const fetchCFRanges = () => cdnRanges('cloudflare').catch(() => CF_CIDRS);
 
-async function fetchASNRanges(asn) {
-  try {
-    const r = await fetch(ASN_URLS[asn]);
-    const txt = await r.text();
-    return txt.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#') && l.includes('/'));
-  } catch { return []; }
-}
+const fetchASNRanges = (asn) => asnRanges(asn).catch(() => []);
 
 async function fetchCMList() {
   try {
@@ -150,7 +128,7 @@ export default function render(lang) {
       <div class="stack">
         <div><label class="label"><input type="checkbox" id="src-cf" checked> ${t(lang, 'cfOfficial')}</label></div>
         <div><label class="label" style="font-size:.85rem">${t(lang, 'asn')}</label>
-          ${Object.keys(ASN_URLS).map(a => `<label style="display:inline-flex;align-items:center;gap:4px;margin:2px 6px 2px 0;font-size:.82rem"><input type="checkbox" class="src-asn" value="${a}"> ${a}</label>`).join('')}
+          ${ASNS.map(a => `<label style="display:inline-flex;align-items:center;gap:4px;margin:2px 6px 2px 0;font-size:.82rem"><input type="checkbox" class="src-asn" value="${a}"> ${a}</label>`).join('')}
         </div>
         <div><label class="label"><input type="checkbox" id="src-cm"> ${t(lang, 'cmList')}</label></div>
         <div><label class="label" style="font-size:.85rem">${t(lang, 'operators')}</label>

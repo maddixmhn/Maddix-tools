@@ -1,3 +1,4 @@
+import { cdnRanges, geo } from '../lib/net.js';
 export default function render(lang) {
   const t = (fa, en) => lang === 'fa' ? fa : en;
   const dir = lang === 'fa' ? 'rtl' : 'ltr';
@@ -264,13 +265,7 @@ export function init(lang) {
   const commonPorts=[80,443,8080,8443,2053,2083,2087,2096,853,2052,2082,2086,2095];
   let msIpRunning=false,msIpStop=false,msIpResults=[];
 
-  async function fetchCDNRanges(name) {
-    try {
-      if(name==='cloudflare'){const r=await fetch('https://www.cloudflare.com/ips-v4/');const t=await r.text();return t.split('\n').map(l=>l.trim()).filter(l=>l&&!l.startsWith('#'));}
-      const r=await fetch(`https://raw.githubusercontent.com/seramo/cdn-ip-ranges/main/${name}.json`);
-      const d=await r.json();return(d.ipv4||[]).slice(0,20);
-    }catch{return [];}
-  }
+  const fetchCDNRanges = (name) => cdnRanges(name).then((l) => l.slice(0, 20)).catch(() => []);
 
   async function msIpScan() {
     msIpRunning=true;msIpStop=false;msIpResults=[];
@@ -410,16 +405,10 @@ export function init(lang) {
 
   async function detectISP() {
     try {
-      const r=await fetch('https://ipapi.co/json/',{signal:AbortSignal.timeout(5000)});
-      const d=await r.json();
-      if(d.ip){document.getElementById('ms-cdn-isp').textContent=d.org||d.asn||'ISP';document.getElementById('ms-cdn-ip').textContent=d.ip;}
-    }catch{
-      try{
-        const r=await fetch('https://ip-api.com/json/',{signal:AbortSignal.timeout(4000)});
-        const d=await r.json();
-        if(d.query){document.getElementById('ms-cdn-isp').textContent=d.org||d.isp||'ISP';document.getElementById('ms-cdn-ip').textContent=d.query;}
-      }catch{document.getElementById('ms-cdn-isp').textContent='ISP?';}
-    }
+      const d = await geo();
+      document.getElementById('ms-cdn-isp').textContent = d.isp || d.asn || 'ISP';
+      document.getElementById('ms-cdn-ip').textContent = d.ip;
+    } catch { document.getElementById('ms-cdn-isp').textContent = 'ISP?'; }
   }
 
   function renderCDNCards(){
@@ -660,14 +649,13 @@ export function init(lang) {
     const resDiv=document.getElementById('ms-geo-result');
     resDiv.style.display='';
     try{
-      const r=await fetch(ip?`https://ipapi.co/${ip}/json/`:'https://ipapi.co/json/');
-      const d=await r.json();
-      document.getElementById('ms-geo-ipv4').textContent=d.ip||'-';
-      document.getElementById('ms-geo-country').textContent=`${d.country_name||'-'} (${d.country_code||'-'})`;
-      document.getElementById('ms-geo-city').textContent=d.city||'-';
-      document.getElementById('ms-geo-isp').textContent=d.org||d.isp||'-';
-      document.getElementById('ms-geo-asn').textContent=d.asn||'-';
-      document.getElementById('ms-geo-coords').textContent=d.latitude&&d.longitude?`${d.latitude}, ${d.longitude}`:'-';
+      const d = await geo(ip);
+      document.getElementById('ms-geo-ipv4').textContent = d.ip;
+      document.getElementById('ms-geo-country').textContent = `${d.country || '-'} (${d.countryCode || '-'})`;
+      document.getElementById('ms-geo-city').textContent = d.city || '-';
+      document.getElementById('ms-geo-isp').textContent = d.isp || '-';
+      document.getElementById('ms-geo-asn').textContent = d.asn || '-';
+      document.getElementById('ms-geo-coords').textContent = d.coords || '-';
     }catch{
       document.getElementById('ms-geo-ipv4').textContent='-';
       document.getElementById('ms-geo-country').textContent=t('خطا در دریافت اطلاعات','Fetch error');

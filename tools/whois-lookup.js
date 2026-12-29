@@ -1,3 +1,5 @@
+import { whois } from '../lib/net.js';
+
 export default function(lang) {
   var isFa = lang === 'fa';
   return (
@@ -32,8 +34,7 @@ export function init(lang) {
     var domain = input.value.trim();
     if (!domain) return;
     result.textContent = (isFa?'در حال جستجو...':'Looking up...');
-    fetch('https://api.vercel.pizza/whois?domain='+encodeURIComponent(domain))
-      .then(function(r){ return r.text(); })
+    whois(domain)
       .then(function(data){
         result.textContent = data || (isFa?'نتیجه‌ای یافت نشد':'No results found');
       })

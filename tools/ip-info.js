@@ -1,3 +1,4 @@
+import { esc, geo } from '../lib/net.js';
 const i18n = {
   fa: {
     title: 'اطلاعات آی‌پی',
@@ -63,7 +64,7 @@ function getResultHTML(lang, data) {
 
   let html = '<div class="grid two">';
   for (const [label, value, mono] of rows) {
-    const val = value || `<span style="color:var(--text-3)">${t(lang, 'unknown')}</span>`;
+    const val = value ? esc(value) : `<span style="color:var(--text-3)">${t(lang, 'unknown')}</span>`;
     if (mono) {
       html += `<div><div class="label">${label}</div><div class="out" style="margin-top:0">${val}</div></div>`;
     } else {
@@ -74,53 +75,6 @@ function getResultHTML(lang, data) {
   return html;
 }
 
-function formatGeoData(d) {
-  return {
-    ip: d.query || null,
-    country: d.country || null,
-    city: d.city || null,
-    isp: d.isp || d.org || null,
-    asn: d.as || null,
-    coords: (d.lat != null && d.lon != null) ? `${d.lat}, ${d.lon}` : null,
-    timezone: d.timezone || null,
-  };
-}
-
-async function fetchIPInfo() {
-  try {
-    const r = await fetch('https://ip-api.com/json/');
-    const d = await r.json();
-    if (d.status === 'success' && d.query) {
-      return formatGeoData(d);
-    }
-  } catch (e) {}
-
-  let ip = null;
-  const fallbacks = [
-    'https://api.ipify.org?format=json',
-    'https://api.my-ip.io/ip.json',
-  ];
-  for (const url of fallbacks) {
-    try {
-      const r = await fetch(url);
-      const d = await r.json();
-      ip = d.ip;
-      if (ip) break;
-    } catch (e) {}
-  }
-  if (!ip) throw new Error('Could not determine IP address');
-
-  try {
-    const r = await fetch(`https://ip-api.com/json/${ip}`);
-    const d = await r.json();
-    if (d.status === 'success') {
-      return formatGeoData(d);
-    }
-  } catch (e) {}
-
-  return { ip, country: null, city: null, isp: null, asn: null, coords: null, timezone: null };
-}
-
 let currentLang = 'en';
 
 async function loadIPInfo() {
@@ -128,10 +82,10 @@ async function loadIPInfo() {
   if (!resultDiv) return;
   resultDiv.innerHTML = getLoadingHTML(currentLang);
   try {
-    const data = await fetchIPInfo();
+    const data = await geo();
     resultDiv.innerHTML = getResultHTML(currentLang, data);
   } catch (e) {
-    resultDiv.innerHTML = getErrorHTML(currentLang, e.message);
+    resultDiv.innerHTML = getErrorHTML(currentLang, esc(e.message));
   }
 }
 
