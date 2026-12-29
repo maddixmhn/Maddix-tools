@@ -23,3 +23,33 @@ jobs:
             if node -e 'const t=(require("./package.json").scripts||{}).test||"";process.exit(t&&!/no test specified|watch/.test(t)?0:1)'; then npm test; fi
             echo "::endgroup::"
           done
+  # Maddix Suite changes a system, so it is tried on machines that are thrown away afterwards.
+  suite-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck -s sh -S warning suite/maddix.sh
+      - name: Look, then change and undo
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq openssh-server ufw
+          sudo mkdir -p /run/sshd && sudo systemctl start ssh
+          sudo ufw allow 22/tcp && sudo ufw --force enable
+          before=$(sudo sha256sum /etc/ssh/sshd_config)
+          sudo sh suite/maddix.sh look
+          sudo sh suite/maddix.sh --dry-run harden; [ "$before" = "$(sudo sha256sum /etc/ssh/sshd_config)" ]
+          echo yes | sudo sh suite/maddix.sh harden; sudo sshd -T | grep -qi '^loglevel VERBOSE'
+          echo yes | sudo sh suite/maddix.sh undo; [ "$before" = "$(sudo sha256sum /etc/ssh/sshd_config)" ]
+          for verb in open close; do
+            echo yes | sudo sh suite/maddix.sh firewall $verb 8080; sudo ufw status | grep -q '^8080/tcp'
+            echo yes | sudo sh suite/maddix.sh undo; if sudo ufw status | grep -q '^8080/tcp'; then exit 1; fi
+          done
+          if echo yes | sudo sh suite/maddix.sh firewall close 22; then echo 'closed SSH'; exit 1; fi
+  suite-windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - { shell: powershell, run: ./tests/suite.windows.ps1 }
+      - { shell: pwsh, run: ./tests/suite.windows.ps1 }
+      - { shell: powershell, run: ./suite/maddix.ps1 look }
