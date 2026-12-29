@@ -3,7 +3,8 @@ const https = require('https');
 const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
-const { WebSocketServer } = require('ws');
+let WebSocketServer = null; // without "npm install" the page works, only the terminal does not
+try { ({ WebSocketServer } = require('ws')); } catch { console.log('Terminal is off. Run "npm install" to turn it on.'); }
 
 const PORT = parseInt(process.env.PORT, 10) || 3000;
 const MIME = {
@@ -14,6 +15,7 @@ const MIME = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
 };
 
 const ngrokTunnels = {};
@@ -136,7 +138,11 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
-  let filePath = path.join(__dirname, req.url === '/' ? 'index.html' : req.url);
+  let name = '/';
+  try { name = decodeURIComponent(req.url.split('?')[0]); } catch { /* a broken address gets the page */ }
+  const filePath = path.join(__dirname, name === '/' ? 'index.html' : name);
+  // only files of the page: nothing above this folder, nothing hidden (.git, .env)
+  if (!filePath.startsWith(__dirname + path.sep) || name.split('/').some((x) => x.startsWith('.'))) { res.writeHead(404); res.end(); return; }
   const ext = path.extname(filePath);
   const contentType = MIME[ext] || 'application/octet-stream';
   fs.readFile(filePath, (err, data) => {
@@ -150,7 +156,11 @@ const server = http.createServer((req, res) => {
   });
 });
 
-const wss = new WebSocketServer({ server, path: '/terminal' });
+// The terminal runs commands on this computer. Only this page may open it: another site or another
+// computer is refused. For a tunnel, name its host yourself: TERMINAL_HOST=my-name.ngrok.app
+const HOSTS = new Set([`localhost:${PORT}`, `127.0.0.1:${PORT}`, ...(process.env.TERMINAL_HOST || '').split(',').map((h) => h.trim()).filter(Boolean)]);
+const mayOpen = (req) => { try { return HOSTS.has(req.headers.host) && HOSTS.has(new URL(req.headers.origin).host); } catch { return false; } };
+const wss = WebSocketServer ? new WebSocketServer({ server, path: '/terminal', verifyClient: ({ req }) => mayOpen(req) }) : { on() {} };
 
 wss.on('connection', (ws, req) => {
   let shellProcess = null;
@@ -231,7 +241,7 @@ wss.on('connection', (ws, req) => {
   ws.send(JSON.stringify({ type: 'info', message: 'Send: {"type":"shell","shell":"cmd|powershell|bash|zsh|sh|wsl"}' }));
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, process.env.HOST || '127.0.0.1', () => {
   console.log(`Maddix Tools running at http://localhost:${PORT}`);
   console.log(`WebSocket terminal at ws://localhost:${PORT}/terminal`);
 });
