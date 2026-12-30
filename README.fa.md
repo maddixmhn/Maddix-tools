@@ -34,7 +34,7 @@ node server.js       # http://localhost:3000
 
 ## مجوز
 
-کد خود پروژه [MIT](LICENSE) است. پوشهٔ `sourse/` پروژه‌های دیگران با شرایط خودشان است: [NOTICE.md](NOTICE.md)
+کد خود پروژه [MIT](LICENSE) است. پروژه‌هایی که از آن‌ها یاد گرفتیم در [NOTICE.md](NOTICE.md) آمده‌اند
 
 </div>
 
