@@ -1,11 +1,11 @@
 #!/bin/bash
 # ============================================================================
-# MaddixSuite — https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite — https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 # Author: Mohammad Mehrani (Maddix) — https://iodeck.ir
 # ============================================================================
 # SysAdminSuite v2.0 - Linux Edition LEGACY
 # Part of MaddixSuite by Mohammad Mehrani (Maddix)
-# https://github.com/maddixmhn/MaddixSuite
+# https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 #
 # ╔══════════════════════════════════════════════════════╗
 # ║  NOTICE: This script is legacy/deprecated.          ║
@@ -688,10 +688,10 @@ main() {
             20)
                 echo -e "\n${CYAN}SysAdminSuite v2.0 - Linux Edition${RESET}"
                 echo -e "${CYAN}Part of MaddixSuite${RESET}"
-                echo -e "${CYAN}github.com/maddixmhn/MaddixSuite${RESET}"
+                echo -e "${CYAN}github.com/maddixmhn/Maddix-tools/tree/main/suite/kit${RESET}"
                 echo -e "${CYAN}Website: https://iodeck.ir${RESET}"
                 echo -e "\n${YELLOW}Check for updates:${RESET}"
-                echo "  bash <(curl -s https://raw.githubusercontent.com/maddix/MaddixSuite/main/linux/SysAdminSuite.sh)"
+                echo "  bash <(curl -s https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/linux/SysAdminSuite.sh)"
                 read -p "Press Enter..."
                 ;;
             0)

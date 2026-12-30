@@ -1,11 +1,11 @@
 # ============================================================================
-# MaddixSuite — https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite — https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 # Author: Mohammad Mehrani (Maddix) — https://iodeck.ir
 # ============================================================================
 # Maddix-AD.ps1 — Active Directory Management Suite LOADER
 # This script loads all AD tools from ToolLib/AD/ directory
 # For: Windows Server 2012 R2 / 2016 / 2019 / 2022 / 2025
-# Run: irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/SRV/Maddix-AD.ps1 | iex
+# Run: irm https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/windows/SRV/Maddix-AD.ps1 | iex
 
 param([switch]$Auto)
 

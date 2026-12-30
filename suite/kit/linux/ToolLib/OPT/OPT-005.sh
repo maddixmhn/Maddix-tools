@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: OPT-005 — Transparent Hugepages
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="OPT-005"
 TOOL_NAME="Transparent Hugepages"

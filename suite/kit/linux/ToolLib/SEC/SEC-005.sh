@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SEC-005 — SUID Scanner
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="SEC-005"
 TOOL_NAME="SUID Scanner"

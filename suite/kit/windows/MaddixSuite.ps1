@@ -1,8 +1,8 @@
 # ============================================================================
-# MaddixSuite — https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite — https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 # Author: Mohammad Mehrani (Maddix) — https://iodeck.ir
 # ============================================================================
-# Run: irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/MaddixSuite.ps1 | iex
+# Run: irm https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/windows/MaddixSuite.ps1 | iex
 
 param(
     [switch]$Auto
@@ -158,7 +158,7 @@ function Show-Banner {
     Write-Color "╠$line╣" "Cyan"
     Write-Color "║$pad  MaddixSuite — Ultimate Windows Toolkit$pad ║" "Cyan"
     Write-Color "║$pad  Author: Mohammad Mehrani (Maddix)$pad   ║" "Cyan"
-    Write-Color "║$pad  https://github.com/maddixmhn/MaddixSuite$pad ║" "Gray"
+    Write-Color "║$pad  https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit$pad ║" "Gray"
     Write-Color "╚$line╝" "Cyan"
     Write-Color ""
 }

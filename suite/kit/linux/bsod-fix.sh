@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # MaddixSuite - BSOD Diagnostic (Linux)
 # Author: Mohammad Mehrani (Maddix)
-# Repository: https://github.com/maddixmhn/MaddixSuite
+# Repository: https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 # Website: https://mohammadmehrani.github.io/
 
 set -euo pipefail
@@ -14,7 +14,7 @@ banner() {
     echo -e "${CYAN}"
     echo "    /\_/\   MaddixSuite - BSOD Diagnostic (Linux)"
     echo "   ( o.o )  Author: Mohammad Mehrani (Maddix)"
-    echo "    > ^ <   https://github.com/maddixmhn/MaddixSuite"
+    echo "    > ^ <   https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit"
     echo -e "${NC}"
     echo ""
 }
@@ -118,7 +118,7 @@ footer() {
     echo ""
     echo -e "${CYAN}    ___   ____________________________________________________________${NC}"
     echo -e "${CYAN}   /   |  Author: Mohammad Mehrani (Maddix)${NC}"
-    echo -e "${CYAN}  / /| |  Repository: https://github.com/maddixmhn/MaddixSuite${NC}"
+    echo -e "${CYAN}  / /| |  Repository: https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit${NC}"
     echo -e "${CYAN} /_/ |_|  Website: https://mohammadmehrani.github.io/${NC}"
     echo -e "${CYAN}          \"Empower yourself with the right tools\"${NC}"
     echo ""

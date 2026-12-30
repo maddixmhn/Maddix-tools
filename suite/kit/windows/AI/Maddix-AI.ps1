@@ -1,6 +1,6 @@
 # Maddix AI for Windows: describe a job, answer its questions, read the script it writes, and approve it.
 # Nothing runs before you approve it. The chat runs as you; only an approved script runs as administrator.
-# https://github.com/maddixmhn/MaddixSuite
+# https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 [CmdletBinding()]
 param([string]$HomeDir = $(if ($env:MADDIX_HOME) { $env:MADDIX_HOME } elseif ($env:APPDATA) { Join-Path $env:APPDATA 'Maddix' } else { Join-Path $HOME '.config/maddix' }))
 

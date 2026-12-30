@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SYS-008 — Journal Log Viewer
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="SYS-008"
 TOOL_NAME="Journal Log Viewer"

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SRV-005 — Database Server
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="SRV-005"
 TOOL_NAME="Database Server"

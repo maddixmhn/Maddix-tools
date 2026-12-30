@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: BAK-003 — Database Backup
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="BAK-003"
 TOOL_NAME="Database Backup"

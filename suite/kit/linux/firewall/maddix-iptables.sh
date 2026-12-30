@@ -1,12 +1,12 @@
 #!/bin/bash
 # ============================================================================
-# MaddixSuite — https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite — https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 # Author: Mohammad Mehrani (Maddix) — https://iodeck.ir
 # ============================================================================
 # Maddix-IPTables - Advanced Firewall Manager for Linux
 # Part of MaddixSuite by Mohammad Mehrani (Maddix)
 # Client & Server profiles with full iptables support
-# https://github.com/maddixmhn/MaddixSuite
+# https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 # =========================================================
 
 # set -e (removed for testability)

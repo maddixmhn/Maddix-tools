@@ -1,13 +1,13 @@
 #!/bin/bash
 # ============================================================================
-# MaddixSuite — https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite — https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 # Author: Mohammad Mehrani (Maddix) — https://iodeck.ir
 # ============================================================================
 # Maddix-DockerManager - Docker Container & Image Manager
 # Part of MaddixSuite by Mohammad Mehrani (Maddix)
-# https://github.com/maddixmhn/MaddixSuite
+# https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 #
-# Run: bash <(curl -s https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/docker/maddix-docker.sh)
+# Run: bash <(curl -s https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/linux/docker/maddix-docker.sh)
 # =========================================================
 
 # set -e (removed for testability)

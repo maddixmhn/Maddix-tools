@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: OPT-004 — CPU Governor
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="OPT-004"
 TOOL_NAME="CPU Governor"

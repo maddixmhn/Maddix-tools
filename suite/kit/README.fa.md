@@ -23,10 +23,10 @@
 <div dir="ltr">
 
 ```powershell
-irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/AI/Maddix-AI.ps1 | iex
+irm https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/windows/AI/Maddix-AI.ps1 | iex
 ```
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/ai/maddix-ai.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/linux/ai/maddix-ai.sh)
 ```
 </div>
 
@@ -44,7 +44,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/l
 <div dir="ltr">
 
 ```powershell
-irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/SysAdminSuite.ps1 | iex
+irm https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/windows/SysAdminSuite.ps1 | iex
 ```
 </div>
 
@@ -52,7 +52,7 @@ irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/SysAdmi
 <div dir="ltr">
 
 ```bash
-bash <(curl -s https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/SysAdminSuite.sh)
+bash <(curl -s https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/linux/SysAdminSuite.sh)
 ```
 </div>
 
@@ -142,6 +142,6 @@ MaddixSuite/
 
 <br>
 
-<p align="center"><strong>github.com/maddixmhn/MaddixSuite</strong></p>
+<p align="center"><strong>github.com/maddixmhn/Maddix-tools/tree/main/suite/kit</strong></p>
 
 </div>

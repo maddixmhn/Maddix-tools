@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SRV-007 — Backup Server
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="SRV-007"
 TOOL_NAME="Backup Server"

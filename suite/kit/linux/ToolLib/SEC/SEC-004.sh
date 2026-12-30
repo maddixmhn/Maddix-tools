@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SEC-004 — User Audit
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="SEC-004"
 TOOL_NAME="User Audit"

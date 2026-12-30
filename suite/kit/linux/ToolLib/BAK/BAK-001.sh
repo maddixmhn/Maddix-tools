@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: BAK-001 — Package Backup
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="BAK-001"
 TOOL_NAME="Package Backup"

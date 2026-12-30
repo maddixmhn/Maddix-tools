@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: NET-004 — Port Scanner
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="NET-004"
 TOOL_NAME="Port Scanner"

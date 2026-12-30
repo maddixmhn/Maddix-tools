@@ -1,5 +1,5 @@
 ﻿# ============================================================================
-# MaddixSuite — https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite — https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 # Author: Mohammad Mehrani (Maddix) — https://iodeck.ir
 # ============================================================================
 <#
@@ -12,8 +12,8 @@
 .NOTES
     Version: 1.0
     Author: Mohammad Mehrani (Maddix)
-    Part of MaddixSuite: https://github.com/maddixmhn/MaddixSuite
-    One-liner: irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/Security/Maddix-SecurityAudit.ps1 | iex
+    Part of MaddixSuite: https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
+    One-liner: irm https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/windows/Security/Maddix-SecurityAudit.ps1 | iex
 #>
 param(
     [switch]$Auto,

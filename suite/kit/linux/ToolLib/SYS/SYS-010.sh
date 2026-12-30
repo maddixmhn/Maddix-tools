@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SYS-010 — User Manager
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="SYS-010"
 TOOL_NAME="User Manager"

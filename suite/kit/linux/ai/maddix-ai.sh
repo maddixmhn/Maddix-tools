@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Maddix AI: describe a job, answer its questions, read the script it writes, and approve it.
 # Nothing runs before you approve it. The chat runs as you; only an approved script gets sudo.
-# https://github.com/maddixmhn/MaddixSuite
+# https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 set -uo pipefail
 
 HOME_DIR="${MADDIX_HOME:-$HOME/.config/maddix}"

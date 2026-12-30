@@ -1,8 +1,8 @@
 #Requires -RunAsAdministrator
 # Maddix-AntiHack.ps1 — Advanced Anti-Hack, Keylogger & Exploit Detection
 # Author: Mohammad Mehrani (Maddix) — https://iodeck.ir
-# GitHub: https://github.com/maddixmhn/MaddixSuite
-# Run: irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/Security/Maddix-AntiHack.ps1 | iex
+# GitHub: https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
+# Run: irm https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/windows/Security/Maddix-AntiHack.ps1 | iex
 
 param([switch]$Auto, [switch]$Clean)
 
@@ -552,7 +552,7 @@ h1{color:#58a6ff}.critical{color:#da3633}.high{color:#d29922}.medium{color:#58a6
         $html += "<div class='finding $cls'><span class='tag'>$($f.Severity)</span> <strong>$($f.Category)</strong><br>$($f.Detail)<br><em style='color:#8b949e;'>$($f.Suggestion)</em></div>"
     }
 
-    $html += "<hr style='border-color:#30363d;'><p style='color:#8b949e;'>MaddixSuite — https://github.com/maddixmhn/MaddixSuite | https://iodeck.ir</p></div></body></html>"
+    $html += "<hr style='border-color:#30363d;'><p style='color:#8b949e;'>MaddixSuite — https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit | https://iodeck.ir</p></div></body></html>"
     $html | Set-Content "$reportDir\Report.html" -Encoding UTF8
     Write-Color "  Report saved: $reportDir\Report.html" "Green"
 }
@@ -583,7 +583,7 @@ if ($MyInvocation.InvocationName -ne '.') {
     Write-Color "╔═══════════════════════════════════════════════════════════╗" "Cyan"
     Write-Color "║       MaddixSuite — Advanced Anti-Hack Scanner            ║" "Cyan"
     Write-Color "╚═══════════════════════════════════════════════════════════╝" "Cyan"
-    Write-Color "  GitHub: https://github.com/maddixmhn/MaddixSuite" "DarkGray"
+    Write-Color "  GitHub: https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit" "DarkGray"
     Write-Color "  Website: https://iodeck.ir" "DarkGray"
     Write-Color "  [i] Scanning for: Keyloggers, Rootkits, Backdoors, RATs, Credential Theft, Network Attacks" "Gray"
     Write-Color ""

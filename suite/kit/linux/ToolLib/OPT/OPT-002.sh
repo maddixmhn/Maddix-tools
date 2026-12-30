@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: OPT-002 — Kernel Parameters
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="OPT-002"
 TOOL_NAME="Kernel Parameters"

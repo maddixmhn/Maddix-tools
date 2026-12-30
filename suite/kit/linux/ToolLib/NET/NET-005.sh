@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: NET-005 — WiFi Manager
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="NET-005"
 TOOL_NAME="WiFi Manager"

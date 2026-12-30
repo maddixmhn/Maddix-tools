@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SRV-002 — DNS Server
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="SRV-002"
 TOOL_NAME="DNS Server"

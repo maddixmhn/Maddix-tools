@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SYS-005 — Filesystem Check
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="SYS-005"
 TOOL_NAME="Filesystem Check"

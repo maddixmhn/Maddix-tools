@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: CLN-001 — System Cleanup
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="CLN-001"
 TOOL_NAME="System Cleanup"

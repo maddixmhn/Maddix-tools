@@ -1,5 +1,5 @@
 ﻿# ============================================================================
-# MaddixSuite — https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite — https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 # Author: Mohammad Mehrani (Maddix) — https://iodeck.ir
 # ============================================================================
 <#
@@ -13,7 +13,7 @@
       4. Remote Upload (FTP, SFTP, Local folder)
       5. Auto-Purge (retention policy)
 .NOTES
-    GitHub: https://github.com/maddixmhn/MaddixSuite
+    GitHub: https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
     Website: https://iodeck.ir
 #>
 
@@ -433,7 +433,7 @@ function Show-Menu {
     Clear-Host
     Write-Color "╔═══════════════════════════════════════════════════════════╗" "Cyan"
     Write-Color "║  MaddixSuite — Backup & Restore v$Version                    ║" "Cyan"
-    Write-Color "║  GitHub: https://github.com/maddixmhn/MaddixSuite   ║" "DarkGray"
+    Write-Color "║  GitHub: https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit   ║" "DarkGray"
     Write-Color "║  Website: https://iodeck.ir                              ║" "DarkGray"
     Write-Color "╚═══════════════════════════════════════════════════════════╝" "Cyan"
     Write-Color ""

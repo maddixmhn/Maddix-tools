@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: NET-002 — Firewall Manager
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="NET-002"
 TOOL_NAME="Firewall Manager"

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SRV-008 — Mail Server
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="SRV-008"
 TOOL_NAME="Mail Server"

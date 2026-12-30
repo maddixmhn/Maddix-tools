@@ -22,7 +22,7 @@
 <div dir="ltr">
 
 ```powershell
-irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/SysAdminSuite.ps1 | iex
+irm https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/windows/SysAdminSuite.ps1 | iex
 ```
 </div>
 
@@ -30,7 +30,7 @@ irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/SysAdmi
 <div dir="ltr">
 
 ```batch
-@powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/SysAdminSuite.cmd | iex"
+@powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/windows/SysAdminSuite.cmd | iex"
 ```
 </div>
 
@@ -38,7 +38,7 @@ irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/SysAdmi
 <div dir="ltr">
 
 ```bash
-bash <(curl -s https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/SysAdminSuite.sh)
+bash <(curl -s https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/linux/SysAdminSuite.sh)
 ```
 </div>
 
@@ -52,7 +52,7 @@ bash <(curl -s https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linu
 <div dir="ltr">
 
 ```powershell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/SysAdminSuite.ps1" -OutFile "$env:USERPROFILE\Desktop\SysAdminSuite.ps1"
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/windows/SysAdminSuite.ps1" -OutFile "$env:USERPROFILE\Desktop\SysAdminSuite.ps1"
 ```
 </div>
 3. روی فایل `SysAdminSuite.ps1` راست‌کلیک کنید → **Run with PowerShell**
@@ -61,7 +61,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/maddixmhn/MaddixSuite/
 <div dir="ltr">
 
 ```bash
-curl -O https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/SysAdminSuite.sh
+curl -O https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/linux/SysAdminSuite.sh
 chmod +x SysAdminSuite.sh
 sudo ./SysAdminSuite.sh
 ```
@@ -305,7 +305,7 @@ Windows Defender را با اسکن سریع (Quick Scan) اجرا می‌کند
 
 <div align="center">
 
-**برای گزارش مشکلات یا پیشنهادات، به [گیت‌هاب پروژه](https://github.com/maddixmhn/MaddixSuite) مراجعه کنید.**
+**برای گزارش مشکلات یا پیشنهادات، به [گیت‌هاب پروژه](https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit) مراجعه کنید.**
 
 </div>
 

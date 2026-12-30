@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SYS-004 — Bootloader Repair
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="SYS-004"
 TOOL_NAME="Bootloader Repair"

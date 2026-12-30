@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: BAK-004 — Remote Upload
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="BAK-004"
 TOOL_NAME="Remote Upload"

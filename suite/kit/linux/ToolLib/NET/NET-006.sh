@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: NET-006 — Speed Test
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="NET-006"
 TOOL_NAME="Speed Test"

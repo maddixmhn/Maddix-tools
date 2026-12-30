@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: BAK-005 — Restore Packages
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="BAK-005"
 TOOL_NAME="Restore Packages"

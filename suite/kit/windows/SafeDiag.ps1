@@ -1,5 +1,5 @@
 ﻿# ============================================================================
-# MaddixSuite — https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite — https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 # Author: Mohammad Mehrani (Maddix) — https://iodeck.ir
 # ============================================================================
 <#
@@ -12,8 +12,8 @@
 .NOTES
     Version: 1.0
     Author: Mohammad Mehrani (Maddix)
-    Part of MaddixSuite: https://github.com/maddixmhn/MaddixSuite
-    One-liner: irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/SafeDiag.ps1 | iex
+    Part of MaddixSuite: https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
+    One-liner: irm https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/windows/SafeDiag.ps1 | iex
 #>
 param(
     [switch]$Auto,
@@ -562,7 +562,7 @@ pre { background:#0d1117; padding:15px; border-radius:8px; overflow:auto; margin
     $html += @"
 <div class="footer">
 <p>SafeDiag v1.0 - Created by Mohammad Mehrani (Maddix) - MaddixSuite</p>
-<p>github.com/maddixmhn/MaddixSuite</p>
+<p>github.com/maddixmhn/Maddix-tools/tree/main/suite/kit</p>
 </div>
 </div>
 </body>

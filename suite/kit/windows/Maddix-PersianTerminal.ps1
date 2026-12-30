@@ -1,8 +1,8 @@
 #Requires -RunAsAdministrator
 # Maddix-PersianTerminal.ps1 — Persian/Farsi Encoding & Font Fix for Terminal
 # Author: Mohammad Mehrani (Maddix) — https://iodeck.ir
-# GitHub: https://github.com/maddixmhn/MaddixSuite
-# Run: irm https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/windows/Maddix-PersianTerminal.ps1 | iex
+# GitHub: https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
+# Run: irm https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/windows/Maddix-PersianTerminal.ps1 | iex
 
 param(
     [switch]$LinuxMode,
@@ -230,7 +230,7 @@ function Invoke-PersianTerminalFix {
     Write-Color "╔═══════════════════════════════════════════════════════════╗" "Cyan"
     Write-Color "║      MaddixSuite — Persian Terminal Encoding Fix          ║" "Cyan"
     Write-Color "╚═══════════════════════════════════════════════════════════╝" "Cyan"
-    Write-Color "  GitHub: https://github.com/maddixmhn/MaddixSuite" "DarkGray"
+    Write-Color "  GitHub: https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit" "DarkGray"
     Write-Color "  Website: https://iodeck.ir" "DarkGray"
     Write-Color ""
 

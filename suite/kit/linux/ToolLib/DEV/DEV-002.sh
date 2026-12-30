@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: DEV-002 — Fish Shell Install
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="DEV-002"
 TOOL_NAME="Fish Shell Install"

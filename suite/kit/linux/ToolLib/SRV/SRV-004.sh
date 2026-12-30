@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SRV-004 — Web Server
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="SRV-004"
 TOOL_NAME="Web Server"

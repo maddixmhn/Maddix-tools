@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SRV-003 — DHCP Server
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="SRV-003"
 TOOL_NAME="DHCP Server"

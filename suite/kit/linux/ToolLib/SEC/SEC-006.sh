@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SEC-006 — File Permissions Check
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="SEC-006"
 TOOL_NAME="File Permissions Check"

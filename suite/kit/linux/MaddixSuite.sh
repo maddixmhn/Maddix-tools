@@ -1,10 +1,10 @@
 #!/bin/bash
 # ============================================================================
-# MaddixSuite — https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite — https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 # Author: Mohammad Mehrani (Maddix) — https://iodeck.ir
 # ============================================================================
 # Linux Unified Toolkit — System Admin Suite
-# Run: bash <(curl -s https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/MaddixSuite.sh)
+# Run: bash <(curl -s https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/linux/MaddixSuite.sh)
 
 # ─── COLORS ───
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'
@@ -380,7 +380,7 @@ sec_antihack() {
         bash "$ah_path"
     else
         if confirm "Download and run Anti-Hack scanner?"; then
-            bash <(curl -s https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/security/maddix-antihack.sh)
+            bash <(curl -s https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/linux/security/maddix-antihack.sh)
         fi
     fi
     log "Anti-Hack scanner run"
@@ -634,7 +634,7 @@ run_tool() {
                     systemctl enable --now docker; ok "Docker installed"
                 fi
             fi; pause ;;
-        "DEV-003") header "DEV TOOLS"; bash <(curl -s https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/devtools/maddix-devsetup.sh); pause ;;
+        "DEV-003") header "DEV TOOLS"; bash <(curl -s https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/linux/devtools/maddix-devsetup.sh); pause ;;
         "DEV-004") header "GIT MANAGER"; 
             if ! command -v git &>/dev/null; then $INSTALL git; fi
             git config --global user.name "$(read -p '  Git user name: ' n && echo $n)"
@@ -647,7 +647,7 @@ run_tool() {
             fi
             if confirm "Install Python3 + pip?"; then $INSTALL python3 python3-pip; fi
             if confirm "Install Go?"; then $INSTALL golang; fi; pause ;;
-        "SRV-001") header "SAMBA AD DC"; bash <(curl -s https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/security/maddix-hardener.sh); pause ;;
+        "SRV-001") header "SAMBA AD DC"; bash <(curl -s https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/linux/security/maddix-hardener.sh); pause ;;
         "SRV-002") header "DNS SERVER"; 
             if confirm "Install Bind9?"; then
                 $INSTALL bind9
@@ -704,7 +704,7 @@ show_help() {
     echo -e "  ${RED}SRV${NC}  - Server (Samba, DNS, DHCP, web, mail)"
     fi
     echo ""
-    echo -e "  ${GRAY}MaddixSuite v${SCRIPT_VERSION} - https://github.com/maddixmhn/MaddixSuite${NC}"
+    echo -e "  ${GRAY}MaddixSuite v${SCRIPT_VERSION} - https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit${NC}"
     echo -e "  ${GRAY}Author: Mohammad Mehrani (Maddix) - https://iodeck.ir${NC}"
     pause
 }

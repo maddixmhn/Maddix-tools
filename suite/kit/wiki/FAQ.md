@@ -122,4 +122,4 @@ Or increase scan timeout in the hardener script.
 
 1. Run `SafeDiag.ps1` and share the generated HTML report
 2. Check the Event Viewer: `eventvwr.msc` → Windows Logs → System (filter by Critical)
-3. Open an issue on [GitHub](https://github.com/maddixmhn/MaddixSuite/issues)
+3. Open an issue on [GitHub](https://github.com/maddixmhn/Maddix-tools/issues)

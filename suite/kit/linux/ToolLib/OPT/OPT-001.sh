@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: OPT-001 — Swappiness Tuning
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="OPT-001"
 TOOL_NAME="Swappiness Tuning"

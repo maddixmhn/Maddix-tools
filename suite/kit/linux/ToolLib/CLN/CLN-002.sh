@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: CLN-002 — Journal Cleanup
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="CLN-002"
 TOOL_NAME="Journal Cleanup"

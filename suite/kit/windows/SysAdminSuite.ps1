@@ -1,5 +1,5 @@
 ﻿# ============================================================================
-# MaddixSuite — https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite — https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 # Author: Mohammad Mehrani (Maddix) — https://iodeck.ir
 # ============================================================================
 <#
@@ -13,9 +13,9 @@
     Version: 2.0
     Author: Mohammad Mehrani (Maddix)
     License: MIT
-    GitHub: https://github.com/maddixmhn/MaddixSuite
+    GitHub: https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
     Run directly from GitHub (one-liner):
-    irm https://raw.githubusercontent.com/maddix/MaddixSuite/main/windows/SysAdminSuite.ps1 | iex
+    irm https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/windows/SysAdminSuite.ps1 | iex
 #>
 
 # ╔══════════════════════════════════════════════════════════════╗
@@ -852,7 +852,7 @@ function Show-Menu {
     Write-Host "" -ForegroundColor Cyan
     Write-Host "████████████████████████████████████████████████████████████████████████████" -ForegroundColor Cyan
     Write-Host "  SysAdminSuite v2.0 · Diagnostic · Repair · Backup · Optimization" -ForegroundColor Cyan
-    Write-Host "  Created by Mohammad Mehrani (Maddix) · github.com/maddixmhn/MaddixSuite" -ForegroundColor Cyan
+    Write-Host "  Created by Mohammad Mehrani (Maddix) · github.com/maddixmhn/Maddix-tools/tree/main/suite/kit" -ForegroundColor Cyan
     Write-Host "████████████████████████████████████████████████████████████████████████████" -ForegroundColor Cyan
     Write-Host ""
     Write-Host " ──── DIAGNOSTIC & REPAIR ────" -ForegroundColor Magenta

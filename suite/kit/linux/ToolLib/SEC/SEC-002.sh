@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SEC-002 — SSH Hardening
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="SEC-002"
 TOOL_NAME="SSH Hardening"

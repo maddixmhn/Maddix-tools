@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tool: SEC-008 — Kernel Security Check
-# MaddixSuite https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 
 TOOL_ID="SEC-008"
 TOOL_NAME="Kernel Security Check"

@@ -1,11 +1,11 @@
 #!/bin/bash
 # ============================================================================
-# MaddixSuite — https://github.com/maddixmhn/MaddixSuite
+# MaddixSuite — https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit
 # Author: Mohammad Mehrani (Maddix) — https://iodeck.ir
 # ============================================================================
 # maddix-antihack.sh — Advanced Anti-Hack, Rootkit & Exploit Detection for Linux
 # Supports: Debian, Ubuntu, Fedora, RHEL, Arch, openSUSE, and derivatives
-# Run: bash <(curl -s https://raw.githubusercontent.com/maddixmhn/MaddixSuite/main/linux/security/maddix-antihack.sh)
+# Run: bash <(curl -s https://raw.githubusercontent.com/maddixmhn/Maddix-tools/main/suite/kit/linux/security/maddix-antihack.sh)
 
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'; CYAN='\033[0;36m'; GRAY='\033[1;30m'; NC='\033[0m'
 THREATS=0; FINDINGS=()
@@ -507,7 +507,7 @@ main() {
     echo -e "${CYAN}╔═══════════════════════════════════════════════════════════╗${NC}"
     echo -e "${CYAN}║       MaddixSuite — Advanced Anti-Hack Scanner            ║${NC}"
     echo -e "${CYAN}╚═══════════════════════════════════════════════════════════╝${NC}"
-    echo -e "  ${GRAY}GitHub: https://github.com/maddixmhn/MaddixSuite${NC}"
+    echo -e "  ${GRAY}GitHub: https://github.com/maddixmhn/Maddix-tools/tree/main/suite/kit${NC}"
     echo -e "  ${GRAY}Website: https://iodeck.ir${NC}"
     echo -e "  ${GRAY}Detecting: Rootkits, Keyloggers, Backdoors, Network Attacks, Exploits${NC}"
     echo ""
