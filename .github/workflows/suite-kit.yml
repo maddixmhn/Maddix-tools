@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Downloads come only from our own account
-        run: if grep -rnE 'githubusercontent\.com/' . | grep -vE 'githubusercontent\.com/maddixmhn/' | grep -E 'MaddixSuite|Maddix-tools'; then exit 1; fi
+        run: if grep -rnoE 'githubusercontent\.com/[^/]+/(MaddixSuite|Maddix-tools)' . | grep -v 'githubusercontent\.com/maddixmhn/Maddix-tools'; then exit 1; fi
       - run: sudo apt-get update -q && sudo apt-get install -yq bats shellcheck
       - run: bats tests/linux/
       - run: find linux -name '*.sh' -not -path '*/ToolLib/*' -print0 | xargs -0 shellcheck -S error
