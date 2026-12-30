@@ -32,7 +32,7 @@ Create `tools/<name>.js` (the default export returns the HTML, `init` starts it)
 
 ## Licence
 
-[MIT](LICENSE) for this project's own code. The folder `sourse/` holds other people's projects under their own terms: see [NOTICE.md](NOTICE.md).
+[MIT](LICENSE) for this project's own code. Projects we learned from are listed in [NOTICE.md](NOTICE.md).
 
 ## Maddix Suite
 
