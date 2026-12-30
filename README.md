@@ -36,6 +36,8 @@ Create `tools/<name>.js` (the default export returns the HTML, `init` starts it)
 
 ## Maddix Suite
 
+The small suite below changes only what it can undo. The larger toolkit with more than 100 Windows and Linux tools lives in [`suite/kit`](suite/kit/README.md); it was the repository MaddixSuite until 30 December 2026.
+
 Open **System → Maddix Suite** for the files and SHA-256 checks. Read the script before running it. Run from a private folder. Use administrator rights for changes. PowerShell 5.1 and 7 use the same file.
 
 Use `sh suite/maddix.sh` or `.\suite\maddix.ps1`. Append `--fa` for Persian, then optionally `--dry-run` before a change. With no command the menu opens.

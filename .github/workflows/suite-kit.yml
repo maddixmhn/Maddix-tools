@@ -1,0 +1,37 @@
+# The larger Maddix Suite: its Windows and Linux tests, run from the folder it lives in.
+name: suite-kit
+on:
+  pull_request:
+    paths: [suite/kit/**, .github/workflows/suite-kit.yml]
+  push:
+    branches: [main]
+    paths: [suite/kit/**, .github/workflows/suite-kit.yml]
+permissions: { contents: read }
+defaults: { run: { working-directory: suite/kit } }
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Downloads come only from our own account
+        run: if grep -rnoE 'githubusercontent\.com/[^/]+/(MaddixSuite|Maddix-tools)' . | grep -v 'githubusercontent\.com/maddixmhn/Maddix-tools'; then exit 1; fi
+      - run: sudo apt-get update -q && sudo apt-get install -yq bats shellcheck
+      - run: bats tests/linux/
+      - run: find linux -name '*.sh' -not -path '*/ToolLib/*' -print0 | xargs -0 shellcheck -S error
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests and lint
+        shell: pwsh
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module Pester -RequiredVersion 5.5.0 -Force -SkipPublisherCheck -Scope CurrentUser
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          $bad = Invoke-ScriptAnalyzer -Path windows/ -Recurse -Settings PSScriptAnalyzerSettings.psd1 | Where-Object Severity -eq 'Error'
+          if ($bad) { $bad | Format-Table; exit 1 }
+          Import-Module Pester -RequiredVersion 5.5.0
+          $r = Invoke-Pester -Path tests/windows/ -PassThru
+          if ($r.FailedCount -or -not $r.PassedCount) { exit 1 }
