@@ -1,0 +1,61 @@
+---
+name: Test Windows (PowerShell)
+on:
+  push:
+    branches: [main]
+    paths: ['windows/**', 'tests/windows/**', '.github/workflows/test-windows.yml']
+  pull_request:
+    branches: [main]
+    paths: ['windows/**', 'tests/windows/**', '.github/workflows/test-windows.yml']
+
+jobs:
+  test:
+    name: Pester Tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Pester
+        shell: powershell
+        run: |
+          Install-PackageProvider -Name NuGet -Force -Scope CurrentUser -ErrorAction Stop
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module Pester -RequiredVersion 5.5.0 -Force -SkipPublisherCheck -Scope CurrentUser
+      - name: Install PSScriptAnalyzer
+        shell: powershell
+        run: |
+          Install-PackageProvider -Name NuGet -Force -Scope CurrentUser -ErrorAction Stop
+          Install-Module -Name PSScriptAnalyzer -Force -Scope CurrentUser -AllowClobber
+      - name: Lint with PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          $results = Invoke-ScriptAnalyzer -Path windows/ -Recurse -Settings PSScriptAnalyzerSettings.psd1
+          $errors = $results | Where-Object Severity -eq 'Error'
+          if ($errors.Count -gt 0) { $errors | Format-Table; exit 1 }
+      - name: Run Pester Tests
+        shell: pwsh
+        run: |
+          Import-Module Pester -PassThru
+          $config = New-PesterConfiguration -Hashtable @{
+            Run = @{
+              Path = @('tests/windows/')
+              Exit = $true
+              PassThru = $true
+            }
+            Output = @{
+              Verbosity = 'Detailed'
+              CIFormat = 'Auto'
+            }
+            TestResult = @{
+              Enabled = $true
+              OutputFormat = 'NUnitXml'
+              OutputPath = 'tests/windows/test-results.xml'
+            }
+          }
+          $r = Invoke-Pester -Configuration $config
+          if ($r.FailedCount -gt 0) { exit 1 }
+      - name: Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-windows
+          path: tests/windows/test-results.xml
